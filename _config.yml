@@ -1,0 +1,9 @@
+title: CSC 3501 Game Gallery
+description: Student-created educational games for Computer Organization and Design.
+baseurl: "/CSC-3501-Fall-2026"
+url: "https://riseatlsu.github.io"
+
+# GitHub Pages / Jekyll settings
+markdown: kramdown
+exclude:
+  - README.md

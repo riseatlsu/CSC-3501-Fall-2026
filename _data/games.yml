@@ -1,0 +1,12 @@
+- title: "Cache Clash"
+  authors:
+    - "Example Student"
+  topic: "Cache Memory"
+  description: >
+    Predict whether each memory access will produce a cache hit or miss while
+    observing how blocks are mapped into a small direct-mapped cache.
+  learning_objective: >
+    Explain how memory addresses map to cache lines and distinguish cache hits
+    from cache misses in a direct-mapped cache.
+  game_url: "/games/cache-clash/"
+  thumbnail: "/games/cache-clash/thumbnail.png"

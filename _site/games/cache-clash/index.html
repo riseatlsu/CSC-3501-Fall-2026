@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cache Clash</title>
+  <style>
+    :root { --ink:#17131f; --purple:#461d7c; --gold:#fdd023; --paper:#f6f4f8; --line:#ddd7e4; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--paper); }
+    .shell { width:min(980px,calc(100% - 32px)); margin:0 auto; }
+    header { background:var(--purple); color:#fff; }
+    .top { min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .top a { color:#fff; text-decoration:none; font-weight:750; }
+    .game { padding:45px 0 70px; }
+    .intro { display:grid; grid-template-columns:1fr auto; gap:30px; align-items:end; margin-bottom:28px; }
+    h1 { margin:0; font-size:clamp(2.3rem,6vw,4.5rem); letter-spacing:-.055em; line-height:.95; }
+    .intro p { max-width:670px; color:#665f6e; }
+    .score { background:#fff; border:1px solid var(--line); border-radius:16px; padding:15px 18px; min-width:130px; }
+    .score strong { display:block; font-size:1.8rem; color:var(--purple); }
+    .panel { background:#fff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:0 18px 45px rgba(35,18,54,.08); }
+    .address-box { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:20px; border-radius:16px; background:#1f1827; color:#fff; }
+    .address-label { color:#c9bfce; font-size:.78rem; text-transform:uppercase; letter-spacing:.1em; font-weight:800; }
+    .address { display:block; margin-top:4px; color:var(--gold); font:800 2rem ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .round { color:#c9bfce; font-size:.85rem; }
+    .cache-title { margin:28px 0 10px; font-size:.9rem; font-weight:850; text-transform:uppercase; letter-spacing:.08em; color:var(--purple); }
+    .cache { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .line { min-height:98px; padding:12px; border:1px solid var(--line); border-radius:12px; background:#faf9fb; }
+    .line-index { font-size:.72rem; color:#7f7788; text-transform:uppercase; font-weight:800; }
+    .line-data { margin-top:9px; font:750 .84rem ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .empty { color:#aaa3ae; font-weight:600; }
+    .question { margin:28px 0 12px; font-size:1.25rem; font-weight:800; }
+    .buttons { display:flex; gap:12px; flex-wrap:wrap; }
+    button { border:0; border-radius:11px; padding:12px 20px; font:800 1rem inherit; cursor:pointer; }
+    .hit { background:var(--purple); color:#fff; }
+    .miss { background:var(--gold); color:#251a04; }
+    .secondary { margin-left:auto; border:1px solid var(--line); background:#fff; color:var(--ink); }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .feedback { display:none; margin-top:18px; padding:16px; border-radius:12px; background:#f4eff9; }
+    .feedback.show { display:block; }
+    .feedback strong { color:var(--purple); }
+    .next { display:none; margin-top:16px; background:#1f1827; color:#fff; }
+    .next.show { display:inline-block; }
+    .formula { margin-top:24px; padding-top:20px; border-top:1px solid var(--line); color:#696170; font-size:.88rem; }
+    code { color:var(--purple); font-weight:750; }
+    @media(max-width:700px){.intro{grid-template-columns:1fr}.score{width:max-content}.cache{grid-template-columns:repeat(2,1fr)}.secondary{margin-left:0}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell top">
+      <strong>Cache Clash</strong>
+      <a href="../../">← Back to Gallery</a>
+    </div>
+  </header>
+
+  <main class="game shell">
+    <section class="intro">
+      <div>
+        <h1>Hit or miss?</h1>
+        <p>Predict whether each memory access is already present in a four-line direct-mapped cache. After every guess, the game shows how the address maps to a block, cache line, and tag.</p>
+      </div>
+      <div class="score"><span>Score</span><strong id="score">0 / 0</strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="address-box">
+        <div><span class="address-label">Memory access</span><span class="address" id="address">0x00</span></div>
+        <span class="round" id="round">Round 1</span>
+      </div>
+
+      <div class="cache-title">Current cache state · 4 lines · 4-byte blocks</div>
+      <div class="cache" id="cache"></div>
+
+      <div class="question">Will this access be a cache hit or a cache miss?</div>
+      <div class="buttons">
+        <button class="hit" id="hitButton">Cache Hit</button>
+        <button class="miss" id="missButton">Cache Miss</button>
+        <button class="secondary" id="resetButton">Reset</button>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+      <button class="next" id="nextButton">Next access →</button>
+
+      <div class="formula">
+        Mapping rule: <code>block = floor(address / 4)</code>, <code>line = block mod 4</code>, <code>tag = floor(block / 4)</code>.
+      </div>
+    </section>
+  </main>
+
+<script>
+(() => {
+  const lineCount = 4;
+  const blockSize = 4;
+  const addresses = [0, 4, 8, 0, 16, 4, 20, 36, 20, 8, 24, 40, 24, 0];
+  let cache = new Array(lineCount).fill(null);
+  let index = 0;
+  let correct = 0;
+  let attempts = 0;
+  let answered = false;
+
+  const addressEl = document.getElementById('address');
+  const roundEl = document.getElementById('round');
+  const cacheEl = document.getElementById('cache');
+  const feedbackEl = document.getElementById('feedback');
+  const scoreEl = document.getElementById('score');
+  const hitButton = document.getElementById('hitButton');
+  const missButton = document.getElementById('missButton');
+  const nextButton = document.getElementById('nextButton');
+
+  const hex = n => '0x' + n.toString(16).toUpperCase().padStart(2, '0');
+  const details = address => {
+    const block = Math.floor(address / blockSize);
+    return { block, line: block % lineCount, tag: Math.floor(block / lineCount) };
+  };
+
+  function renderCache() {
+    cacheEl.innerHTML = cache.map((entry, line) => `
+      <div class="line">
+        <div class="line-index">Cache line ${line}</div>
+        <div class="line-data">${entry ? `Tag ${entry.tag}<br>Block ${entry.block}` : '<span class="empty">Empty</span>'}</div>
+      </div>`).join('');
+  }
+
+  function renderRound() {
+    answered = false;
+    const address = addresses[index % addresses.length];
+    addressEl.textContent = hex(address);
+    roundEl.textContent = `Round ${index + 1}`;
+    feedbackEl.className = 'feedback';
+    feedbackEl.innerHTML = '';
+    nextButton.className = 'next';
+    hitButton.disabled = false;
+    missButton.disabled = false;
+    renderCache();
+  }
+
+  function answer(guessHit) {
+    if (answered) return;
+    answered = true;
+    const address = addresses[index % addresses.length];
+    const d = details(address);
+    const existing = cache[d.line];
+    const isHit = !!existing && existing.tag === d.tag;
+    const wasCorrect = guessHit === isHit;
+    attempts++;
+    if (wasCorrect) correct++;
+
+    feedbackEl.innerHTML = `<strong>${wasCorrect ? 'Correct!' : 'Not quite.'}</strong> ${hex(address)} belongs to block ${d.block}, which maps to cache line ${d.line} with tag ${d.tag}. ${isHit ? `The line already contains tag ${d.tag}, so this is a <strong>cache hit</strong>.` : `That block is not currently stored there, so this is a <strong>cache miss</strong>. The block is now loaded into line ${d.line}.`}`;
+    feedbackEl.className = 'feedback show';
+    scoreEl.textContent = `${correct} / ${attempts}`;
+
+    if (!isHit) cache[d.line] = { block: d.block, tag: d.tag };
+    renderCache();
+    hitButton.disabled = true;
+    missButton.disabled = true;
+    nextButton.className = 'next show';
+  }
+
+  hitButton.addEventListener('click', () => answer(true));
+  missButton.addEventListener('click', () => answer(false));
+  nextButton.addEventListener('click', () => { index++; renderRound(); });
+  document.getElementById('resetButton').addEventListener('click', () => {
+    cache = new Array(lineCount).fill(null); index = 0; correct = 0; attempts = 0; scoreEl.textContent = '0 / 0'; renderRound();
+  });
+
+  renderRound();
+})();
+</script>
+</body>
+</html>
