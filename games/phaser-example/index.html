@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Binary Builder — an educational game for CSC 3501 Computer Organization and Design at LSU." />
+  <title>Binary Builder · CSC 3501</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../" aria-label="CSC 3501 Game Gallery home">
+        <span class="brand-mark" aria-hidden="true">3501</span>
+        <span class="brand-copy">
+          <strong>Computer Organization &amp; Design</strong>
+          <span>Fall 2026 · LSU</span>
+        </span>
+      </a>
+
+      <nav class="header-actions" aria-label="Game navigation">
+        <a class="back-link" href="../../">
+          <span aria-hidden="true">←</span>
+          Back to Gallery
+        </a>
+        <a class="repo-link" href="https://github.com/riseatlsu/CSC-3501-Fall-2026">
+          GitHub Repository
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <p class="eyebrow">Student Project Example · Binary Representation</p>
+      <h1>Binary Builder</h1>
+      <p>
+        Build the requested decimal value by turning binary bits on and off.
+        Each bit shows its place value so you can see how binary numbers are formed.
+      </p>
+    </section>
+
+    <section class="game-frame" aria-label="Binary Builder game">
+      <div id="game"></div>
+    </section>
+
+    <div class="game-footer">
+      <p>Built with Phaser 4 · No game assets required</p>
+      <a href="../../">← Return to the CSC 3501 Game Gallery</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@4.2.1/dist/phaser.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

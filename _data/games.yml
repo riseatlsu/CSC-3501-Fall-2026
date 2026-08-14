@@ -1,4 +1,4 @@
-- title: "Cache Clash"
+- title: "Basic Example"
   authors:
     - "Example Student"
   topic: "Cache Memory"
@@ -8,5 +8,17 @@
   learning_objective: >
     Explain how memory addresses map to cache lines and distinguish cache hits
     from cache misses in a direct-mapped cache.
-  game_url: "/games/cache-clash/"
-  thumbnail: "/games/cache-clash/thumbnail.png"
+  game_url: "/games/html5-example/"
+  thumbnail: "/games/html5-example/thumbnail.png"
+
+- title: "Phaser Example"
+  authors:
+    - "Example Student"
+  topic: "Binary Representation"
+  description: >
+    Build decimal values by turning individual binary bits on and off while
+    observing how each power of two contributes to the final number.
+  learning_objective: >
+    Understand how unsigned 8-bit binary numbers represent decimal values.
+  game_url: "/games/phaser-example/"
+  thumbnail: "/games/phaser-example/thumbnail.png"

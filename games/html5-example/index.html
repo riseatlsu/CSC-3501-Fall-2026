@@ -9,9 +9,20 @@
     * { box-sizing: border-box; }
     body { margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--paper); }
     .shell { width:min(980px,calc(100% - 32px)); margin:0 auto; }
-    header { background:var(--purple); color:#fff; }
-    .top { min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    .top a { color:#fff; text-decoration:none; font-weight:750; }
+    .site-header { position:sticky; top:0; z-index:30; color:#fff; background:rgba(40,16,63,.96); border-bottom:1px solid rgba(255,255,255,.12); backdrop-filter:blur(14px); }
+    .header-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
+    .brand { display:inline-flex; align-items:center; gap:13px; color:#fff; text-decoration:none; }
+    .brand-mark { display:grid; place-items:center; min-width:58px; height:42px; padding:0 10px; border:1px solid rgba(255,255,255,.22); border-radius:11px; background:var(--gold); color:#28103f; font-weight:950; letter-spacing:.055em; }
+    .brand-copy { display:grid; line-height:1.13; }
+    .brand-copy strong { font-size:.94rem; font-weight:800; }
+    .brand-copy span { margin-top:5px; color:rgba(255,255,255,.64); font-size:.78rem; }
+    .header-actions { display:flex; align-items:center; gap:12px; }
+    .header-actions a { text-decoration:none; font-size:.88rem; font-weight:800; }
+    .back-link,.repo-link { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:11px; }
+    .back-link { background:var(--gold); color:#28103f; }
+    .back-link:hover { background:#ffe052; }
+    .repo-link { border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.07); color:rgba(255,255,255,.88); }
+    .repo-link:hover { background:rgba(255,255,255,.12); color:#fff; }
     .game { padding:45px 0 70px; }
     .intro { display:grid; grid-template-columns:1fr auto; gap:30px; align-items:end; margin-bottom:28px; }
     h1 { margin:0; font-size:clamp(2.3rem,6vw,4.5rem); letter-spacing:-.055em; line-height:.95; }
@@ -43,14 +54,41 @@
     .next.show { display:inline-block; }
     .formula { margin-top:24px; padding-top:20px; border-top:1px solid var(--line); color:#696170; font-size:.88rem; }
     code { color:var(--purple); font-weight:750; }
-    @media(max-width:700px){.intro{grid-template-columns:1fr}.score{width:max-content}.cache{grid-template-columns:repeat(2,1fr)}.secondary{margin-left:0}}
+    @media(max-width:700px){
+      .shell{width:min(100% - 28px,980px)}
+      .header-inner{min-height:68px}
+      .brand-mark{min-width:52px;height:38px;font-size:.86rem}
+      .brand-copy strong{font-size:.79rem}
+      .brand-copy span,.repo-link{display:none}
+      .back-link{padding:9px 11px;font-size:.78rem!important}
+      .intro{grid-template-columns:1fr}
+      .score{width:max-content}
+      .cache{grid-template-columns:repeat(2,1fr)}
+      .secondary{margin-left:0}
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="shell top">
-      <strong>Cache Clash</strong>
-      <a href="../../">← Back to Gallery</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../" aria-label="CSC 3501 Game Gallery home">
+        <span class="brand-mark" aria-hidden="true">3501</span>
+        <span class="brand-copy">
+          <strong>Computer Organization &amp; Design</strong>
+          <span>Fall 2026 · LSU</span>
+        </span>
+      </a>
+
+      <nav class="header-actions" aria-label="Game navigation">
+        <a class="back-link" href="../../">
+          <span aria-hidden="true">←</span>
+          Back to Gallery
+        </a>
+        <a class="repo-link" href="https://github.com/riseatlsu/CSC-3501-Fall-2026">
+          GitHub Repository
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
     </div>
   </header>
 
