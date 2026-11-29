@@ -93,7 +93,7 @@ Every figure the game teaches from is labeled where it appears; in short:
 
 ## Credits
 
-- **Made by:** Stewart Greathouse, Javin Vezinat, Ishaan Acharya, Phuc Dinh and Dimani Richardson.
+- **Made by:** Stewart Greathouse, Javin Vezinat, Ishaan Acharya, Phuc Dinh, Dimani Richardson and Z3k.
 - **Engine:** [Phaser 3.90](https://phaser.io) (MIT License).
 - **Fonts** (`assets/fonts/`, see its `CREDITS.txt`): [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) by the JetBrains Mono Project Authors (SIL Open Font License 1.1); IBM BIOS, IBM VGA 9x16 and IBM XGA 7x15 from [The Ultimate Oldschool PC Font Pack](https://int10h.org/oldschool-pc-fonts/) by VileR (CC BY-SA 4.0, used unmodified).
 - **Sounds:** the keyboard keys are cut from ["Typing on a keyboard"](https://freesound.org/s/489424/) by SamsterBirdies on Freesound (CC0; see `assets/sounds/CREDITS.txt`). Every other sound and all the music are made in code with the Web Audio API.

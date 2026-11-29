@@ -168,6 +168,7 @@ export const CREDITS = {
             '  ISHAAN ACHARYA',
             '  PHUC DINH',
             '  DIMANI RICHARDSON',
+            '  Z3K',
         ],
         [
             'ENGINE',

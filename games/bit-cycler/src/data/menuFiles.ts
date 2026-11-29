@@ -183,6 +183,7 @@ export const CREDITS: TextFile = {
       '  ISHAAN ACHARYA',
       '  PHUC DINH',
       '  DIMANI RICHARDSON',
+      '  Z3K',
     ],
     [
       'ENGINE',
