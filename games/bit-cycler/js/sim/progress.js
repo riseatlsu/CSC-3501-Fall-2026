@@ -38,6 +38,8 @@ export const NEW_GAME = {
     reputation: NO_REPUTATION,
     mail: [],
     companyJobs: {},
+    // The lease starts with the game: nothing paid yet (sim/lease.ts).
+    lease: { start: 1, paid: [] },
 };
 /** The player has seen a lesson or tour (data/tours.ts TAUGHT_IDS). */
 export function hasSeen(progress, id) {

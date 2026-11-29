@@ -115,6 +115,17 @@ export const README = {
             'LOSES A CYCLE.',
         ],
         [
+            'THE GOAL',
+            "  SMALLWARE'S COMPUTERS ARE LEASED. THE LEASE",
+            '  IS PAID EVERY FRIDAY WHEN YOU LOG OFF:',
+            '  $350, THEN HALF AGAIN EACH WEEK.',
+            "  WHAT YOU CAN'T PAY IS ADDED TO NEXT FRIDAY.",
+            '',
+            '  AFTER 6 FRIDAYS THE GAME ENDS. PAY IT ALL',
+            '  AND THE COMPUTERS ARE YOURS.',
+            '  THE CALENDAR ([C]) MARKS EVERY PAYMENT.',
+        ],
+        [
             'THE KEYS',
             '  [D]      ALU: ADD, SUB, AND, OR, XOR, ADDI',
             '  [F]      MEMORY: LB, SB',

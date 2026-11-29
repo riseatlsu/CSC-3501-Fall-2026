@@ -22,3 +22,21 @@
     Understand how unsigned 8-bit binary numbers represent decimal values.
   game_url: "/games/phaser-example/"
   thumbnail: "/games/phaser-example/thumbnail.png"
+
+- title: "Bit Cycler"
+  authors:
+    - "TEAM MEMBER NAMES GO HERE"
+  topic: "Pipelining, Hazards and Branch Prediction"
+  description: >
+    A tycoon + rhythm game where every beat is one CPU clock cycle. You are the
+    processor's control unit: route each instruction to its unit on the beat,
+    stall for data hazards and guess branches, then spend what contracts pay on
+    the hardware that does those jobs for you, from a single-cycle CPU to a
+    pipelined, superscalar one with branch predictors and caches. Earn enough
+    to pay the lease on your computers every Friday for six weeks.
+  learning_objective: >
+    Determine which unit of the processor each instruction must be routed to,
+    when it has to stall for a value that isn't ready yet, and which way a
+    branch is likely to go, and explain how each decision changes the CPI.
+  game_url: "/games/bit-cycler/"
+  thumbnail: "/games/bit-cycler/thumbnail.png"

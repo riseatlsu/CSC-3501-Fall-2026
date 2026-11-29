@@ -4,6 +4,7 @@ import { deliverMail } from './mail.ts';
 import { formatClock, formatMoney } from '../format.ts';
 import { programByName } from '../data/programs.ts';
 import { contractSeconds, fillBoard, isTutorial, payFor, settleJob, type Contract, type DayRecord, type DayTally, type JobResult, type Progress, type Random } from './progress.ts';
+import { payLease, paymentsLeft } from './lease.ts';
 import { afterDay } from './reputation.ts';
 
 // The calendar: one home for the workday (the decisions are in CHANGELOG.md,
@@ -114,12 +115,14 @@ export function finishJob(progress: Progress, contract: Contract, seconds: numbe
 }
 
 /**
- * Ends the day (logging off, or its hours used up): its timecard, then the
- * next morning: offers on their last day go, new ones are dealt (sized to
- * the CPU now), and the tally starts again.
+ * Ends the day (logging off, or its hours used up): its timecard, the lease
+ * if it's a Friday it's due (sim/lease.ts), then the next morning: offers on
+ * their last day go, new ones are dealt (sized to the CPU now), and the tally
+ * starts again.
  */
-export function endDay(progress: Progress, random: Random): { progress: Progress; timecard: DayRecord } {
-  const timecard: DayRecord = { ...progress.today, day: progress.day, out: clockSeconds(progress) };
+export function endDay(ending: Progress, random: Random): { progress: Progress; timecard: DayRecord } {
+  const timecard: DayRecord = { ...ending.today, day: ending.day, out: clockSeconds(ending) };
+  const progress = payLease(ending);
   const day = progress.day + 1;
   const board = progress.board.filter((contract) => contract.expires >= day);
   const history = [...progress.history, timecard].slice(-WORKDAY.historyDays);
@@ -141,14 +144,22 @@ export function recordOf(progress: Progress, day: number): DayRecord | undefined
  * Something marked on the calendar. One list, so new kinds (special
  * contracts, a campaign's deadline) are added here and every screen shows them.
  */
-export type CalendarEvent = { readonly kind: 'offers-end'; readonly offers: readonly string[] };
+export type CalendarEvent = { readonly kind: 'lease'; readonly n: number; readonly bill: string } | { readonly kind: 'offers-end'; readonly offers: readonly string[] };
 
-/** What's marked on a day from today on: the offers on the board whose last day it is, each by who it's from and what it pays now. */
+/**
+ * What's marked on a day from today on: a lease payment (first, so a day's
+ * box shows it: the next one with anything carried over), and the offers on
+ * the board whose last day it is, each by who it's from and what it pays now.
+ */
 export function eventsOn(progress: Progress, day: number): CalendarEvent[] {
   if (day < progress.day) return [];
+  const events: CalendarEvent[] = [];
+  const payment = paymentsLeft(progress.lease).find((each) => each.day === day);
+  if (payment) events.push({ kind: 'lease', n: payment.n, bill: formatMoney(payment.bill) });
   const ending = progress.board.filter((contract) => contract.expires === day && !isTutorial(contract));
   const offer = (contract: Contract) => `${shortClient(programByName(contract.program).client) ?? contract.program} ${formatMoney(payFor(progress, contract))}`;
-  return ending.length > 0 ? [{ kind: 'offers-end', offers: ending.map(offer) }] : [];
+  if (ending.length > 0) events.push({ kind: 'offers-end', offers: ending.map(offer) });
+  return events;
 }
 
 /** A grade's heading on the board (GRADES). */

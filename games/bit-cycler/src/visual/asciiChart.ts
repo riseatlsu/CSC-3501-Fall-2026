@@ -171,7 +171,7 @@ export function calendarPage(weekday: string, date: string, time?: string): stri
 }
 
 /** A day's timecard: its date, when it started and ended, then its jobs and earnings. */
-export function timecard(card: { date: string; in: string; out: string; jobs: number; late: number; earned: string }): string[] {
+export function timecard(card: { date: string; in: string; out: string; jobs: number; late: number; earned: string; lease?: string }): string[] {
   const width = 27;
   return frame([
     spread('TIMECARD', card.date, width),
@@ -181,6 +181,8 @@ export function timecard(card: { date: string; in: string; out: string; jobs: nu
     spread('ON TIME', String(card.jobs - card.late), width),
     spread('LATE (HALF PAY)', String(card.late), width),
     spread('EARNED', card.earned, width),
+    // A Friday the lease is due: paid as the day ends.
+    ...(card.lease ? [null, spread('LEASE DUE NOW', card.lease, width)] : []),
   ]);
 }
 

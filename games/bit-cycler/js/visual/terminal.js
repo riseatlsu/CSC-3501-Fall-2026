@@ -21,15 +21,15 @@ const LCD_TEXTURE = 'lcd';
 /** The DOS menu bar's items, and which one each screen is. */
 const DOS_MENU = ['FILE', 'CONTRACTS', 'SHOP', 'RUN', 'HELP'];
 const DOS_ITEM = {
-    title: 'FILE', settings: 'FILE', saves: 'FILE', dev: 'FILE', motions: 'FILE', board: 'CONTRACTS', calendar: 'CONTRACTS', inbox: 'CONTRACTS', shop: 'SHOP', pipeline: 'RUN',
+    title: 'FILE', settings: 'FILE', saves: 'FILE', dev: 'FILE', motions: 'FILE', board: 'CONTRACTS', calendar: 'CONTRACTS', inbox: 'CONTRACTS', shop: 'SHOP', pipeline: 'RUN', end: 'CONTRACTS',
 };
 /** Where each scene is: a terminal prompt in the modern window's title bar, an app's document name in the classic one. */
 const PATHS = {
-    boot: '~', title: '~', settings: '~/settings', saves: '~/saves', dev: '~/dev', motions: '~/dev/motions', board: '~/contracts', calendar: '~/calendar', inbox: '~/mail', shop: '~/shop', pipeline: '~/run',
+    boot: '~', title: '~', settings: '~/settings', saves: '~/saves', dev: '~/dev', motions: '~/dev/motions', board: '~/contracts', calendar: '~/calendar', inbox: '~/mail', shop: '~/shop', pipeline: '~/run', end: '~/lease',
 };
 const TITLES = {
     title: 'BIT CYCLER', settings: 'BIT CYCLER - SETTINGS', saves: 'BIT CYCLER - SAVES', dev: 'BIT CYCLER - DEVELOPER', motions: 'BIT CYCLER - MOTION LAB', board: 'BIT CYCLER - CONTRACTS',
-    calendar: 'BIT CYCLER - CALENDAR', inbox: 'SMALLWARE MAIL', shop: 'BIT CYCLER - SHOP', pipeline: 'BIT CYCLER - RUN',
+    calendar: 'BIT CYCLER - CALENDAR', inbox: 'SMALLWARE MAIL', shop: 'BIT CYCLER - SHOP', pipeline: 'BIT CYCLER - RUN', end: 'BIT CYCLER - THE LEASE',
 };
 /**
  * Applies an era to a scene: the canvas size and the camera's zoom

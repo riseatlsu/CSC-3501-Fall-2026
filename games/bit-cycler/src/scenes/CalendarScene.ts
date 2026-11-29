@@ -1,3 +1,4 @@
+import { LEASE } from '../data/economy.ts';
 import { CALENDAR_TOUR, CALENDAR_TOUR_ID, type CalendarTarget } from '../data/tours.ts';
 import { formatClock, formatHours, formatMoney } from '../format.ts';
 import { getProgress, updateProgress } from '../save.ts';
@@ -23,6 +24,8 @@ const DETAIL_H = 362;
 /** A day's words in the month (two short lines), and in full beside it. */
 function eventLines(event: CalendarEvent): string[] {
   switch (event.kind) {
+    case 'lease':
+      return [`LEASE PAYMENT ${event.n} OF ${LEASE.payments}: ${event.bill}`, '  PAID WHEN THE DAY ENDS'];
     case 'offers-end':
       return [`LAST DAY FOR ${event.offers.length} OFFER${event.offers.length === 1 ? '' : 'S'}:`, ...event.offers.map((offer) => `  ${offer}`)];
   }
@@ -30,6 +33,8 @@ function eventLines(event: CalendarEvent): string[] {
 
 function eventCell(event: CalendarEvent): string {
   switch (event.kind) {
+    case 'lease':
+      return event.bill;
     case 'offers-end':
       return `${event.offers.length} OFFER${event.offers.length === 1 ? '' : 'S'}`;
   }

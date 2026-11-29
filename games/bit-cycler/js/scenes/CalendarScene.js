@@ -1,3 +1,4 @@
+import { LEASE } from '../data/economy.js';
 import { CALENDAR_TOUR, CALENDAR_TOUR_ID } from '../data/tours.js';
 import { formatClock, formatHours, formatMoney } from '../format.js';
 import { getProgress, updateProgress } from '../save.js';
@@ -20,12 +21,16 @@ const DETAIL_H = 362;
 /** A day's words in the month (two short lines), and in full beside it. */
 function eventLines(event) {
     switch (event.kind) {
+        case 'lease':
+            return [`LEASE PAYMENT ${event.n} OF ${LEASE.payments}: ${event.bill}`, '  PAID WHEN THE DAY ENDS'];
         case 'offers-end':
             return [`LAST DAY FOR ${event.offers.length} OFFER${event.offers.length === 1 ? '' : 'S'}:`, ...event.offers.map((offer) => `  ${offer}`)];
     }
 }
 function eventCell(event) {
     switch (event.kind) {
+        case 'lease':
+            return event.bill;
         case 'offers-end':
             return `${event.offers.length} OFFER${event.offers.length === 1 ? '' : 'S'}`;
     }

@@ -132,6 +132,8 @@ export function timecard(card) {
         spread('ON TIME', String(card.jobs - card.late), width),
         spread('LATE (HALF PAY)', String(card.late), width),
         spread('EARNED', card.earned, width),
+        // A Friday the lease is due: paid as the day ends.
+        ...(card.lease ? [null, spread('LEASE DUE NOW', card.lease, width)] : []),
     ]);
 }
 /** How a month grid's cells are laid out: their width and height in characters, and the lines above the first week. */

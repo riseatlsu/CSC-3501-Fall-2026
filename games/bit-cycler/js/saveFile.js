@@ -4,6 +4,7 @@
 // imported on another computer.
 import { cleanSkillLog } from './rhythm/skills.js';
 import { cleanCompanyJobs, cleanMail } from './sim/mail.js';
+import { cleanLease } from './sim/lease.js';
 import { cleanReputation } from './sim/reputation.js';
 import { CLOCK, COOLING, CPU_PARTS, GRADES, MEMORY_PARTS, WORKDAY } from './data/economy.js';
 import { chipByBits, fitChip, NEW_GAME } from './sim/progress.js';
@@ -109,6 +110,8 @@ function cleanProgress(raw) {
         // Saves from before the inbox have no mail yet (loading delivers the welcome: save.ts) and no jobs counted per company.
         mail: cleanMail(progress.mail),
         companyJobs: cleanCompanyJobs(progress.companyJobs),
+        // Saves from before the lease start theirs on the day they're loaded.
+        lease: cleanLease(raw.lease, Math.round(clamp(progress.day, 1, Number.MAX_SAFE_INTEGER, 1))),
     });
 }
 function isDayRecord(value) {

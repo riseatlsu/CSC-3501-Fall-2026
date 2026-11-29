@@ -35,6 +35,7 @@ import { tierByNumber, type Tier } from '../data/tiers.ts';
 import { cpuFor, trace } from './cpu.ts';
 import { cacheBytes, cachesBelow, cacheShape, cacheWords, missNs, MEMORY_TIMING, ramCycles, type CacheShape, type LowerCache } from './memory.ts';
 import { perfectRun, type PipelineOptions } from './pipeline.ts';
+import type { Lease } from './lease.ts';
 import { deliverMail, type Received } from './mail.ts';
 import { afterJob, NO_REPUTATION, payMultiplier, type Reputation, type ReputationChange } from './reputation.ts';
 import { THERMAL, type ThermalConfig } from './thermal.ts';
@@ -105,6 +106,8 @@ export type Progress = {
   readonly mail: readonly Received[];
   /** Jobs finished for each company (data/companies.ts), by its id: its emails come at 1, 5 and 15. */
   readonly companyJobs: Readonly<Record<string, number>>;
+  /** The lease on Smallware's computers (sim/lease.ts): when it started and what each Friday paid. */
+  readonly lease: Lease;
 };
 
 export const NEW_GAME: Progress = {
@@ -131,6 +134,8 @@ export const NEW_GAME: Progress = {
   reputation: NO_REPUTATION,
   mail: [],
   companyJobs: {},
+  // The lease starts with the game: nothing paid yet (sim/lease.ts).
+  lease: { start: 1, paid: [] },
 };
 
 /** The player has seen a lesson or tour (data/tours.ts TAUGHT_IDS). */

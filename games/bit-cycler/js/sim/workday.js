@@ -4,6 +4,7 @@ import { deliverMail } from './mail.js';
 import { formatClock, formatMoney } from '../format.js';
 import { programByName } from '../data/programs.js';
 import { contractSeconds, fillBoard, isTutorial, payFor, settleJob } from './progress.js';
+import { payLease, paymentsLeft } from './lease.js';
 import { afterDay } from './reputation.js';
 // The calendar: one home for the workday (the decisions are in CHANGELOG.md,
 // 2026-11-01). A day is WORKDAY.hours of your CPU's time, from 9:00. Time
@@ -98,12 +99,14 @@ export function finishJob(progress, contract, seconds, late, random) {
     return { progress: deliverMail(fillBoard(paid, random)), job };
 }
 /**
- * Ends the day (logging off, or its hours used up): its timecard, then the
- * next morning: offers on their last day go, new ones are dealt (sized to
- * the CPU now), and the tally starts again.
+ * Ends the day (logging off, or its hours used up): its timecard, the lease
+ * if it's a Friday it's due (sim/lease.ts), then the next morning: offers on
+ * their last day go, new ones are dealt (sized to the CPU now), and the tally
+ * starts again.
  */
-export function endDay(progress, random) {
-    const timecard = { ...progress.today, day: progress.day, out: clockSeconds(progress) };
+export function endDay(ending, random) {
+    const timecard = { ...ending.today, day: ending.day, out: clockSeconds(ending) };
+    const progress = payLease(ending);
     const day = progress.day + 1;
     const board = progress.board.filter((contract) => contract.expires >= day);
     const history = [...progress.history, timecard].slice(-WORKDAY.historyDays);
@@ -118,13 +121,23 @@ export function dateLine(progress) {
 export function recordOf(progress, day) {
     return progress.history.find((record) => record.day === day);
 }
-/** What's marked on a day from today on: the offers on the board whose last day it is, each by who it's from and what it pays now. */
+/**
+ * What's marked on a day from today on: a lease payment (first, so a day's
+ * box shows it: the next one with anything carried over), and the offers on
+ * the board whose last day it is, each by who it's from and what it pays now.
+ */
 export function eventsOn(progress, day) {
     if (day < progress.day)
         return [];
+    const events = [];
+    const payment = paymentsLeft(progress.lease).find((each) => each.day === day);
+    if (payment)
+        events.push({ kind: 'lease', n: payment.n, bill: formatMoney(payment.bill) });
     const ending = progress.board.filter((contract) => contract.expires === day && !isTutorial(contract));
     const offer = (contract) => `${shortClient(programByName(contract.program).client) ?? contract.program} ${formatMoney(payFor(progress, contract))}`;
-    return ending.length > 0 ? [{ kind: 'offers-end', offers: ending.map(offer) }] : [];
+    if (ending.length > 0)
+        events.push({ kind: 'offers-end', offers: ending.map(offer) });
+    return events;
 }
 /** A grade's heading on the board (GRADES). */
 export function gradeName(contract) {

@@ -1,4 +1,4 @@
-import { GRADES } from '../data/economy.js';
+import { GRADES, LEASE } from '../data/economy.js';
 import { companyOf, shortClient } from '../data/companies.js';
 import { programByName } from '../data/programs.js';
 import { playContract } from '../flow.js';
@@ -11,6 +11,7 @@ import { jobSheet } from '../sim/jobSheet.js';
 import { showcaseLine } from '../sim/showcase.js';
 import { contractSeconds, cpiFor, cpuLine, hasSeen, isLocked, isTight, isTutorial, jobItems, payFor, ratedMhz, withSeen } from '../sim/progress.js';
 import { unreadCount } from '../sim/mail.js';
+import { billOn, leaseOver, nextPayment, owed } from '../sim/lease.js';
 import { statusLine } from '../sim/reputation.js';
 import { THERMAL } from '../sim/thermal.js';
 import { clockSeconds, DAY_END, DAY_SECONDS, DAY_START, dayOver, endDay, fitsToday, gradeName, shortDate, timeLeft, weekday } from '../sim/workday.js';
@@ -105,6 +106,10 @@ export class BoardScene extends Screen {
     reputation;
     /** Where the calendar starts, under the list (for TICK to point at). */
     calendarTop = 0;
+    /** The lease's next payment, beside the calendar page (sim/lease.ts), and where it is (for TICK to point at). */
+    leaseArea = { x: 0, y: 0, w: 0, h: 0 };
+    /** The lease is over: the board hands over to the ending and draws nothing. */
+    ended = false;
     /** Where the job sheet's two detail columns start, and how wide they are (they're centered together, so it depends on the job). */
     columns = { left: 0, leftW: 0, right: 0, rightW: 0 };
     /** The timecard over the board, while it's up (the day ending). */
@@ -115,12 +120,19 @@ export class BoardScene extends Screen {
     /** A restart (clocking out) reuses this scene: nothing from the last day carries over. */
     init() {
         this.card = undefined;
+        this.ended = false;
     }
     /** `tour`: a tour to play even if it's been seen (BRIEFS on the main menu): the board's, or the first day's. */
     create(data) {
         const replayTour = data?.tour;
         this.setUp();
         const progress = getProgress();
+        // The last Friday is over: the game has ended (a save continued after its ending comes back to it).
+        if (leaseOver(progress.lease)) {
+            this.ended = true;
+            this.scene.start('end');
+            return;
+        }
         const worn = progress.chipMaxDial < THERMAL.maxDial ? `   CHIP WORN: MAX ${Math.round(progress.chipMaxDial * 100)}%` : '';
         // The CPU's line starts at the left, so your reputation fits under the money on the right.
         this.header('CONTRACT BOARD', `YOUR CPU: ${cpuLine(progress)}${worn}`).subtitle?.setOrigin(0, 0.5).setX(LAYOUT.left);
@@ -184,7 +196,18 @@ export class BoardScene extends Screen {
         const progress = getProgress();
         const top = this.menu.rowY(Math.max(0, this.contracts.length - 1)) + ROW_H + 34;
         this.calendarTop = top;
-        this.textAt(LIST_X, top, calendarPage(weekday(progress.day), shortDate(progress.day), formatClock(clockSeconds(progress))).join('\n'), TEXT.small).setLineSpacing(0);
+        const page = this.textAt(LIST_X, top, calendarPage(weekday(progress.day), shortDate(progress.day), formatClock(clockSeconds(progress))).join('\n'), TEXT.small).setLineSpacing(0);
+        // Beside the page, the lease's next payment: what it is, and when.
+        const next = nextPayment(progress.lease);
+        if (next) {
+            const carried = owed(progress.lease);
+            const when = next.day === progress.day ? 'TODAY, AT LOG OFF' : `${weekday(next.day).slice(0, 3)} ${shortDate(next.day)}`;
+            const lines = [`LEASE: PAYMENT ${next.n} OF ${LEASE.payments}`, `${formatMoney(next.bill)} DUE ${when}`, ...(carried > 0 ? [`(${formatMoney(carried)} OF IT OWED)`] : [])];
+            const words = this.textAt(page.x + page.width + 28, top + page.height / 2, lines.join('\n'), TEXT.small).setOrigin(0, 0.5).setLineSpacing(4);
+            if (next.day === progress.day || progress.money < next.bill)
+                words.setColor(cssColor(this.era.accent));
+            this.leaseArea = { x: words.x - 8, y: words.y - words.height / 2 - 6, w: words.width + 16, h: words.height + 12 };
+        }
         this.dayBar = this.text(WIDTH / 2, LAYOUT.about, '', TEXT.small).setAlpha(ALPHA.about);
     }
     /**
@@ -211,6 +234,7 @@ export class BoardScene extends Screen {
         const progress = getProgress();
         const over = dayOver(progress);
         const out = formatClock(clockSeconds(progress));
+        const bill = billOn(progress.lease, progress.day);
         const lines = timecard({
             date: shortDate(progress.day),
             in: formatClock(DAY_START),
@@ -218,6 +242,7 @@ export class BoardScene extends Screen {
             jobs: progress.today.jobs,
             late: progress.today.late,
             earned: formatMoney(progress.today.earned),
+            lease: bill === undefined ? undefined : formatMoney(bill),
         });
         const shade = this.add.rectangle(0, 0, WIDTH, 540, this.era.bg, 0.75).setOrigin(0).setDepth(OVERLAY_DEPTH).setInteractive();
         const box = new Box(this, this.era, WIDTH / 2, CARD.y, CARD.w, CARD.h, { strokeWidth: 2 }).setDepth(OVERLAY_DEPTH + 1);
@@ -236,7 +261,11 @@ export class BoardScene extends Screen {
         const { progress } = endDay(getProgress(), Math.random);
         setProgress(progress);
         this.cue('confirm');
-        this.scene.restart();
+        // The last Friday's payment ends the game.
+        if (leaseOver(progress.lease))
+            this.scene.start('end');
+        else
+            this.scene.restart();
     }
     closeTimecard() {
         for (const part of this.card ?? [])
@@ -246,6 +275,8 @@ export class BoardScene extends Screen {
     }
     update() {
         super.update();
+        if (this.ended)
+            return;
         this.guide.update(performance.now());
     }
     /** No pause menu over the timecard: Esc there goes back to work. */
@@ -267,6 +298,7 @@ export class BoardScene extends Screen {
             calendar: { x: LIST_X - 12, y: this.calendarTop - 8, w: LAYOUT.right - LIST_X + 24, h: LAYOUT.about + 12 - (this.calendarTop - 8) },
             workday: { x: this.dayBar.x - this.dayBar.width / 2 - 8, y: LAYOUT.about - 13, w: this.dayBar.width + 16, h: 26 },
             card: { x: WIDTH / 2 - CARD.w / 2 - 6, y: CARD.y - CARD.h / 2 - 6, w: CARD.w + 12, h: CARD.h + 12 },
+            lease: this.leaseArea,
             reputation: { x: this.reputation.x - this.reputation.width - 8, y: LAYOUT.subtitle - 12, w: this.reputation.width + 16, h: 24 },
         };
         return areas[target];

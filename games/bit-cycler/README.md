@@ -8,7 +8,9 @@ Made for CSC 3501 (Computer Organization), Fall 2026.
 
 The game opens on a dark screen: press any key to switch the computer on. It boots from your save, then shows the main menu as the computer's own disk.
 
-**The goal.** Take contracts from the board. Each one is a program you play as a song: notes fall to a line, one beat per clock cycle, and each note is an instruction. Finish, get paid, and spend it in the shop on a faster CPU, so bigger contracts come within reach. A mistake never ends a song: the CPU just loses a cycle, and the results show what it cost.
+**The goal: pay the lease.** Smallware's computers are leased, and the lease is paid every Friday when you log off: $350 the first week, then half again each week ($525, $788, $1,181, $1,772, $2,658). Whatever you can't pay is added to the next Friday. After the sixth Friday the game ends: congratulations if Smallware paid it all, and the computers carried out if it didn't. The calendar marks every payment, and the board shows the next one beside the date.
+
+**Earning it.** Take contracts from the board. Each one is a program you play as a song: notes fall to a line, one beat per clock cycle, and each note is an instruction. Finish, get paid, and spend it in the shop on a faster CPU, so bigger contracts come within reach. A mistake never ends a song: the CPU just loses a cycle, and the results show what it cost.
 
 **Playing a song**
 | Key | What it does |

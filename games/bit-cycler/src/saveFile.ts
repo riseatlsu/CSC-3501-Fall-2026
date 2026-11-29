@@ -4,6 +4,7 @@
 // imported on another computer.
 import { cleanSkillLog } from './rhythm/skills.ts';
 import { cleanCompanyJobs, cleanMail } from './sim/mail.ts';
+import { cleanLease } from './sim/lease.ts';
 import { cleanReputation } from './sim/reputation.ts';
 
 import { CLOCK, COOLING, CPU_PARTS, GRADES, MEMORY_PARTS, WORKDAY } from './data/economy.ts';
@@ -117,6 +118,8 @@ function cleanProgress(raw: Record<string, unknown>): Progress {
     // Saves from before the inbox have no mail yet (loading delivers the welcome: save.ts) and no jobs counted per company.
     mail: cleanMail(progress.mail),
     companyJobs: cleanCompanyJobs(progress.companyJobs),
+    // Saves from before the lease start theirs on the day they're loaded.
+    lease: cleanLease(raw.lease, Math.round(clamp(progress.day, 1, Number.MAX_SAFE_INTEGER, 1))),
   });
 }
 

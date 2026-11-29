@@ -5,6 +5,7 @@ import { BootScene } from './scenes/BootScene.js';
 import { CalendarScene } from './scenes/CalendarScene.js';
 import { InboxScene } from './scenes/InboxScene.js';
 import { DevScene } from './scenes/DevScene.js';
+import { EndScene } from './scenes/EndScene.js';
 import { MotionsScene } from './scenes/MotionsScene.js';
 import { PipelineScene } from './scenes/PipelineScene.js';
 import { SavesScene } from './scenes/SavesScene.js';
@@ -37,7 +38,7 @@ const game = new Phaser.Game({
     // Keyboard is handled in input/keys.ts; Phaser's plugin double-fires keys within a frame.
     input: { keyboard: false },
     // The first scene starts the game: the intro, then the main menu ('title').
-    scene: [BootScene, TitleScene, SettingsScene, SavesScene, DevScene, MotionsScene, BoardScene, CalendarScene, InboxScene, ShopScene, PipelineScene],
+    scene: [BootScene, TitleScene, SettingsScene, SavesScene, DevScene, MotionsScene, BoardScene, CalendarScene, InboxScene, ShopScene, PipelineScene, EndScene],
 });
 installCheats(game);
 if (new URLSearchParams(location.search).has('fps'))

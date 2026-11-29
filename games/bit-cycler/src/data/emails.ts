@@ -6,7 +6,8 @@
 // rule is a case in deliverMail. Later rewards or bills are a new field.
 
 import { COMPANIES, SMALLWARE } from './companies.ts';
-import { REPUTATION } from './economy.ts';
+import { LEASE, REPUTATION } from './economy.ts';
+import { formatMoney } from '../format.ts';
 
 /** When an email arrives: at the start of a game, once you've done `count` jobs for a company, or on reaching a reputation level. */
 export type MailRule = { readonly kind: 'start' } | { readonly kind: 'jobs'; readonly company: string; readonly count: number } | { readonly kind: 'level'; readonly level: string };
@@ -105,6 +106,24 @@ export const EMAILS: readonly Email[] = [
       'STATUS: jobs on time build our name, and a bigger name pays better. Late jobs hurt it.',
       '',
       'THE SHOP: press S. Faster parts mean bigger jobs.',
+      '',
+      JO,
+    ],
+    when: { kind: 'start' },
+  },
+  {
+    // The campaign's goal (sim/lease.ts): why the Fridays matter.
+    id: 'lease',
+    from: SMALLWARE.name,
+    subject: 'ABOUT THE COMPUTERS',
+    body: [
+      'Something I should have said sooner: our computers, yours too, are leased from Ironclad Leasing.',
+      '',
+      `We pay every Friday when you log off: ${formatMoney(LEASE.first)} this week, and half again each week after. ${LEASE.payments} payments and the computers are ours.`,
+      '',
+      "Anything we can't pay is added to the next Friday. Still owing after the last one, and Ironclad takes them back.",
+      '',
+      'No pressure!',
       '',
       JO,
     ],

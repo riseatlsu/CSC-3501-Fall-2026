@@ -208,6 +208,21 @@ export const WORKDAY = {
     historyDays: 62,
 };
 /**
+ * The campaign's goal (sim/lease.ts): Smallware's computers are leased, and
+ * the lease is paid every Friday when the day ends, `payments` times. The
+ * first payment is `first`, and each one after is `growth` times the last
+ * (rounded to the dollar): $350, $525, $788, $1,181, $1,772, $2,658. What
+ * can't be paid carries over to the next Friday. After the last Friday the
+ * game ends, paid in full or not.
+ */
+export const LEASE = {
+    first: 350,
+    growth: 1.5,
+    payments: 6,
+    /** The weekday it's due (0 = Monday): Friday. */
+    weekday: 4,
+};
+/**
  * Jobs are sized to your CPU: each grade takes this share of its deadline
  * on your hardware, played perfectly. Easy jobs leave room for mistakes;
  * stretch jobs are tight (a sloppy run is late), and pay more for it.
