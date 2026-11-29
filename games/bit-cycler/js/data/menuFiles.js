@@ -44,7 +44,7 @@ export function readCommand(era, name, ext) {
 export function listingFooter(era, files) {
     return era.computer.shell ? `total ${files}` : `${String(files).padStart(8)} FILE(S)`;
 }
-/** Letters for the big titles, 5 x 5 pixels each ('#' lit). */
+/** Letters for the big titles, 5 pixels tall ('#' lit), most 5 wide; lowercase sits a pixel lower. */
 const BLOCK_LETTERS = {
     // Digits and a colon, for the board's clock.
     '0': ['.###.', '#...#', '#...#', '#...#', '.###.'],
@@ -74,6 +74,10 @@ const BLOCK_LETTERS = {
     T: ['#####', '..#..', '..#..', '..#..', '..#..'],
     W: ['#...#', '#...#', '#.#.#', '##.##', '#...#'],
     Y: ['#...#', '.#.#.', '..#..', '..#..', '..#..'],
+    // Lowercase, for the operating system's name on the boot's splash (SmallOS).
+    a: ['.....', '.###.', '#...#', '#..##', '.##.#'],
+    l: ['##.', '.#.', '.#.', '.#.', '.##'],
+    m: ['.....', '####.', '#.#.#', '#.#.#', '#.#.#'],
 };
 /**
  * A word in the block letters as 5 rows of pixels ('#' lit), a blank column

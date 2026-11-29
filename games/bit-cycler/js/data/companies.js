@@ -82,12 +82,14 @@ export function shortClient(client) {
 /**
  * SMALLWARE: the player's employer, a small start-up running jobs for the
  * five companies, as early Microsoft did for the hardware makers. Made up.
- * The boot's splash spells its name. The player's computer is one of its
- * terminals, so `host` names it (the window bar, the boot's and the main
- * menu's prompts). `signature` signs its founder's emails.
+ * Its computers run its own operating system, `os`, whose name the boot's
+ * splash spells. The player's computer is one of its terminals, so `host`
+ * names it (the window bar, the boot's and the main menu's prompts).
+ * `signature` signs its founder's emails.
  */
 export const SMALLWARE = {
     name: 'SMALLWARE',
+    os: 'SmallOS',
     host: 'smallware',
     signature: '- Jo Kessler, founder',
 };

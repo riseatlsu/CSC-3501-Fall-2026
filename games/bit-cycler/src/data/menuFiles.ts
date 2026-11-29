@@ -55,7 +55,7 @@ export function listingFooter(era: Era, files: number): string {
 /** A text file in the menu: its name for the big title, and its pages. */
 export type TextFile = { readonly title: string; readonly pages: readonly (readonly string[])[] };
 
-/** Letters for the big titles, 5 x 5 pixels each ('#' lit). */
+/** Letters for the big titles, 5 pixels tall ('#' lit), most 5 wide; lowercase sits a pixel lower. */
 const BLOCK_LETTERS: Readonly<Record<string, readonly string[]>> = {
   // Digits and a colon, for the board's clock.
   '0': ['.###.', '#...#', '#...#', '#...#', '.###.'],
@@ -85,6 +85,10 @@ const BLOCK_LETTERS: Readonly<Record<string, readonly string[]>> = {
   T: ['#####', '..#..', '..#..', '..#..', '..#..'],
   W: ['#...#', '#...#', '#.#.#', '##.##', '#...#'],
   Y: ['#...#', '.#.#.', '..#..', '..#..', '..#..'],
+  // Lowercase, for the operating system's name on the boot's splash (SmallOS).
+  a: ['.....', '.###.', '#...#', '#..##', '.##.#'],
+  l: ['##.', '.#.', '.#.', '.#.', '.##'],
+  m: ['.....', '####.', '#.#.#', '#.#.#', '#.#.#'],
 };
 
 /**

@@ -20,7 +20,9 @@ const WARM_UP_MS = 1100;
 /** How fast the loading scroll pours out, per line (ms). */
 const SCROLL_MS = 24;
 /** The splash climbs a line every this many ms, like the up arrow tapped. */
-const SPLASH_STEP_MS = 120;
+const SPLASH_STEP_MS = 280;
+/** How long the splash stays once it's in place, before the menu (ms). */
+const SPLASH_HOLD_MS = 1600;
 /** Tags of a modern boot log: "[  OK  ]" in green, "[ WARN ]" in orange. */
 const TAGS = { OK: '[  OK  ] ', WARN: '[ WARN ] ' } as const;
 
@@ -246,11 +248,11 @@ export class BootScene extends Screen {
   }
 
   /**
-   * The splash, as the program starts: the screen clears and SMALLWARE (the
-   * company whose computer this is; the main menu then types BIT CYCLER)
-   * scrolls up from the bottom in big block letters, a whole line at a time
-   * like the up arrow tapped, with the start-up chime and the tagline under
-   * it; then on to the menu.
+   * The splash, as the program starts: the screen clears and SmallOS (the
+   * operating system of Smallware's computers; the main menu then types BIT
+   * CYCLER) scrolls up from the bottom in big block letters, a whole line at
+   * a time like the up arrow tapped, with the start-up chime; then on to the
+   * menu.
    */
   private splash(): void {
     if (this.stage !== 'on') return;
@@ -258,16 +260,15 @@ export class BootScene extends Screen {
     this.rows = [];
     this.cursor.setVisible(false);
     // On the black boot screen, the title in a bright color the era owns.
-    const lines = banner(SMALLWARE.name);
+    const lines = banner(SMALLWARE.os);
     const title = this.textAt(WIDTH / 2, 0, lines.join('\n'), 30).setColor(cssColor(this.era.computer.splash)).setLineSpacing(0);
     title.setScale(Math.min(1.6, 840 / title.width)).setOrigin(0.5, 0);
     // Its place, then below the screen: it climbs a line of its text at a time, no in-betweens.
     const height = title.displayHeight;
-    const goal = HEIGHT / 2 - 40 - height / 2;
+    const goal = HEIGHT / 2 - height / 2;
     const step = height / lines.length;
     const steps = Math.ceil((HEIGHT - goal) / step);
     title.setY(goal + steps * step);
-    const tagline = this.line(WIDTH / 2, goal + height + 28, 'A CPU TYCOON WHERE EVERY BEAT IS ONE CLOCK CYCLE').setOrigin(0.5, 0).setAlpha(0);
     const chime = startupChime(this);
     for (let n = 1; n <= steps; n++) {
       this.time.delayedCall(SPLASH_STEP_MS * n, () => {
@@ -275,9 +276,10 @@ export class BootScene extends Screen {
         this.cue('move');
       });
     }
-    this.tweens.add({ targets: tagline, alpha: 0.8, delay: SPLASH_STEP_MS * steps + 200, duration: 700 });
-    // Hold for most of the chime (less after the first boot), then the menu.
-    this.time.delayedCall(Math.max(2400, chime * 750) * (this.speed < 1 ? 0.7 : 1), () => this.finish());
+    // Hold once it's up, and for most of the chime (less after the first boot), then the menu.
+    const shorter = this.speed < 1 ? 0.7 : 1;
+    const hold = Math.max(SPLASH_STEP_MS * steps + SPLASH_HOLD_MS * shorter, chime * 750 * shorter);
+    this.time.delayedCall(hold, () => this.finish());
   }
 
   /** On to the main menu (any key skips there). */
