@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101820" />
+  <meta name="description" content="Guide Chuck through randomized robot-factory mazes and learn C programming operators through 30 interactive challenges." />
+  <title>Chuck and the Robot Factory | Learn C Operators</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Keep this order: the game engine depends on the preceding scripts. -->
+  <script src="levels.js" defer></script>
+  <script src="questions.js" defer></script>
+  <script src="maze.js" defer></script>
+  <script src="controls.js" defer></script>
+  <script src="renderer.js" defer></script>
+  <script src="ui.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Level navigation">
+      <div class="brand">
+        <div class="brand-symbol">C<span>+</span></div>
+        <div>
+          <div class="brand-title">CHUCK<span class="dot">.</span></div>
+          <div class="brand-subtitle">THE ROBOT FACTORY</div>
+        </div>
+      </div>
+      <div class="sidebar-label">TRAINING PROGRAM <span>01 / 05</span></div>
+      <nav id="levelNav" class="level-nav" aria-label="Training levels"></nav>
+      <div class="sidebar-footer">
+        <div class="signal-dot"></div>
+        FACTORY SYSTEMS ONLINE
+        <div class="footer-small">CSC • C Operator Training</div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="crumb">FACTORY / <span id="crumbLevel">SECTOR 01</span></div>
+        <div class="top-actions">
+          <span class="pill" id="tutorMode">● PRACTICE CHECKER</span>
+          <button id="helpButton" class="icon-button" type="button"
+                  title="Review the current lesson" aria-label="Review lesson">?</button>
+          <button id="resetButton" class="icon-button" type="button"
+                  title="Reset all saved progress" aria-label="Reset all saved progress">↻</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="heading-row">
+          <div>
+            <div class="eyebrow" id="chapter">MODULE 01 — ARITHMETIC</div>
+            <h1 id="levelHeading">The Assembly Line</h1>
+            <p id="levelDesc">Power up the basic assembly equipment.</p>
+          </div>
+          <div class="level-counter">
+            <strong id="levelCount">01</strong><span> / 05</span>
+            <div>SECTOR</div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <section class="game-panel" aria-label="Playable game area">
+            <div class="panel-toolbar">
+              <div>
+                <span class="live-dot"></span>
+                <span>LIVE FACTORY FEED</span>
+                <span class="toolbar-mono">CAM_01</span>
+              </div>
+              <div class="toolbar-right">WASD / ARROW KEYS <span class="toolbar-icons">✣</span></div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="factoryCanvas" width="910" height="630"
+                      aria-label="Factory maze showing Chuck, collectible machine parts, and the exit gate"></canvas>
+              <div class="canvas-corner corner-tl"></div>
+              <div class="canvas-corner corner-tr"></div>
+              <div class="canvas-corner corner-bl"></div>
+              <div class="canvas-corner corner-br"></div>
+            </div>
+            <div class="game-bottom">
+              <div class="map-legend">
+                <span><i class="legend-dot chuck-dot"></i>CHUCK</span>
+                <span><i class="legend-dot item-dot"></i>ITEM</span>
+                <span><i class="legend-dot exit-dot"></i>EXIT</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="info-column">
+            <section class="info-panel mission-panel">
+              <div class="panel-heading">
+                <span>01 <b>/ MISSION OBJECTIVE</b></span>
+                <span class="panel-icon">⌖</span>
+              </div>
+              <h2>Collect. Learn.<br><span>Escape.</span></h2>
+              <p id="missionText">Explore the factory, solve C operator challenges, and collect every required part to unlock the exit.</p>
+              <div class="progress-header">
+                <span>ITEMS COLLECTED</span>
+                <span id="progressText">0 / 5</span>
+              </div>
+              <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+              <div id="itemChecklist" class="item-checklist"></div>
+            </section>
+
+            <section class="info-panel status-panel">
+              <div class="panel-heading">
+                <span>02 <b>/ CHUCK STATUS</b></span>
+                <span class="panel-icon">◈</span>
+              </div>
+              <div class="robot-status">
+                <div class="robot-portrait">
+                  <svg viewBox="0 0 90 90" aria-hidden="true">
+                    <rect x="20" y="23" width="50" height="44" rx="12" fill="#ffd66d" stroke="#302a22" stroke-width="4"/>
+                    <rect x="29" y="36" width="12" height="13" rx="4" fill="#10252b"/>
+                    <rect x="49" y="36" width="12" height="13" rx="4" fill="#10252b"/>
+                    <path d="M36 56Q45 63 54 56" fill="none" stroke="#10252b" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M45 23v-10" stroke="#ffd66d" stroke-width="4"/>
+                    <circle cx="45" cy="11" r="5" fill="#54dbbf"/>
+                    <rect x="12" y="39" width="8" height="18" rx="4" fill="#93a7b0"/>
+                    <rect x="70" y="39" width="8" height="18" rx="4" fill="#93a7b0"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>CHUCK-01</strong>
+                  <span id="statusLabel">READY TO LEARN</span>
+                  <div class="status-bars"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              <div class="skill-box">
+                <span>SKILL EQUIPPED</span>
+                <strong id="skillLabel">Not yet learned</strong>
+              </div>
+              <div class="machine-box" aria-live="polite">
+                <div class="machine-label">◈ LIVE C MACHINE STATE</div>
+                <code id="machineExpression">No expression executed yet</code>
+                <div id="machineResult" class="machine-result">Awaiting first item</div>
+                <div id="machineDescription" class="machine-description">
+                  Solve a C challenge to change the factory state.
+                </div>
+              </div>
+            </section>
+
+            <section class="hint-panel">
+              <span class="hint-icon">✦</span>
+              <div>
+                <strong>FIELD NOTES</strong>
+                <p id="fieldNote">Move with WASD or arrow keys. Step onto glowing parts to solve challenges; collect them all to open the exit.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <footer class="workspace-footer">
+          <span>CHUCK AND THE ROBOT FACTORY · SHOWCASE EDITION</span>
+          <span>BUILD / LEARN / REPEAT <span class="tiny-star">✳</span></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true"
+         aria-label="Factory training and challenge information"></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
