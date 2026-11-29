@@ -25,7 +25,11 @@
 
 - title: "Bit Cycler"
   authors:
-    - "TEAM MEMBER NAMES GO HERE"
+    - "Stewart Greathouse"
+    - "Javin Vezinat"
+    - "Ishaan Acharya"
+    - "Phuc Dinh"
+    - "Dimani Richardson"
   topic: "Pipelining, Hazards and Branch Prediction"
   description: >
     A tycoon + rhythm game where every beat is one CPU clock cycle. You are the
