@@ -22,3 +22,22 @@
     Understand how unsigned 8-bit binary numbers represent decimal values.
   game_url: "/games/phaser-example/"
   thumbnail: "/games/phaser-example/thumbnail.png"
+
+- title: "ISV Meridian"
+  authors:
+    - "Carson Bourgeois"
+    - "Hudson Vu"
+    - "Katlin Ramirez"
+    - "Lydia Woldemichael"
+    - "Quentin Bordelon"
+  topic: "Digital logic and computer organization"
+  description: >
+    Repair seven starship systems by wiring combinational and sequential circuits
+    and writing 16-bit assembly firmware, using live signals and test cases to
+    verify every solution.
+  learning_objective: >
+    Given a Boolean specification, truth table, or clocked-memory behavior, build
+    a circuit that passes every test case, and translate arithmetic and bitwise
+    operations into 16-bit assembly that passes a supplied test suite.
+  game_url: "/games/isv-meridian/"
+  thumbnail: "/games/isv-meridian/thumbnail.png"
