@@ -33,6 +33,22 @@
   game_url: "/games/phaser-example/"
   thumbnail: "/games/phaser-example/thumbnail.png"
 
+- title: "Bitbound: The Binary Knight"
+  authors:
+    - "Nathan Johnson"
+    - "Simeon Orji"
+    - "Donavan Heggs"
+    - "James Neal"
+  topic: "Number Representation"
+  description: >
+    Explore a fantasy computer kingdom in an untimed, turn-based adventure.
+    Power attacks and repair the land by converting unsigned binary, two's
+    complement, and IEEE 754 values to defeat Nullwyrm and rescue Ada.
+  learning_objective: >
+    Encode and decode unsigned binary and eight-bit two's complement integers,
+    assemble IEEE 754 binary32 values, and explain parity's limitations.
+  game_url: "/games/binary-survival/"
+  thumbnail: "/games/binary-survival/thumbnail.png"
 - title: "Unqualified CPU Repair Shop"
   authors:
     - "Alex Landry"
