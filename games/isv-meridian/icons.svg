@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ISV Meridian icon set">
+  <symbol id="icon-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.75 18.5 9v7.25L12 21.25 5.5 16.25V9Z"/>
+    <path d="M12 7.25 15.5 13l-3.5-1.4L8.5 13Z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7" y="7" width="10" height="10" rx="1.5"/>
+    <rect x="10" y="10" width="4" height="4" rx=".75"/>
+    <path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>
+  </symbol>
+  <symbol id="icon-circuit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12h4l2.5-5 4 10 2.5-5h5"/>
+    <circle cx="3" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+    <circle cx="21" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+    <circle cx="9.5" cy="7" r="1" fill="currentColor" stroke="none"/>
+    <circle cx="14.5" cy="17" r="1" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19v-3M10 19v-7M15 19V8M20 19V4"/>
+  </symbol>
+  <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.5"/>
+    <path d="M12 7v5l3.5 2"/>
+    <path d="M4 4l1.5 1.5M20 4l-1.5 1.5" opacity=".55"/>
+  </symbol>
+  <symbol id="icon-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.75 14.3 9.7 21.25 12 14.3 14.3 12 21.25 9.7 14.3 2.75 12 9.7 9.7Z"/>
+  </symbol>
+</svg>
