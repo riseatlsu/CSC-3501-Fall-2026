@@ -149,8 +149,12 @@ let drag = null, dragJustEnded = false;
 function tileAt(x, y) { const el = document.elementFromPoint(x, y); return el ? el.closest('.tile') : null; }
 function onDragStart(e, kind, type, from) {
   if (!G || G.running || e.button > 0) return;
+  clearSelection();
   drag = { kind, type, from, x0: e.clientX, y0: e.clientY, started: false, id: e.pointerId };
 }
+function clearSelection() { const sel = window.getSelection && window.getSelection(); if (sel && sel.rangeCount) sel.removeAllRanges(); }
+// While a part is being dragged, the browser must not start selecting text.
+document.addEventListener('selectstart', e => { if (drag) e.preventDefault(); });
 document.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return;
   const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
