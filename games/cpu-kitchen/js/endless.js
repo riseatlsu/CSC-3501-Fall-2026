@@ -72,9 +72,12 @@ function makeRound(r) {
 }
 
 function hearts() { return '❤️'.repeat(Math.max(E.lives, 0)) + '🖤'.repeat(3 - Math.max(E.lives, 0)); }
-function renderLives() { $('livesStat').textContent = hearts(); }
+function renderLives() { $('livesStat').textContent = hearts(); $('livesStat').title = `${Math.max(E.lives, 0)} of 3 lives. Click for the rules.`; }
 
-function startEndless() { E = { round: 1, lives: 3 }; playRound(); }
+function startEndless() {
+  E = { round: 1, lives: 3 }; playRound();
+  if (!load('cpuKitchenEndlessSeen', false)) showEndlessRules();
+}
 function playRound() {
   setupBoard(makeRound(E.round), `🍽️ Endless · Round ${E.round}`, -1, 'endless');
   renderLives();

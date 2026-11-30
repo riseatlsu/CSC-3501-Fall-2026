@@ -68,22 +68,25 @@ const LEVELS = [
   },
   {
     title: 'First Dish', short: 'ADD with the ALU',
+    intro: { tag: 'ALU', title: '🔥 New: the ALU and 🥣 Registers', text: '<b>Registers</b> are tiny, super-fast storage inside the CPU: R1, R2, R3… The <b>ALU</b> (Arithmetic Logic Unit) is the part that does math.<br><br><code>ADD R1, R2, R3</code> means <b>R1 = R2 + R3</b>. Where are R2 and R3 kept, and which part can add them?' },
     goal: 'Serve the ADD order.',
-    parts: ['PC', 'MEM', 'IR', 'CU', 'REG', 'ALU', 'CACHE'], budget: 22, par: 20, orders: [O.add(1, 2, 3)],
-    hint: 'After decoding, the chef tells the 🥣 Registers to send R2 and R3 to the 🔥 ALU. The answer goes back to the Registers. (You won\'t need the Cache yet.)',
+    parts: ['PC', 'MEM', 'IR', 'CU', 'REG', 'ALU'], budget: 22, par: 20, orders: [O.add(1, 2, 3)],
+    hint: 'After decoding, the chef tells the 🥣 Registers to send R2 and R3 to the 🔥 ALU. The answer goes back to the Registers.',
     path: '👨‍🍳 CU → 🥣 Registers → 🔥 ALU → 🥣 Registers',
     learn: 'ADD never touches memory. Its numbers live in the <b>registers</b>, the <b>ALU</b> adds them, and the answer goes back into a register.',
   },
   {
     title: 'Pantry Run', short: 'LOAD & STORE',
+    intro: { tag: 'LOAD & STORE', title: '🥫 New: LOAD and STORE', text: 'Registers are fast but tiny, so most data lives in <b>memory</b>.<br><br><b>LOAD</b> copies a value <b>from memory into a register</b>. <b>STORE</b> copies a register <b>back into memory</b>. Same two parts, opposite directions.<br><br>Memory is slow: every trip costs <b>10 clock cycles</b> 🐢.' },
     goal: 'Serve all three orders: load, add, store.',
-    parts: ['PC', 'MEM', 'IR', 'CU', 'REG', 'ALU', 'CACHE'], budget: 24, par: 22, orders: [O.load(1, 10), O.add(3, 1, 2), O.store(3, 11)],
+    parts: ['PC', 'MEM', 'IR', 'CU', 'REG', 'ALU'], budget: 24, par: 22, orders: [O.load(1, 10), O.add(3, 1, 2), O.store(3, 11)],
     hint: 'LOAD: the chef asks 🥫 Memory, which sends the value to the 🥣 Registers. STORE goes the other way: 🥣 Registers → 🥫 Memory.',
     path: 'LOAD: CU → Memory → Registers · STORE: CU → Registers → Memory',
     learn: 'Different instructions take <b>different paths</b> through the CPU. LOAD moves data memory → register, STORE moves register → memory, and ADD stays between the registers and the ALU.',
   },
   {
     title: 'Rush Hour', short: 'The cache',
+    intro: { tag: 'Cache', title: '🧊 New: the cache', text: 'A <b>cache</b> is a small, fast copy of memory kept close to the CPU.<br><br>The first time a value is needed, it isn\'t there yet: a <b>miss</b>, so it\'s fetched from memory (10 cycles) and a copy is kept. After that, asking for the same value is a <b>hit</b>: just 1 cycle ⚡.<br><br>This level has a <b>clock-cycle limit</b>, and all three orders want the same value…' },
     goal: 'Serve all three LOADs in <b>30 clock cycles or less</b>.',
     parts: ['PC', 'MEM', 'IR', 'CU', 'REG', 'ALU', 'CACHE'], budget: 22, par: 21, limit: 30,
     orders: [O.load(1, 10), O.load(2, 10), O.load(3, 10)],
@@ -93,6 +96,7 @@ const LEVELS = [
   },
   {
     title: 'Full Menu', short: 'Everything + JUMP',
+    intro: { tag: 'JUMP', title: '🔢 New: JUMP', text: 'Normally the <b>Program Counter</b> just moves on to the next ticket.<br><br><b>JUMP</b> changes the Program Counter on purpose, so a different ticket comes next. That\'s how a program goes back and repeats. JUMP doesn\'t need any data: the Control Unit just has to reach the PC.' },
     goal: 'Serve the whole menu in <b>40 clock cycles or less</b>.',
     parts: ['PC', 'MEM', 'IR', 'CU', 'REG', 'ALU', 'CACHE'], budget: 26, par: 23, limit: 40,
     orders: [O.load(1, 10), O.add(3, 1, 2), O.store(3, 11), O.jump(0)],
@@ -102,6 +106,7 @@ const LEVELS = [
   },
   {
     title: 'If This, Then That', short: 'BEQ: branches',
+    intro: { tag: 'BEQ', title: '🔀 New: BEQ (branch if equal)', text: 'This is how a CPU makes decisions.<br><br><code>BEQ R1, R2, 0</code> means: <b>if R1 equals R2, jump to ticket #0</b>, otherwise keep going. To decide, two registers have to be <b>compared</b> (which part does math?), and the answer has to be able to <b>change the Program Counter</b>.<br><br>Every <code>if</code> and loop in a program becomes a branch like this.' },
     goal: 'Serve the menu, including two <b>BEQ</b> (branch if equal) orders.',
     parts: ['PC', 'MEM', 'IR', 'CU', 'REG', 'ALU', 'CACHE'], budget: 23, par: 21,
     orders: [O.add(1, 2, 3), O.beq(1, 2, 0), O.beq(2, 2, 0)],
@@ -111,6 +116,7 @@ const LEVELS = [
   },
   {
     title: 'Smart Pantry', short: 'Address math',
+    intro: { tag: 'Address math', title: '🧮 New: calculating an address', text: '<code>LOAD R1, 8(R3)</code> means: load from memory address <b>R3 + 8</b>.<br><br>Memory can\'t be read until that address is worked out, and working it out is an addition. So this LOAD needs a stop at the part that adds <b>before</b> it reaches memory.<br><br>That\'s how a program reads <code>array[i]</code>: the same instruction, a different address each time.' },
     goal: 'Serve the menu. One LOAD has to <b>calculate</b> its address first.',
     parts: ['PC', 'MEM', 'IR', 'CU', 'REG', 'ALU', 'CACHE'], budget: 24, par: 22,
     orders: [O.loadOff(1, 8, 3), O.add(3, 1, 2), O.store(3, 11)],

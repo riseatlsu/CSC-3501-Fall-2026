@@ -218,6 +218,34 @@ function showHow() {
   $('hGo').onclick = closeModal;
 }
 
+/* ---------- "New today" card: the level's new idea, shown before the puzzle ---------- */
+function showIntro(i) {
+  const it = LEVELS[i].intro; if (!it) return;
+  const seen = load('cpuKitchenIntroSeen', []);
+  if (!seen.includes(i)) { seen.push(i); save('cpuKitchenIntroSeen', seen); }
+  openModal(`<div class="kicker">Level ${i + 1} · ${LEVELS[i].title}</div><h3>${it.title}</h3>
+    <div class="intro-text">${it.text}</div>
+    <div class="intro-goal"><span class="goal-tag">GOAL</span> ${LEVELS[i].goal}</div>
+    <p class="intro-reopen">You can reopen this card from the <b>🆕 ${it.tag} · What's new?</b> button next to the goal.</p>
+    <div class="card-actions"><button class="btn go" id="iGo">Let's build! →</button></div>`);
+  $('iGo').onclick = closeModal;
+}
+
+/* ---------- Endless rules: how the hearts work ---------- */
+function showEndlessRules(then) {
+  save('cpuKitchenEndlessSeen', true);
+  openModal(`<div class="kicker">🍽️ Endless Service</div><h3>Random menus that get harder</h3>
+    <p>Every round brings a new menu and a fresh, empty floor. Build a kitchen that serves it, then press ▶ Open kitchen.</p>
+    <div class="rules">
+      <div class="rule"><span>❤️❤️❤️</span><div>You start with <b>3 lives</b>.</div></div>
+      <div class="rule"><span>💔</span><div>You <b>lose a life</b> when an order gets <b>stuck</b>, when a rush round goes over its <b>cycle limit</b>, or when you serve a round <b>over budget</b>.</div></div>
+      <div class="rule"><span>✨</span><div>Serve a round on the <b>first try</b> at the <b>chef's price</b> (the cheapest kitchen) to <b>win a life back</b>, up to 3.</div></div>
+      <div class="rule"><span>🖤</span><div>At 0 lives the kitchen closes. Your best score is how many rounds you served.</div></div>
+    </div>
+    <div class="card-actions"><button class="btn go" id="eGo">${then ? 'Start Round 1 →' : 'Got it'}</button></div>`);
+  $('eGo').onclick = () => { closeModal(); if (then) then(); };
+}
+
 /* ---------- Story intro (shown once, before Level 1) ---------- */
 function showStory(then) {
   save('cpuKitchenStorySeen', true);

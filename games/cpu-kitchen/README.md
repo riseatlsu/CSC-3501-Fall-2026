@@ -43,6 +43,8 @@ This is measured in the game. A player can only finish a level by building a wor
 
 Press **▶ Play** on the title screen. It always starts the next level you haven't beaten (and Endless once every level is done). The first time, a short story sets the scene: you're the new manager of a kitchen that opens tonight, every order is a CPU instruction, and every station is a part of a CPU.
 
+**New ideas are taught before the puzzle.** Levels 2–7 each open with a short **"New"** card that explains the level's new idea (the ALU and registers, LOAD/STORE, the cache, JUMP, BEQ, address calculation) without giving away the belts. A **🆕 … · What's new?** button next to the goal reopens it at any time.
+
 1. **Drag a part** from the Parts list onto an empty floor tile (each part has a cost). Or tap the part, then tap a tile.
 2. **Drag a placed part** to move it. Its belts come along. Drop it on another part to swap them.
 3. **Tap two placed parts** to add a conveyor belt between them (💰1). Tap the same pair again to remove it.
@@ -71,7 +73,7 @@ Pages start locked 🔒 and unlock as the player beats the level that teaches th
 | Level | Orders | What it teaches |
 |---|---|---|
 | 1 · Take the Order | Read ticket #0 | Fetch & decode: PC → Memory → IR → Control Unit |
-| 2 · First Dish | `ADD R1, R2, R3` | ALU instructions use Registers → ALU → Registers (no memory). The cache is a decoy you can't afford |
+| 2 · First Dish | `ADD R1, R2, R3` | ALU instructions use Registers → ALU → Registers (no memory) |
 | 3 · Pantry Run | `LOAD`, `ADD`, `STORE` | Different instructions take different paths: LOAD is memory → register, STORE is register → memory |
 | 4 · Rush Hour | 3 × `LOAD R?, [10]`, in 30 clock cycles or less | Without a cache it takes 42 cycles. With the cache, only the first LOAD is a miss: 26 cycles. The ALU is a decoy |
 | 5 · Full Menu | `LOAD`, `ADD`, `STORE`, `JUMP`, in 40 clock cycles or less | JUMP changes the Program Counter, so the whole datapath comes together |
@@ -97,6 +99,7 @@ The 7 levels are the guided introduction. **Endless Service** is for players who
   - Finishing over budget costs a life, but you move on.
   - A **perfect round** (first try, at the chef's price) earns a life back.
 - **Score.** Your best number of rounds served is saved and shown on the menu.
+- **Rules up front.** The first time Endless starts, a short card explains the hearts: what loses a life, how to win one back, and when the kitchen closes. Clicking the hearts (or ❓) shows it again.
 
 The generator was tested by producing 300 random rounds and checking that every one is solvable within its budget and time limit.
 
@@ -172,6 +175,11 @@ Players build the CPU datapath themselves, and the game *shows* what's wrong ins
 | Next to the other games in the gallery, the menu looked like a web page, not a game | New title screen with a big ▶ Play button that continues where you left off, and an animated mini kitchen |
 | The paths were only shown once, after each level | 📖 Recipe Book: every instruction's path in one place, unlocked level by level |
 | The game started with no context | A short story intro before Level 1 |
+| A first-time playthrough found that new ideas (cache, JUMP, BEQ, address math) were only explained *after* solving a level | A **"New" card** before each of Levels 2–7 explains the idea first, and a **🆕 What's new?** button reopens it |
+| The Cache was in the shop on Levels 2–3, before it had been explained or was useful | The Cache first appears in the shop on Level 4, the level that introduces it |
+| Long tips were squeezed next to the buttons and cut off on 768-pixel-tall laptop screens | The message now has its own full-width line above the buttons |
+| Endless didn't explain the hearts until you lost one | An Endless rules card before Round 1 (and on ❓ or clicking the hearts) |
+| Dragging a part selected its text, so the next drag grabbed the text | Text on the board and shop can't be selected while dragging |
 
 ### Automated testing
 Using the `?autotest` hook, automated browser tests (Playwright/Chromium) were run after every change:

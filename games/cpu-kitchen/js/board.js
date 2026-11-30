@@ -15,7 +15,12 @@ const newCpu = () => ({ pc: 0, regs: [0, 0, 5, 2], mem: { 10: 4, 11: 0, 12: 6 },
 function startLevel(i) {
   setupBoard(LEVELS[i], `Level ${i + 1} · ${LEVELS[i].title}`, i);
   setMsg(i === 0 ? '👉 Drag a part onto the floor (or tap a part, then a tile).' : 'Build your kitchen, then press ▶ Open kitchen.');
-  if (i !== 0) return;
+  if (i !== 0) {
+    // Levels 2-7: explain the new idea BEFORE the puzzle (first visit only; the 🆕 chip reopens it).
+    const seen = load('cpuKitchenIntroSeen', []);
+    if (LEVELS[i].intro && !seen.includes(i)) showIntro(i);
+    return;
+  }
   const how = () => { if (!load('cpuKitchenHowSeen', false)) showHow(); };
   if (!load('cpuKitchenStorySeen', false)) showStory(how); else how();
 }
@@ -26,7 +31,8 @@ function setupBoard(lv, title, i, mode) {
   showScreen('game');
   $('livesStat').classList.toggle('hidden', G.mode !== 'endless');
   $('lvlName').textContent = title;
-  $('goal').innerHTML = lv.goal;
+  $('goal').innerHTML = lv.goal + (lv.intro && mode !== 'endless' ? ` <button class="new-chip" id="newChip" title="Show this level's new idea again">🆕 ${lv.intro.tag} · What's new?</button>` : '');
+  if ($('newChip')) $('newChip').onclick = () => showIntro(i);
   $('budget').textContent = lv.budget;
   $('limit').textContent = lv.limit ? ` / ${lv.limit}` : '';
   // The clock-cycle key appears from Level 3 (the first level with memory trips) and in every Endless round.

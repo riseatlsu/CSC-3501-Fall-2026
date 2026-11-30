@@ -206,11 +206,12 @@ button:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 @keyframes pop { 0% { opacity: 0; margin-top: 6px; } 12% { opacity: 1; margin-top: 0; } 80% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes popStay { 0% { opacity: 0; } 10%, 90% { opacity: 1; } 100% { opacity: 0; } }
 
-.controls { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
-.msg { flex: 1 1 220px; font-weight: 700; font-size: 15px; min-height: 22px; }
+/* The message gets its own full-width line above the buttons, so long tips never get squeezed or cut off. */
+.controls { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin-top: 10px; }
+.msg { font-weight: 700; font-size: 15px; min-height: 22px; line-height: 1.35; }
 .msg.bad { color: var(--berry); }
 .msg.good { color: var(--basil); }
-.buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.buttons { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 
 /* Orders */
 .order-list { display: grid; gap: 8px; }
@@ -336,3 +337,15 @@ button:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 .shop-tip { margin: -4px 0 10px; font-size: 13px; font-weight: 800; color: var(--tomato-dk); }
 @media (max-width: 1000px) { .shop-tip { margin: 0 0 8px; } }
 .title-actions .btn.secondary { font-size: 15px; padding: 10px 12px; }
+
+/* "New today" chip + card, Endless rules */
+.new-chip { margin-left: 6px; border: 2px solid var(--mustard); background: #fff8e1; color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; padding: 1px 9px; border-radius: 999px; cursor: pointer; vertical-align: 1px; }
+.new-chip:hover { background: var(--mustard); }
+.intro-text { font-size: 16px; line-height: 1.5; margin: 6px 0 12px; }
+.intro-goal { background: var(--cream); border-radius: 12px; padding: 8px 12px; font-weight: 600; }
+.rules { display: grid; gap: 8px; margin: 10px 0 4px; text-align: left; }
+.rule { display: flex; gap: 10px; align-items: flex-start; background: var(--cream); border-radius: 12px; padding: 8px 12px; line-height: 1.4; }
+.rule > span { flex: 0 0 auto; font-size: 18px; min-width: 64px; text-align: center; }
+#livesStat { cursor: pointer; }
+.intro-reopen { font-size: 13px; color: var(--muted); margin: 10px 0 0 !important; }
+.new-chip { white-space: nowrap; }

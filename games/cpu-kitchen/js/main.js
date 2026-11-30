@@ -35,7 +35,8 @@ $('btnHint').onclick = () => {
 };
 $('btnFast').onclick = () => { fast = !fast; save('cpuKitchenFast', fast); renderToggles(); };
 $('btnSound').onclick = () => { soundOn = !soundOn; save('cpuKitchenSound', soundOn); renderToggles(); if (soundOn) sound('step'); };
-$('btnHelp').onclick = showHow;
+$('btnHelp').onclick = () => (G && G.mode === 'endless' ? showEndlessRules() : showHow());
+$('livesStat').onclick = () => { if (G && !G.running) showEndlessRules(); };
 $('btnUndo').onclick = undo;
 $('btnReset').onclick = () => { if (!G || G.running) return; if (G.tiles.some(Boolean)) saveForUndo(); G.tiles.fill(null); G.belts.clear(); buildChanged(); G.selPart = G.selStation = null; setMsg('Floor cleared.'); render(); };
 $('btnHow').onclick = showHow;
