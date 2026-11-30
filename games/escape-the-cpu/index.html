@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Escape the CPU</title><link rel="stylesheet" href="atmosphere.css"> <link rel="stylesheet" href="achievements.css"><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center}main{width:min(1150px,100%)}header,footer{display:flex;justify-content:space-between;padding:18px 0;gap:15px}[hidden]{display:none!important}#stage{position:relative;aspect-ratio:16/9;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}#hud{position:absolute;inset:22px 26px auto;display:flex;justify-content:space-between;pointer-events:none;z-index:2}#distance{text-align:right}#best{display:block;font:12px monospace;margin-top:8px;color:#b5aabc}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;z-index:3}.panel{width:min(650px,100%);text-align:center}p{line-height:1.6}button{cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:4px}#answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}#answers .cache-diagram{grid-column:1/-1;margin:0;padding:12px;border:1px solid #a8ffd5;color:#a8ffd5;background:#15252b}#answers button{text-align:left;line-height:1.4}#answers button.correct{background:#174a43;border-color:#a8ffd5}#answers button.wrong{background:#522638;border-color:#ff9db5}#eyebrow{letter-spacing:3px}#feedback{font-size:14px}@media(max-width:600px){#stage{aspect-ratio:4/5}header small{display:none}#hud{inset:12px}#answers button{font-size:11px;padding:9px}.overlay{padding:10px}}
+</style></head><body><main><header><div>CPU<span class="accent">ESCAPE</span></div><small>CSC3501 / CIRCUIT RUNNER</small></header>
+<section id="home" aria-labelledby="home-title"><canvas id="opening-art" width="320" height="180" role="img" aria-label="A boy at his computer in a moonlit pixel bedroom."></canvas><div class="home-shade" aria-hidden="true"></div><h1 id="home-title"><span class="sr-only">Escape the CPU</span><img src="title.svg" alt="" aria-hidden="true"></h1><nav class="title-menu" aria-label="Title menu"><button id="start" type="button">New Game</button><button id="continue-game" type="button" disabled>Continue Game</button></nav></section><section id="world-map" hidden aria-labelledby="map-title"><h1 id="map-title"><span class="sr-only">The circuit</span><img src="map-title.svg" alt="" aria-hidden="true"></h1><nav id="map-tabs" class="map-tabs" role="tablist" aria-label="Map sections"><button id="map-tab" type="button" role="tab" aria-selected="true" aria-controls="map-panel">Map</button><button id="review-tab" type="button" role="tab" aria-selected="false" aria-controls="review-panel" tabindex="-1">Review</button><button id="free-play-tab" type="button" role="tab" aria-selected="false" aria-controls="free-play-panel" tabindex="-1">Free Play</button><button id="shop-tab" type="button" role="tab" aria-selected="false" aria-controls="shop-panel" tabindex="-1">Shop</button> <button id="achievements-tab" type="button" role="tab" aria-selected="false" aria-controls="achievements-panel" tabindex="-1"> Achievements </button> <span id="coin-balance" class="coin-balance" aria-live="polite">Coins: 0</span></nav><svg id="tutorial-pointer" aria-hidden="true" hidden>
+<defs><marker id="tutorial-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8ffd5"/></marker></defs>
+<path id="tutorial-line" fill="none" marker-end="url(#tutorial-arrowhead)"/>
+</svg><section id="tutorial" hidden aria-labelledby="tutorial-title">
+<h2 id="tutorial-title" aria-live="polite">Want a quick tutorial?</h2>
+<p id="tutorial-text" hidden></p>
+<div class="tutorial-actions">
+<button id="tutorial-next" type="button">Show me</button>
+<button id="tutorial-skip" type="button">No thanks</button>
+</div>
+</section><div id="map-panel" role="tabpanel" aria-labelledby="map-tab"><p id="map-status" aria-live="polite">Clear a level to unlock the next component.</p><div class="map-board pixel-map"><canvas id="map-canvas" width="400" height="220" tabindex="0" aria-label="Walk the circuit map with arrow keys or WASD. Right or up moves forward; left or down moves back. Press Enter at a component to enter."></canvas><div id="map-nodes" role="group" aria-label="Circuit destinations"></div></div><div class="map-walk-controls"><button id="map-prev" aria-label="Hold to walk backward">&larr; WALK</button><button id="map-enter">Enter CPU</button><button id="map-next" aria-label="Hold to walk forward">WALK &rarr;</button></div></div><section id="review-panel" role="tabpanel" aria-labelledby="review-tab" hidden>
+<div class="practice-header">
+<h2>Practice</h2>
+<div class="review-progress">
+<label for="review-progress">Next coin</label>
+<progress id="review-progress" max="10" value="0"></progress>
+<span id="review-progress-text" aria-live="polite">0 / 10</span>
+</div>
+</div>
+<div class="practice-tools">
+<div class="review-options" role="group" aria-label="Question selection">
+<button id="review-all" type="button" aria-pressed="true">All</button>
+<button id="review-missed" type="button" aria-pressed="false">Missed</button>
+</div>
+<p id="review-count" aria-live="polite"></p>
+</div>
+<article id="review-card" class="review-card">
+<h3 id="review-question"></h3>
+<div id="review-answers"></div>
+<p id="review-feedback" aria-live="polite"></p>
+<button id="review-next" type="button">Next</button>
+</article>
+</section>
+<section id="free-play-panel" role="tabpanel" aria-labelledby="free-play-tab" hidden>
+<div class="free-play-menu">
+<div class="free-play-info">
+<h2>Endless Run</h2>
+<div class="free-play-record"><span>Best distance</span><strong id="free-play-best" aria-live="polite">0 m</strong></div>
+<button id="free-play-start" type="button">Start run</button>
+<p class="free-play-keys"><kbd>Space</kbd> or tap to jump <span><kbd>P</kbd> pause</span></p>
+</div>
+<canvas id="free-play-art" width="320" height="208" aria-hidden="true"></canvas>
+</div>
+</section><section id="shop-panel" role="tabpanel" aria-labelledby="shop-tab" hidden>
+<h2>Fitting Room</h2>
+<div class="shop-layout">
+ <section class="shop-preview" aria-labelledby="shop-name">
+  <div class="shop-chamber">
+   <canvas id="shop-preview-art" width="176" height="144" role="img" aria-label="Outfit preview"></canvas>
+  </div>
+  <div class="shop-preview-info">
+   <div class="shop-preview-title"><h3 id="shop-name"></h3><span id="shop-status"></span></div>
+   <p id="shop-ability"></p>
+   <button id="shop-equip" type="button"></button>
+  </div>
+ </section>
+ <div id="shop-items" role="group" aria-label="Outfits"></div>
+</div>
+<p id="shop-feedback" role="status" aria-live="polite"></p>
+</section><section id="achievements-panel" role="tabpanel" aria-labelledby="achievements-tab"  hidden> <div class="achievements-header">  <div> <span class="achievement-eyebrow"> PLAYER PROGRESSION / SYSTEM RECORDS  </span> <h2>Achievement Log</h2> <p>Master the CPU. Build your legacy.</p>  </div> <div class="achievement-counter">   <span id="achievement-count" aria-live="polite">   0 / 10 Unlocked </span> </div> </div> <progress id="achievement-progress"  max="10" value="0" aria-label="Overall achievement progress"> </progress> <div  id="achievement-list" class="achievement-grid"></div> </section></section><div id="level-toolbar" hidden><span id="level-location">INSIDE THE COMPUTER</span><span id="game-coins" class="coin-balance" aria-live="polite">Coins: 0</span><button id="back-map" type="button">&larr; Back to map</button></div><div id="stage" hidden><canvas tabindex="0" id="game" aria-label="CPU runner: Space, Up, W, or tap to jump"></canvas><div id="hud" hidden><div><span id="chapter">01 / CONTROL UNIT</span><br><br><span id="speed">1.00x SPEED</span></div><div id="hearts" role="img" aria-label="3 of 3 revives remaining"></div><div id="distance"><span id="score">0</span> m<small id="best">BEST 0 m</small></div></div><div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="title"><div class="panel"><div id="boss-status" hidden><span id="boss-hp" aria-live="polite"></span><progress id="boss-health" aria-label="Bug boss health" max="3" value="3"></progress></div><div id="eyebrow">BOOT SEQUENCE / READY</div><img id="victory-art" src="victory.svg" alt="The courier returns home to his bedroom." hidden><h1 id="title">Escape the CPU.</h1><p id="description">Learn the machine. Escape the bug.</p><div id="answers"></div><button id="skip-question" type="button" hidden>Skip question (1 coin)</button><p id="feedback" aria-live="polite"></p><button id="action">Continue</button></div></div></div>
+<div id="achievement-notifications" class="achievement-notifications" role="status" aria-live="polite" aria-atomic="false"></div>
+<div id="scene-curtain" hidden aria-hidden="true"></div><div id="leave-confirm" class="leave-confirm" hidden role="dialog" aria-modal="true" aria-labelledby="leave-title" aria-describedby="leave-description"><div class="panel"><div class="home-kicker">LEAVE THIS LEVEL?</div><h2 id="leave-title">Go back to the map?</h2><p id="leave-description">Your progress in this level will start over. Levels you already unlocked will stay unlocked.</p><div class="confirm-actions"><button id="stay-level" type="button">Keep playing</button><button id="leave-level" type="button">Yes, back to map</button></div></div></div><div class="soundbar"><button id="music" type="button" aria-label="Game sound" aria-pressed="true" title="Mute sound">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 9h5l9-4v14l-9-4H3zM7 15l2 5h3l-2-4"/>
+<path class="sound-rays" d="M20 9l2-1m-2 4h2m-2 3l2 1"/>
+<path class="mute-slash" d="M3.5 3.5l17 17"/>
+</svg>
+</button></div><footer id="controls" hidden><span>SPACE / UP / TAP / HOLD TO REPEAT JUMPS</span><span>P / PAUSE</span></footer></main><script src="vendor/phaser.min.js"></script><script src="questions.js"></script><script src="sound.js"></script><script src="journey.js"></script><script src="opening.js"></script><script src="map-world.js"></script><script src="dialogue.js"></script><script src="review.js"></script><script src="achievements.js"></script><script src="game.js"></script></body></html>
