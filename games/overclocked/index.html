@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Overclocked - CPU Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=42">
+</head>
+
+<body>
+    <div id="app">
+        <aside id="left">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                <div>
+                    <div class="logo">OVERCLOCKED</div>
+                    <div class="era" id="era">BARE SILICON</div>
+                </div>
+                <button class="ghost" onclick="openWelcome()">? Intro</button>
+            </div>
+            <div class="left-dock" role="toolbar" aria-label="Left tools">
+                <button type="button" id="btnBotDock" class="dock-btn" onclick="toggleLeftPanel('bot')" title="Tutor" aria-label="Open Tutor" aria-expanded="false">
+                    <span id="dockBotFace" class="dock-bot-face"></span>
+                    <span class="dock-label">Tutor</span>
+                </button>
+                <button type="button" id="btnBenchDock" class="dock-btn" onclick="toggleLeftPanel('bench')" title="Speed Testing" aria-label="Open Speed Testing" aria-expanded="false">
+                    <span class="dock-clock" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" width="28" height="28">
+                            <circle cx="24" cy="26" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+                            <circle cx="24" cy="26" r="2.2" fill="#38bdf8"/>
+                            <path d="M24 16v10l7 4" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M18 8h12" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M24 8v4" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="dock-label">Speed Testing</span>
+                </button>
+                <button type="button" id="btnLabDock" class="dock-btn" onclick="toggleLeftPanel('lab')" title="Instruction Lab" aria-label="Open Instruction Lab" aria-expanded="false">
+                    <span class="dock-lab" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" width="28" height="28">
+                            <rect x="8" y="10" width="32" height="28" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="2.5"/>
+                            <path d="M16 20h16M16 26h12M16 32h8" fill="none" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"/>
+                            <circle cx="34" cy="32" r="3" fill="#8b5cf6"/>
+                        </svg>
+                    </span>
+                    <span class="dock-label">Instruction Lab</span>
+                </button>
+            </div>
+            <div id="botCard" class="card left-panel collapsed">
+                <div class="panel-head">
+                    <div class="bot-head">
+                        <div id="botFace" class="bot-avatar"></div>
+                        <div>
+                            <div class="bot-name">CHIPBOT</div>
+                            <div class="bot-sub">Your CPU learning companion</div>
+                            <div class="bot-mood" id="botMoodLabel">Ready when you are</div>
+                        </div>
+                    </div>
+                    <button type="button" class="ghost panel-close" onclick="toggleLeftPanel('bot')" title="Collapse">✕</button>
+                </div>
+                <div id="botBubble" class="bot-bubble">Open <b>MENU → STAGES</b> to build Stage 1, or ask me anything!</div>
+                <div id="tutorBody" class="tutor-body"></div>
+                <!-- Hidden hooks kept for legacy callers / fault pulse helpers -->
+                <button id="btnConfusion" class="hidden" tabindex="-1" aria-hidden="true"></button>
+                <button id="btnFault" class="hidden" tabindex="-1" aria-hidden="true"></button>
+            </div>
+            <div id="benchCard" class="card left-panel collapsed"></div>
+            <div id="labCard" class="card left-panel collapsed"></div>
+            <button id="finaleBtn" class="hidden" onclick="openEvolution(false)" title="View game completion and leave feedback">🏆 Game Completion | Feedback</button>
+        </aside>
+
+        <main id="center">
+            <div class="center-top">
+                <div></div>
+                <div id="hudTop">
+                    <div class="label">OPS</div>
+                    <div id="cp">0</div>
+                    <div id="cps" title="operations a second">+0.0 ops/s</div>
+                    <div id="ironLine" class="era" style="margin-top:2px;"></div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;">
+                    <button id="menuToggle" onclick="toggleMenu()">MENU</button>
+                </div>
+            </div>
+
+            <div id="faultBanner" class="hidden"></div>
+
+            <div id="chipWrap">
+                <div id="chipBob"><svg id="chip" viewBox="0 30 720 460"></svg></div>
+                <div id="chipDemoLayer"></div>
+                <div id="floats"></div>
+            </div>
+
+            <div class="label" id="build">Empty board · BUILD LEVEL 0</div>
+
+            <div id="timingWrap">
+                <div id="timingBar" onclick="hitTiming()" title="Click or press Space when the needle is in green">
+                    <div id="timingYellowL"></div>
+                    <div id="timingYellowR"></div>
+                    <div id="timingGreen"></div>
+                    <div id="timingNeedle"></div>
+                </div>
+                <div id="timingLegend">
+                    <span class="g"><b>GREEN</b> 1.25×</span>
+                    <span class="y"><b>OTHER</b> 0.75×</span>
+                    <span><b>SPACE</b> or <b>EXECUTE</b></span>
+                </div>
+                <div id="traceReadout" class="hidden" aria-hidden="true"></div>
+                <div class="actionRow">
+                    <button id="runBtn" onclick="hitTiming()" title="Hit green on the timing bar for a 1.25× ops bonus. Overclock (after Clock) makes it faster but tighter.">⚡ EXECUTE <span id="execName">ADD</span> <span id="clickVal">+1</span></button>
+                    <button id="ocBtn" class="hidden" onclick="toggleOverclock()">🔥 OVERCLOCK: OFF</button>
+                </div>
+                <div class="exec-hint muted">Tip: time the needle in <b>green</b> for bonus ops. After Stage 2, turn on <b>Overclock</b> for a faster (tighter) window. Open <b>Instruction Lab</b> to watch paths.</div>
+            </div>
+
+            <div id="stats"></div>
+        </main>
+
+        <section id="right">
+            <div id="menuHead">
+                <div class="label">MENU</div>
+                <button id="menuClose" onclick="toggleMenu()">Close</button>
+            </div>
+            <div id="tabs">
+                <button id="tab_stages" onclick="setTab('stages')">STAGES</button>
+                <button id="tab_upgrades" onclick="setTab('upgrades')">UPGRADES</button>
+                <button id="tab_learning" onclick="setTab('learning')">PARTS LAB</button>
+                <button id="tab_progress" onclick="setTab('progress')">PROGRESS</button>
+                <button id="tab_settings" onclick="setTab('settings')">SETTINGS</button>
+            </div>
+            <div id="rbody"></div>
+        </section>
+    </div>
+
+    <div id="welcomeScreen" class="space-screen hidden">
+        <div id="welcomeStars" class="starfield"></div>
+        <div id="welcomeContent" class="w-wrap"></div>
+    </div>
+    <div id="evolutionScreen" class="space-screen hidden">
+        <div id="evoStars" class="starfield"></div>
+        <div id="evoContent" class="w-wrap" style="max-width:1060px;"></div>
+    </div>
+
+    <div id="stageTheater" class="stage-theater hidden">
+        <div class="theater-runway">
+            <div class="theater-floor"></div>
+            <div id="theaterWalker" class="humanoid-walker"></div>
+        </div>
+        <div id="theaterBanner" class="banner-panel"></div>
+    </div>
+
+    <div id="feedbackModal" class="modal-bg hidden">
+        <div class="modal-card fb-dark">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div>
+                    <h2 style="margin:0;">Help us make Overclocked better</h2>
+                    <div class="muted" style="color:#94a3b8;font-size:12px;margin-top:3px;">All 5 CPU stages complete · saved locally</div>
+                </div>
+                <button class="ghost" style="background:#1e293b;color:#cbd5e1;border-color:#334155;" onclick="closeFeedback()">✕</button>
+            </div>
+            <div class="fb-label">HOW FUN WAS IT?</div>
+            <div class="fb-stars" id="fbStars"></div>
+            <div class="fb-label">FAVORITE STAGE?</div>
+            <div class="fb-chips" id="fbStages"></div>
+            <div class="fb-label">ANYTHING GET IN THE WAY?</div>
+            <div class="fb-chips" id="fbIssues"></div>
+            <div class="fb-label">ONE IDEA TO MAKE IT BETTER</div>
+            <textarea id="fbNote" class="fb-area" placeholder="Optional note..."></textarea>
+            <div style="display:flex;gap:8px;margin-top:14px;align-items:center;flex-wrap:wrap;">
+                <button class="btn" style="background:#06b6d4;color:#0f172a;font-weight:800;padding:10px 20px;" onclick="submitFeedback()">SUBMIT</button>
+                <button class="ghost" style="background:#1e293b;color:#cbd5e1;border-color:#334155;" onclick="copyFeedbackLog()">📋 Copy Log (<span id="fbCount">0</span>)</button>
+            </div>
+        </div>
+    </div>
+    <div id="benchModal" class="modal-bg hidden"></div>
+    <div id="toast"></div>
+
+    <script src="js/content.js?v=40"></script>
+    <script src="js/core.js?v=40"></script>
+    <script src="js/theater.js"></script>
+    <script src="js/welcome.js?v=40"></script>
+    <script src="js/feedback.js"></script>
+    <script src="js/bot.js?v=38"></script>
+    <script src="js/chip.js?v=37"></script>
+    <script src="js/ui.js?v=43"></script>
+    <script src="js/engine.js?v=39"></script>
+    <script src="js/games/cu.js"></script>
+    <script src="js/games/alu.js"></script>
+    <script src="js/games/regs.js"></script>
+    <script src="js/games/clock.js?v=2"></script>
+    <script src="js/games/pipe.js?v=2"></script>
+    <script src="js/games/decoder.js"></script>
+    <script src="js/games/l1.js?v=38"></script>
+    <script src="js/games/l2.js?v=31"></script>
+    <script src="js/games/fpu.js"></script>
+    <script src="js/games/cores.js"></script>
+    <script src="js/benchmark.js?v=46"></script>
+    <script src="js/main.js?v=38"></script>
+</body>
+
+</html>
