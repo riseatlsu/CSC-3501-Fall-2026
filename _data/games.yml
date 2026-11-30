@@ -23,6 +23,19 @@
   game_url: "/games/phaser-example/"
   thumbnail: "/games/phaser-example/thumbnail.png"
 
+- title: "CPU Cycle Shop"
+  authors:
+    - "Jakobe Humphrey"
+    - "Keith Mayle"
+    - "Chase Cangelosi"
+    - "Micheal Brennan"
+  topic: "Computer Organization and Design"
+  description: >
+    Diagnose computer problems and complete technical repairs during a randomized workweek.
+  learning_objective: >
+    Identify the computer organization concept behind a reported problem, select an appropriate repair, and verify the result.
+  game_url: "/games/cpu-cycle-shop/"
+  thumbnail: "/games/cpu-cycle-shop/thumbnail.png"
 - title: "Logic Heist"
   authors:
     - "Scott Sonnier"
