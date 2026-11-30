@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Core Breach: GPU Warp Auto-Battler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Architectural HUD -->
+    <header id="hud">
+      <div class="stat-box cpu-socket-stat">
+        <canvas id="cpu-socket-art" width="104" height="440" role="img" aria-label="CPU socket: healthy"></canvas>
+        <span class="label">CPU SOCKET HP</span>
+        <div class="bar-wrap"><div id="hp-bar" class="bar hp"></div></div>
+        <span id="hp-val" class="val">100%</span>
+      </div>
+      <div class="stat-box">
+        <span class="label">VRAM BANDWIDTH</span>
+        <div class="bar-wrap"><div id="bw-bar" class="bar bw"></div></div>
+        <span id="bw-val" class="val">0 / 100 GB/s</span>
+      </div>
+      <div id="thermal-stat" class="stat-box" hidden>
+        <span class="label">DIE HEAT (THROTTLE 100%)</span>
+        <div class="bar-wrap"><div id="therm-bar" class="bar therm"></div></div>
+        <span id="therm-val" class="val">0 / 100 W</span>
+      </div>
+      <div class="stat-box compact">
+        <span class="label" title="Mission-local resource: earned passively and by processing workload layers; spent on deployments and battle upgrades.">FLOPS (THIS RUN)</span>
+        <span id="flops-val" class="val hi">150</span>
+        <span id="passive-income" class="passive-income" title="Idle compute recovery"></span>
+      </div>
+      <div class="stat-box compact">
+        <span class="label">WAVE</span>
+        <span id="wave-val" class="val">1</span>
+        <span id="mission-gpu">GPU: Baseline</span>
+      </div>
+      <div class="stat-box compact crypto-stat">
+        <span class="label" title="Click or tap drops before they disappear. Collected cryptocurrency persists between missions for permanent Hardware Lab purchases.">CRYPTO WALLET</span>
+        <span id="crypto-balance" class="val warn">◈ 0</span>
+      </div>
+      <div class="stat-box compact">
+        <span class="label">WORKLOAD SPEED</span>
+        <span id="espd-val" class="val warn">x1.00</span>
+      </div>
+      <div class="controls-box">
+        <button id="btn-pause" type="button" class="sm-btn">Pause (P)</button>
+        <button id="btn-help" type="button" class="sm-btn">Guide</button>
+        <button id="btn-mute" type="button" class="sm-btn">Audio</button>
+      </div>
+    </header>
+
+    <!-- Main Motherboard Battlefield Canvas -->
+    <div id="canvas-wrap">
+      <canvas id="board" width="960" height="440"></canvas>
+      <div id="motherboard-hardware" aria-label="Installed mission hardware">
+        <div id="motherboard-hardware-art" aria-hidden="true"></div>
+        <span id="motherboard-hardware-name"></span>
+      </div>
+      <div id="crypto-feedback" role="status" aria-live="polite"></div>
+      <div id="stall-banner" hidden>MEMORY BUS STALLED — BANDWIDTH EXCEEDED!</div>
+      <div id="thermal-banner" hidden>THERMAL THROTTLING — -30% ATTACK RATE / -50% AUTO RATE</div>
+    </div>
+
+    <!-- Bottom Scheduler & Hardware Upgrade Deck -->
+    <footer id="deck">
+      <div class="deck-col">
+        <div class="panel-title">BUS / DISPATCH CONTROLS · CHANNELS 1–5</div>
+        <div id="lane-btns" class="btn-group">
+          <button data-lane="0" class="lane-btn active">Bus Lane 0</button>
+          <button data-lane="1" class="lane-btn">Bus Lane 1</button>
+          <button data-lane="2" class="lane-btn">Bus Lane 2</button>
+          <button data-lane="3" class="lane-btn">Bus Lane 3</button>
+          <button data-lane="4" class="lane-btn">Bus Channel 4</button>
+        </div>
+        <div class="auto-row">
+          <div class="auto-status"><button id="btn-auto-dispatch" type="button" aria-label="Toggle Auto Dispatch (A)" aria-pressed="true" title="Toggle Auto Dispatch (A)">AUTO ON [A]</button><strong id="spawner-status" role="status">ACTIVE</strong></div>
+          <span id="auto-unit-label"></span>
+          <div class="bar-wrap sm"><div id="spawn-bar" class="bar spawn"></div></div>
+          <button id="btn-dispatch" class="action-btn">Dispatch [Space]</button>
+          <span id="dispatch-cost"></span>
+        </div>
+      </div>
+
+      <div class="deck-col wide">
+        <div id="unit-deck-title" class="panel-title">2. SELECT DISPATCH UNIT & UPGRADE HARDWARE ARCHITECTURE</div>
+        <div id="tier-cards" class="cards-grid"></div>
+      </div>
+
+      <div class="deck-col upgrades-region">
+        <div class="panel-title">3. SYSTEM UPGRADES <span class="run-only">// THIS RUN</span></div>
+        <div id="system-upgrades" aria-label="Run-local system upgrades"></div>
+        <details id="legacy-upgrades" hidden><summary>LEGACY SHARED MEMORY</summary>
+        <button id="btn-upg-cache" class="upg-btn" hidden>
+          <strong>Install Shared Memory Cache</strong>
+          <span id="cache-upg-desc">Cache Bus Lane 0 (+35% Warp Fire Rate)</span>
+          <span id="cache-upg-cost" class="cost">Cost: 140 FLOPS</span>
+        </button>
+
+        </details>
+      </div>
+    </footer>
+
+    <!-- Main Menu: arcade cabinet over a field of GPU cores -->
+    <div id="menu" class="modal arcade-menu">
+      <div id="arcade-cores" class="arcade-cores" aria-hidden="true"></div>
+      <div class="modal-box menu-box arcade-box">
+        <div class="arcade-hi">HI-WAVE <span id="best-wave">—</span></div>
+        <h1 class="menu-title arcade-title">CORE<br>BREACH</h1>
+        <div class="menu-sub arcade-sub">GPU Warp Auto-Battler</div>
+        <button id="menu-play" type="button" class="arcade-start"><span>PRESS START</span></button>
+        <div class="arcade-row menu-btns">
+          <button id="menu-guide" type="button" class="arcade-btn arcade-btn-guide">GUIDE</button>
+          <button id="menu-audio" type="button" class="arcade-btn arcade-btn-audio">SETTINGS</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Non-combat navigation shares pause styling, not the starter presentation. -->
+    <div id="context-menu" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="context-title">
+      <div class="modal-box pause-box">
+        <h1 id="context-title">CAMPAIGN MENU</h1>
+        <div class="menu-btns">
+          <button id="context-return" type="button" class="primary-btn">Return to Campaign</button>
+          <button id="menu-hardware" type="button" class="sm-btn big" disabled>Hardware Lab / Complete Level 1</button>
+          <button id="context-campaign" type="button" class="sm-btn big" hidden>Campaign Map</button>
+          <button id="context-guide" type="button" class="sm-btn big">Architecture Guide</button>
+          <button id="context-settings" type="button" class="sm-btn big">Settings</button>
+          <div id="context-developer"></div>
+          <div id="menu-dev-resets" hidden>
+            <button id="menu-reset-campaign" class="sm-btn" type="button">DEV: RESET CAMPAIGN PROGRESS</button>
+            <button id="menu-reset-concepts" class="sm-btn" type="button">DEV: RESET GPU CONCEPTS</button>
+          </div>
+          <button id="context-quit" type="button" class="sm-btn big">Quit to main menu</button>
+        </div>
+        <div id="menu-return-hint" class="menu-keys" hidden></div>
+      </div>
+    </div>
+
+    <!-- Dedicated campaign screen; artwork layers are independent of progression. -->
+    <section id="campaign" hidden aria-labelledby="campaign-title">
+      <!-- Full-screen artwork layer; replace via --campaign-background. -->
+      <div class="campaign-background" aria-hidden="true"></div>
+      <header class="campaign-header">
+        <div><p class="menu-chip">CAMPAIGN // SYSTEM DEFENSE NETWORK</p>
+          <h1 id="campaign-title" tabindex="-1">SYSTEM PERIMETER</h1>
+          <p id="campaign-sector"></p></div>
+        <div class="campaign-shortcut-slot"><button id="campaign-hardware" class="sm-btn" type="button" hidden disabled>Hardware Lab / Complete Level 1</button></div>
+        <div class="campaign-header-actions">
+          <div class="campaign-wallet"><span>CRYPTO WALLET</span><strong id="campaign-balance">◈ 0</strong></div>
+          <button id="campaign-menu" class="sm-btn" type="button">MENU</button>
+        </div>
+      </header>
+      <div class="campaign-map">
+        <div id="campaign-composition">
+        <div id="campaign-nodes" class="campaign-nodes" aria-label="Campaign levels"></div>
+        <svg id="facility-circuit" class="facility-branch" aria-hidden="true"><path id="facility-route" class="facility-route" pathLength="100"/><path id="facility-signal" class="facility-signal" pathLength="100"/></svg>
+        <section id="campaign-facility" aria-label="Hardware Lab facility">
+          <button id="campaign-facility-open" type="button" disabled aria-label="Open Hardware Lab">
+            <span class="facility-platform"><span id="facility-art" aria-hidden="true"></span><span class="facility-lights" aria-hidden="true"><i></i><i></i><i></i></span><span id="facility-lock" aria-hidden="true">LOCKED</span></span>
+            <strong>Hardware Lab</strong><span id="facility-status">Complete Level 1</span>
+          </button>
+          <div class="facility-reward-slot"><button id="campaign-starter" class="sm-btn" type="button" hidden>Choose your free starter GPU</button></div>
+        </section>
+        </div>
+      </div>
+      <div class="campaign-footer">
+        <nav class="campaign-navigation" aria-label="Sectors">
+          <button id="campaign-prev" class="sm-btn" type="button">← PREVIOUS SECTOR</button>
+          <button id="campaign-next" class="sm-btn" type="button">NEXT SECTOR →</button>
+        </nav>
+        <p class="campaign-legend">LOCKED // AVAILABLE // CLEARED · Select a node to inspect</p>
+        <section class="campaign-info" aria-label="Selected level">
+          <div id="campaign-info" aria-live="polite">Select an available node.</div>
+          <button id="campaign-deploy" class="primary-btn" type="button" disabled>DEPLOY</button>
+        </section>
+        <p id="campaign-storage" role="status"></p>
+        <p id="campaign-hardware-notice" class="lab-note" role="status"></p>
+      </div>
+    </section>
+    <section id="hardware-lab" hidden aria-labelledby="hardware-title">
+      <div class="lab-shell">
+        <header class="lab-header">
+          <div><p class="menu-chip">SYSTEM CONFIGURATION // PERMANENT HARDWARE</p><h1 id="hardware-title">Hardware Lab</h1></div>
+          <div class="lab-wallet"><span aria-hidden="true">&#9672;</span> <span id="hardware-balance">0</span><small id="hardware-currency-label">CRYPTOCURRENCY</small></div>
+          <button id="hardware-back" class="sm-btn" type="button">Back</button>
+        </header>
+        <p id="hardware-storage" class="lab-warning" role="status" hidden></p>
+        <p id="hardware-equipment-error" class="equipment-error" role="alert"></p>
+        <section id="integrated-system" class="lab-system" aria-labelledby="integrated-title">
+          <div class="integrated-chip" aria-hidden="true">IG<span>||||||||</span></div>
+          <div><p class="lab-eyebrow">ONBOARD SAFEGUARD</p><h2 id="integrated-title" tabindex="-1">Integrated Graphics</h2>
+            <p>Automatic emergency sweep on breach. One per active lane; restores each mission.</p>
+            <div class="lane-protection" role="img" aria-label="Five lane safeguards, armed only in active mission lanes"><span></span><span></span><span></span><span></span><span></span></div>
+            <p class="lab-note">Real integrated graphics shares a processor or SoC. The moving safeguard is fictional.</p></div>
+          <button id="integrated-status" type="button" class="hardware-action"></button>
+        </section>
+        <section class="lab-system installed-system" aria-labelledby="installed-title">
+          <div id="installed-art" class="installed-art" aria-hidden="true"></div>
+          <div><p class="lab-eyebrow">CURRENT CONFIGURATION</p><h2 id="installed-title">No dedicated GPU installed</h2><p id="installed-status"></p><button id="starter-pending" type="button" class="sm-btn" hidden></button></div>
+        </section>
+        <div class="lab-collection-heading"><h2>GPU collection</h2><span id="hardware-count"></span></div>
+        <p class="lab-note">Installed GPU bonuses apply when a mission starts. Cooling affects heat-enabled missions from Level 8.</p>
+        <div id="hardware-catalog"></div>
+      </div>
+    </section>
+    <section id="hardware-inspection" hidden role="dialog" aria-modal="true" aria-labelledby="inspection-title">
+      <div id="inspection-shell" class="inspection-shell">
+        <header class="lab-header"><p class="lab-eyebrow">HARDWARE INSPECTION</p><button id="inspection-close" class="sm-btn" type="button">Close</button></header>
+        <div class="inspection-intro"><div id="inspection-art" aria-hidden="true"></div>
+          <div><h2 id="inspection-title"></h2><p id="inspection-class"></p><p id="inspection-description"></p></div></div>
+        <table class="hardware-comparison"><thead><tr><th scope="col">Performance category</th><th scope="col" id="comparison-installed">Installed GPU</th><th scope="col">Selected GPU</th></tr></thead><tbody id="comparison-body"></tbody></table>
+        <button id="inspection-action" type="button" class="hardware-action"></button>
+        <p id="inspection-equipment-error" class="equipment-error" role="alert"></p>
+        <dl class="hardware-explanations"><dt>Compute Power</dt><dd>Increases friendly damage to process workloads faster.</dd><dt>Memory Bandwidth</dt><dd>Increases maximum bandwidth capacity and natural bandwidth recovery.</dd><dt>Cooling Performance</dt><dd>Increases heat dissipation from Level 8 onward.</dd></dl>
+      </div>
+    </section>
+    <section id="hardware-purchase" hidden role="dialog" aria-modal="true" aria-labelledby="purchase-title">
+      <div class="purchase-shell">
+        <p class="lab-eyebrow">HARDWARE PURCHASE</p>
+        <h2 id="purchase-title"></h2>
+        <div id="purchase-art" aria-hidden="true"></div>
+        <dl class="purchase-balances">
+          <dt>Current balance</dt><dd id="purchase-current"></dd>
+          <dt>Purchase price</dt><dd id="purchase-price"></dd>
+          <dt>Remaining balance</dt><dd id="purchase-remaining"></dd>
+        </dl>
+        <p id="purchase-description" class="lab-note">Hardware is permanently owned. Your equipped GPU stays unchanged.</p>
+        <p id="purchase-error" role="alert"></p>
+        <div class="purchase-controls"><button id="purchase-cancel" class="sm-btn" type="button">Cancel</button><button id="purchase-confirm" class="sm-btn" type="button">Purchase</button></div>
+      </div>
+    </section>
+    <p id="hardware-purchase-status" role="status"></p>
+    <section id="starter-selection" hidden aria-labelledby="starter-title">
+      <div class="lab-shell">
+        <header class="lab-header"><div><p class="lab-eyebrow">LEVEL 1 REWARD // PERMANENT HARDWARE</p><h1 id="starter-title" tabindex="-1">Choose your first GPU</h1></div><button id="starter-menu" class="sm-btn" type="button">Quit to main menu</button></header>
+        <p>Choose exactly one Generation 1 GPU for free. Select a card, then confirm to permanently own and install it.</p>
+        <p class="lab-note">Your installed GPU improves damage, bandwidth or cooling. Cooling becomes relevant from Level 8 onward.</p>
+        <div id="starter-options" class="hardware-row" aria-label="Starter GPU options"></div>
+        <p id="starter-error" class="lab-warning" role="alert"></p>
+        <footer class="starter-controls"><button id="starter-confirm" type="button" class="hardware-action" disabled>Select a GPU to continue</button><button id="starter-campaign" type="button" class="sm-btn">Return to campaign</button></footer>
+      </div>
+    </section>
+    <template id="campaign-node-template">
+      <button type="button" class="campaign-node">
+        <!-- Set islandArtwork in campaign data to replace the CSS island. -->
+        <span class="island-art"><img class="island-image" alt="" hidden><span class="node-number"></span></span>
+        <!-- Set bossArtwork to replace this deliberately generic silhouette. -->
+        <span class="boss-art" hidden><img class="boss-image" alt="" hidden><span class="boss-placeholder">?</span></span>
+        <span class="node-name"></span><span class="node-label"></span>
+        <span class="boss-caption" hidden>BOSS SILHOUETTE PLACEHOLDER</span>
+        <span class="node-status"></span>
+      </button>
+    </template>
+
+    <!-- Pause Screen -->
+    <div id="pause" class="modal" hidden>
+      <div class="modal-box pause-box">
+        <h1>SIMULATION PAUSED</h1>
+        <div id="pause-stats" class="pause-stats"></div>
+        <div class="menu-btns">
+          <button id="pause-resume" type="button" class="primary-btn">RESUME</button>
+          <button id="pause-guide" type="button" class="sm-btn big">Architecture Guide</button>
+          <button id="pause-restart" type="button" class="sm-btn big">Restart run</button>
+          <button id="pause-campaign" type="button" class="sm-btn big" hidden>RETURN TO CAMPAIGN</button>
+          <button id="pause-menu" type="button" class="sm-btn big">Quit to main menu</button>
+        </div>
+        <section id="pause-developer-tools" aria-labelledby="pause-developer-label" hidden>
+          <h2 id="pause-developer-label">DEVELOPER TOOLS</h2>
+          <button id="campaign-test-complete" type="button" class="sm-btn big" hidden>COMPLETE CURRENT LEVEL</button>
+        </section>
+      </div>
+    </div>
+
+    <div id="audio-settings" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="settings-box">
+        <h2 id="settings-title">AUDIO SETTINGS</h2>
+        <p class="settings-sub">KERNEL-piOS // MIXER CONFIG</p>
+
+        <div class="settings-rows">
+          <label class="settings-row" for="vol-master">
+            <span class="settings-label">MASTER VOLUME</span>
+            <input id="vol-master" class="settings-slider" type="range" min="0" max="100" step="1" value="100" />
+            <span id="vol-master-val" class="settings-val">100%</span>
+          </label>
+
+          <label class="settings-row" for="vol-music">
+            <span class="settings-label">MUSIC VOLUME</span>
+            <input id="vol-music" class="settings-slider" type="range" min="0" max="100" step="1" value="100" />
+            <span id="vol-music-val" class="settings-val">100%</span>
+          </label>
+
+          <label class="settings-row" for="vol-sfx">
+            <span class="settings-label">SFX VOLUME</span>
+            <input id="vol-sfx" class="settings-slider" type="range" min="0" max="100" step="1" value="100" />
+            <span id="vol-sfx-val" class="settings-val">100%</span>
+          </label>
+        </div>
+
+        <div class="settings-actions">
+          <button id="settings-mute" type="button" class="sm-btn settings-mute-btn" aria-pressed="false">MUTE ALL: OFF</button>
+          <button id="settings-close" type="button" class="sm-btn settings-close-btn">CLOSE [ESC]</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Overlay for Instructions & Game Over -->
+    <div id="modal" class="modal" hidden>
+      <div class="modal-box">
+        <h1 id="modal-title">CORE BREACH: GPU WARP SCHEDULER</h1>
+        <div id="modal-summary" class="pause-stats" hidden></div>
+        <div id="modal-body">
+          <div class="guide-os" role="region" aria-label="Kernel Architecture Manual">
+            <div class="guide-os-topbar">
+              <span>C:\KERNEL_OS\MANUAL\</span>
+              <span class="guide-binary" aria-hidden="true">01000111 01010000 01010101</span>
+              <span>SYS_DOCS // v2.1</span>
+            </div>
+
+            <div class="guide-os-shell">
+              <!-- Left Directory Tree (piOS style) -->
+              <nav class="guide-nav" aria-label="Manual sections">
+                <button type="button" class="guide-nav-item active" data-guide-tab="overview" aria-current="page">
+                  <span class="g-name">README.TXT</span>
+                  <span class="g-tag">--FILE--&gt;</span>
+                </button>
+                <button type="button" class="guide-nav-item" data-guide-tab="cores">
+                  <span class="g-name">CORES</span>
+                  <span class="g-tag">&gt;FOLDER&lt;</span>
+                </button>
+                <button type="button" class="guide-nav-item" data-guide-tab="upgrades">
+                  <span class="g-name">UPGRADES</span>
+                  <span class="g-tag">&gt;FOLDER&lt;</span>
+                </button>
+                <button type="button" class="guide-nav-item" data-guide-tab="memory">
+                  <span class="g-name">MEMORY.SYS</span>
+                  <span class="g-tag">--FILE--&gt;</span>
+                </button>
+                <button type="button" class="guide-nav-item" data-guide-tab="workloads">
+                  <span class="g-name">WORKLOADS</span>
+                  <span class="g-tag">&gt;FOLDER&lt;</span>
+                </button>
+                <button type="button" class="guide-nav-item" data-guide-tab="thermals">
+                  <span class="g-name">THERMALS.LOG</span>
+                  <span class="g-tag">--FILE--&gt;</span>
+                </button>
+              </nav>
+
+              <!-- Right Illustrated Manual Reader -->
+              <div class="guide-reader" tabindex="0">
+
+                <!-- TAB 1: OVERVIEW -->
+                <section class="guide-pane active" data-guide-pane="overview">
+                  <div class="guide-banner">// TRANSFER-MESSAGE :: MISSION BRIEFING</div>
+                  <p class="guide-intro">Defend the <strong>Motherboard CPU Socket</strong> by dispatching GPU execution cores down memory bus channels (<code>1–5</code>) to process incoming workloads before they breach the socket.</p>
+                  <p class="guide-intro">Keep <strong>Auto Dispatch ON</strong> for steady Scalar Cores. Auto supplements manual deployment; it does not replace it. Use <strong>Dispatch or Space</strong> for additional cores. During the cyan sync cue, dispatch on that channel for reduced bandwidth cost.</p>
+                  <p class="guide-intro"><strong>Cryptocurrency:</strong> Click or tap dropped cryptocurrency before it disappears. Collected cryptocurrency persists between missions for permanent hardware purchases in the Hardware Lab. FLOPS are separate, mission-local deployment and battle-upgrade resources.</p>
+
+                  <div class="manual-entry">
+                    <div class="manual-art" aria-hidden="true">
+                      <svg viewBox="0 0 120 72" width="120" height="72">
+                        <rect x="4" y="6" width="22" height="60" fill="#143326" stroke="#d49a45" stroke-width="2"/>
+                        <line x1="26" y1="20" x2="116" y2="20" stroke="#00f2fe" stroke-width="2"/>
+                        <line x1="26" y1="36" x2="116" y2="36" stroke="#1c4d38" stroke-width="2"/>
+                        <line x1="26" y1="52" x2="116" y2="52" stroke="#1c4d38" stroke-width="2"/>
+                        <circle cx="46" cy="20" r="6" fill="none" stroke="#00f2fe" stroke-width="2"/>
+                        <rect x="86" y="11" width="18" height="18" fill="#183c39" stroke="#d49a45" stroke-width="1.5"/>
+                        <path d="M56 20 L82 20" stroke="#28e070" stroke-width="2" stroke-dasharray="4 3"/>
+                      </svg>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>FLOPS &amp; IDLE COMPUTE</h3>
+                      <p><strong>INSTALLED GPU:</strong> Compute throughput becomes friendly damage in this game. Memory bandwidth, a real data-transfer rate, increases deployment-pressure capacity and natural recovery here. Cooling improves heat dissipation from Level 8. GPU bonuses apply to base performance; Bus Width and Thermal Management add their run-local bonuses afterward.</p>
+                      <p><strong>IN-GAME:</strong> Every resolution layer you strip from a Render Task pays <strong>+5 FLOPS</strong>, and idle compute generates <strong>+5 FLOPS every 3s</strong>. Spend FLOPS to deploy cores and buy run-local System Upgrades.</p>
+                      <p><strong>REAL GPU:</strong> <em>FLOPS</em> (Floating-Point Operations Per Second) measures raw compute throughput. Modern GPUs execute tens of trillions of floating-point ops per second (TFLOPS) to shade pixels and run AI matrices.</p>
+                    </div>
+                  </div>
+
+                  <div class="manual-entry">
+                    <div class="manual-art" aria-hidden="true">
+                      <svg viewBox="0 0 120 72" width="120" height="72">
+                        <rect x="8" y="10" width="22" height="18" rx="2" fill="#0d261c" stroke="#00f2fe"/>
+                        <text x="19" y="23" fill="#00f2fe" font-size="10" font-family="monospace" text-anchor="middle">1-5</text>
+                        <rect x="36" y="10" width="46" height="18" rx="2" fill="#0d261c" stroke="#28e070"/>
+                        <text x="59" y="23" fill="#28e070" font-size="10" font-family="monospace" text-anchor="middle">SPACE</text>
+                        <rect x="88" y="10" width="24" height="18" rx="2" fill="#0d261c" stroke="#d49a45"/>
+                        <text x="100" y="23" fill="#d49a45" font-size="10" font-family="monospace" text-anchor="middle">A</text>
+                        <rect x="30" y="42" width="60" height="18" rx="2" fill="#0d261c" stroke="#ffb830"/>
+                        <text x="60" y="55" fill="#ffb830" font-size="10" font-family="monospace" text-anchor="middle">P / ESC</text>
+                      </svg>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>DISPATCH CONTROLS</h3>
+                      <p><strong>1–5 / Click Lane:</strong> Select active bus channel. <strong>Space:</strong> Manual dispatch of selected core. <strong>A:</strong> Toggle Auto-Dispatch (automatically sends Scalar Cores when FLOPS and bandwidth allow). <strong>P / Esc:</strong> Pause.</p>
+                      <p><strong>ESCALATION:</strong> Workloads accelerate by <strong>+8% speed per wave</strong> (up to 2.2x). Watch the <em>WORKLOAD SPEED</em> readout.</p>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- TAB 2: MOBILE CORES AND STATIONARY COMPUTE -->
+                <section class="guide-pane" data-guide-pane="cores">
+                  <div id="guide-core-banner" class="guide-banner">// DIR C:\KERNEL_OS\CORES\ :: MOBILE CORES</div>
+
+                  <div class="manual-entry">
+                    <div class="manual-art" aria-hidden="true">
+                      <canvas class="guide-unit-canvas" data-guide-unit="scalar-core" width="110" height="68"></canvas>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>SCALAR CORE <span class="g-pill">BALANCED · 15 FLOPS · 12 BW</span></h3>
+                      <p><strong>IN-GAME:</strong> Reliable frontline generalist (85 HP, 24 DMG). Also the default core dispatched by Auto-Dispatch.</p>
+                      <p><strong>REAL GPU:</strong> Mirrors a standard <strong>CUDA Core / Stream Processor</strong>—a lightweight scalar ALU that handles general-purpose math on individual threads.</p>
+                    </div>
+                  </div>
+
+                  <div class="manual-entry" data-unlock-unit="rapid-core" data-unlock-label="Level 02">
+                    <div class="manual-art" aria-hidden="true">
+                      <canvas class="guide-unit-canvas" data-guide-unit="rapid-core" width="110" height="68"></canvas>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>RAPID CORE <span class="g-pill">RAPID FIRE · 20 FLOPS · 16 BW</span></h3>
+                      <p><strong>IN-GAME:</strong> Fires over 3x faster than a Scalar Core (10 DMG, rate 8, range 65). Strips low-resolution swarms rapidly. <em>Unlocks after Lv.01.</em></p>
+                      <p><strong>REAL GPU:</strong> Represents <strong>high-throughput shader pipelines</strong> designed to issue a continuous stream of simple arithmetic instructions every clock cycle.</p>
+                    </div>
+                  </div>
+
+                  <div class="manual-entry" data-unlock-unit="vram-bulwark" data-unlock-label="Level 03">
+                    <div class="manual-art" aria-hidden="true">
+                      <canvas class="guide-unit-canvas" data-guide-unit="vram-bulwark" width="110" height="68"></canvas>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>VRAM BULWARK <span class="g-pill">DEFENSE · 20 FLOPS · 24 BW</span></h3>
+                      <p><strong>IN-GAME:</strong> Heavy lane anchor with <strong>650 HP</strong> and slow march speed. Holds back dense waves so ranged cores can safely fire behind it. <em>Unlocks after Lv.02.</em></p>
+                      <p><strong>REAL GPU:</strong> Analogous to <strong>on-die SRAM buffers and memory controllers</strong> that absorb massive data bursts so compute pipelines don't stall or overflow.</p>
+                    </div>
+                  </div>
+
+                  <div class="manual-entry" data-unlock-unit="raster-bomber" data-unlock-label="Level 04">
+                    <div class="manual-art" aria-hidden="true">
+                      <canvas class="guide-unit-canvas" data-guide-unit="raster-bomber" width="110" height="68"></canvas>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>RASTER BOMBER <span class="g-pill">AREA DAMAGE · 25 FLOPS · 28 BW</span></h3>
+                      <p><strong>IN-GAME:</strong> Long-range artillery (95 DMG, splash radius 48, range 145) that damages clustered workloads in its lane simultaneously. <em>Unlocks after Lv.03.</em></p>
+                      <p><strong>REAL GPU:</strong> Models the <strong>Rasterization Engine &amp; ROPs</strong> (Render Output Units), which process whole tiles of pixels in parallel rather than one pixel at a time.</p>
+                    </div>
+                  </div>
+
+                  <div class="manual-entry" data-unlock-unit="ray-core" data-unlock-label="Level 05">
+                    <div class="manual-art" aria-hidden="true">
+                      <canvas class="guide-unit-canvas" data-guide-unit="ray-core" width="110" height="68"></canvas>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>RAY CORE <span class="g-pill">PRECISION · 25 FLOPS · 32 BW</span></h3>
+                      <p><strong>IN-GAME:</strong> Extreme range (300px) and massive <strong>200 DMG</strong> single-target beam that locks onto the threat closest to the socket—can skip multiple resolution layers in one shot. <em>Unlocks after Lv.04.</em></p>
+                      <p><strong>REAL GPU:</strong> Mirrors dedicated <strong>Ray Tracing (RT) Cores</strong>, specialized silicon built to cast long-range rays through 3D Bounding Volume Hierarchies (BVH) with pinpoint accuracy.</p>
+                    </div>
+                  </div>
+                  <div class="manual-entry" data-unlock-unit="compute-generator" data-unlock-label="Level 07">
+                    <div class="manual-copy"><h3>COMPUTE GENERATOR <span class="g-pill">STATIONARY / RESOURCE GENERATION</span></h3>
+                    <p><strong>IN-GAME:</strong> Unlocks after Level 6. Install in one of three fixed left-side sockets per lane. Costs 50 FLOPS and 12 BW; 100 HP; produces 5 FLOPS every three active seconds. It cannot move or attack. Select a mobile core to leave placement mode.</p>
+                    <p><strong>REAL COMPUTING:</strong> Represents additional compute resources providing useful processing capacity. FLOPS measures floating-point operations per second; the game's spendable FLOPS resource is a gameplay abstraction, not currency generated by real GPUs.</p></div>
+                  </div>
+                  <div class="manual-entry" data-unlock-unit="compute-turret" data-unlock-label="Level 09">
+                    <div class="manual-copy"><h3>COMPUTE TURRET <span class="g-pill">STATIONARY / DEFENSE</span></h3>
+                    <p><strong>IN-GAME:</strong> Unlocks after Level 8. Shares the three left-side sockets per lane with Generators. Costs 15 FLOPS and 12 BW; 85 HP; Scalar Core's 24 damage, 28-tick attack interval and short range. Cannot move. GPU Compute Power and applicable system upgrades affect its attacks and deployment.</p>
+                    <p><strong>REAL COMPUTING:</strong> Represents dedicated processing resources assigned to a fixed defensive task. Stationary combat processors are a fictional gameplay representation, not literal GPU hardware behavior.</p></div>
+                  </div>
+                </section>
+
+                <!-- TAB 3: SYSTEM UPGRADES -->
+                <section class="guide-pane" data-guide-pane="upgrades">
+                  <div class="guide-banner">// DIR C:\KERNEL_OS\UPGRADES\ :: RUN-LOCAL FIRMWARE MODULES</div>
+                  <p class="guide-intro">Upgrades unlock permanently as you clear Sector 1, and are purchased per run (3 levels: <strong>100 / 175 / 275 FLOPS</strong>).</p>
+
+                  <div class="manual-entry">
+                    <div class="manual-art" aria-hidden="true">
+                      <svg viewBox="0 0 84 68" width="84" height="68">
+                        <line x1="10" y1="18" x2="74" y2="18" stroke="#00f2fe" stroke-width="3"/>
+                        <line x1="10" y1="30" x2="74" y2="30" stroke="#00f2fe" stroke-width="3"/>
+                        <line x1="10" y1="42" x2="74" y2="42" stroke="#00f2fe" stroke-width="3"/>
+                        <line x1="10" y1="54" x2="74" y2="54" stroke="#00f2fe" stroke-width="3"/>
+                      </svg>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>VRAM BUS WIDTH <span class="g-pill">+25 / +50 / +75 MAX BW</span></h3>
+                      <p><strong>IN-GAME:</strong> Expands your VRAM Bandwidth ceiling so you can deploy heavier bursts before hitting a Memory Bus Stall.</p>
+                      <p><strong>REAL GPU:</strong> A wider physical memory bus (e.g., <strong>384-bit vs. 128-bit</strong>) adds more parallel copper traces between VRAM chips and the GPU die, moving more bytes per clock.</p>
+                    </div>
+                  </div>
+
+                  <div class="manual-entry" data-unlock-upgrade="memory-compression" data-unlock-label="Level 02">
+                    <div class="manual-art" aria-hidden="true">
+                      <svg viewBox="0 0 84 68" width="84" height="68">
+                        <rect x="8" y="16" width="26" height="36" fill="none" stroke="#8aa899" stroke-width="1.5" stroke-dasharray="3 2"/>
+                        <path d="M38 34 L48 34 M44 29 L49 34 L44 39" fill="none" stroke="#00f2fe" stroke-width="2"/>
+                        <rect x="54" y="24" width="20" height="20" fill="#143326" stroke="#00f2fe" stroke-width="2"/>
+                      </svg>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>MEMORY COMPRESSION <span class="g-pill">-10% / -20% / -30% BW COST</span></h3>
+                      <p><strong>IN-GAME:</strong> Shrinks every core's VRAM Bandwidth cost and stacks with Coalesced Sync. <em>Unlocks after Lv.01.</em></p>
+                      <p><strong>REAL GPU:</strong> Modern GPUs use <strong>Lossless Delta Color Compression (DCC)</strong> to pack repetitive pixel/texture blocks on the fly, cutting real memory bus traffic by 20–40% without losing image quality.</p>
+                    </div>
+                  </div>
+
+                  <div class="manual-entry" data-unlock-upgrade="warp-scheduler" data-unlock-label="Level 04">
+                    <div class="manual-art" aria-hidden="true">
+                      <svg viewBox="0 0 84 68" width="84" height="68">
+                        <circle cx="42" cy="34" r="22" fill="#0d261c" stroke="#d49a45" stroke-width="2"/>
+                        <line x1="42" y1="34" x2="42" y2="18" stroke="#00f2fe" stroke-width="2.5"/>
+                        <line x1="42" y1="34" x2="55" y2="38" stroke="#28e070" stroke-width="2"/>
+                      </svg>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>WARP SCHEDULER <span class="g-pill">+10% / +20% / +30% AUTO RATE</span></h3>
+                      <p><strong>IN-GAME:</strong> Accelerates the Auto-Dispatch cycle so Scalar Cores deploy faster and Coalesced Sync windows open more often. <em>Unlocks after Lv.03.</em></p>
+                      <p><strong>REAL GPU:</strong> Each Streaming Multiprocessor (SM) has dedicated <strong>Warp Schedulers</strong> that pick ready warps and dispatch instructions every clock cycle to maximize hardware utilization.</p>
+                    </div>
+                  </div>
+
+                  <div class="manual-entry" data-unlock-upgrade="compute-optimization" data-unlock-label="Level 05">
+                    <div class="manual-art" aria-hidden="true">
+                      <svg viewBox="0 0 84 68" width="84" height="68">
+                        <polygon points="42,10 66,24 66,46 42,58 18,46 18,24" fill="#102119" stroke="#28e070" stroke-width="2"/>
+                        <text x="42" y="38" fill="#28e070" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">-FLOP</text>
+                      </svg>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>COMPUTE OPTIMIZATION <span class="g-pill">-10% / -20% / -30% FLOPS COST</span></h3>
+                      <p><strong>IN-GAME:</strong> Cuts FLOPS deployment cost for both manual drops and Auto-Dispatch, freeing currency for upgrades. <em>Unlocks after Lv.04.</em></p>
+                      <p><strong>REAL GPU:</strong> Mirrors <strong>shader compiler optimization &amp; Fused Multiply-Add (FMA)</strong>—combining operations so a GPU renders the same frame with far fewer floating-point instructions.</p>
+                    </div>
+                  </div>
+
+                  <div class="manual-entry" data-unlock-upgrade="core-overclock" data-unlock-label="Level 06">
+                    <div class="manual-art" aria-hidden="true">
+                      <svg viewBox="0 0 84 68" width="84" height="68">
+                        <polyline points="8,44 22,44 28,18 36,52 44,18 52,52 58,28 66,44 76,44" fill="none" stroke="#ff6b35" stroke-width="2.5"/>
+                      </svg>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>CORE OVERCLOCK <span class="g-pill">+8% / +16% / +24% FIRE RATE</span></h3>
+                      <p><strong>IN-GAME:</strong> Immediately speeds up attack cycles for every active and future core on the board. <em>Unlocks after Lv.05.</em></p>
+                      <p><strong>REAL GPU:</strong> Raising the <strong>core clock frequency (MHz/GHz)</strong> shortens each clock cycle so execution units complete more work per second—at the cost of higher power and heat.</p>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- TAB 4: MEMORY & BANDWIDTH -->
+                <section class="guide-pane" data-guide-pane="memory">
+                  <div class="guide-banner">// FILE C:\KERNEL_OS\MEMORY.SYS :: BANDWIDTH &amp; LOCALITY</div>
+
+                  <div class="manual-entry">
+                    <div class="manual-art" aria-hidden="true">
+                      <svg viewBox="0 0 84 68" width="84" height="68">
+                        <rect x="8" y="24" width="68" height="14" fill="#050c09" stroke="#254d3a" stroke-width="1.5"/>
+                        <rect x="10" y="26" width="64" height="10" fill="#ff385c"/>
+                        <text x="42" y="52" fill="#ff385c" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">100% STALL</text>
+                      </svg>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>VRAM BANDWIDTH &amp; BUS STALLS</h3>
+                      <p><strong>IN-GAME:</strong> Bandwidth represents deployment pressure and recovers automatically. Every core dispatch adds to the bar. <strong>VRAM Bus Width</strong> increases maximum capacity; <strong>Memory Compression</strong> reduces deployment bandwidth costs. Hitting <strong>100%</strong> triggers a <strong>Memory Bus Stall</strong>, halting dispatch until usage drops to <strong>25%</strong>. This recovering pressure meter is a gameplay abstraction.</p>
+                      <p><strong>REAL GPU:</strong> Even the fastest GPU cores sit idle when a workload is <em>memory-bound</em>—saturating VRAM bandwidth starves the chip until pending transfers clear.</p>
+                    </div>
+                  </div>
+
+                  <div class="manual-entry">
+                    <div class="manual-art" aria-hidden="true">
+                      <svg viewBox="0 0 84 68" width="84" height="68">
+                        <rect x="10" y="16" width="64" height="10" fill="#00f2fe" fill-opacity="0.2" stroke="#00f2fe"/>
+                        <rect x="10" y="16" width="44" height="10" fill="#00f2fe"/>
+                        <text x="42" y="44" fill="#00f2fe" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">-50% BW</text>
+                        <text x="42" y="56" fill="#8aa899" font-size="8" font-family="monospace" text-anchor="middle">1.0s WINDOW</text>
+                      </svg>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>COALESCED BUS SYNC</h3>
+                      <p><strong>IN-GAME:</strong> Each Auto-Dispatch opens a <strong>1.0-second cyan sync window</strong> on that channel. Click or tap <strong>Dispatch Now</strong>, or press <strong>Space</strong>, to deploy manually on that channel for <strong>50% bandwidth cost</strong> and consume the window. The controls show normal and discounted effective costs.</p>
+                      <p><strong>REAL GPU:</strong> <strong>Memory Coalescing</strong> merges simultaneous thread requests to adjacent addresses into a single wide bus transaction instead of wasting cycles on separate fetches.</p>
+                    </div>
+                  </div>
+
+                </section>
+
+                <!-- TAB 5: WORKLOADS & BRANCH DIVERGENCE -->
+                <section class="guide-pane" data-guide-pane="workloads">
+                  <div class="guide-banner">// DIR C:\KERNEL_OS\WORKLOADS\ :: RESOLUTION &amp; COMPLEXITY</div>
+
+                  <div class="manual-entry">
+                    <div class="manual-art" aria-hidden="true">
+                      <svg viewBox="0 0 110 68" width="110" height="68">
+                        <rect x="6" y="16" width="24" height="24" fill="#183c39" stroke="#d49a45" stroke-width="2"/>
+                        <polygon points="8,38 15,24 21,30 28,22 28,38" fill="#36b7bb"/>
+                        <text x="18" y="54" fill="#e2f1e8" font-size="9" font-family="monospace" text-anchor="middle">8K</text>
+                        <text x="38" y="32" fill="#00f2fe" font-size="11" font-family="monospace" text-anchor="middle">&gt;</text>
+                        <rect x="46" y="18" width="20" height="20" fill="#183c39" stroke="#d49a45" stroke-width="1.5"/>
+                        <rect x="49" y="25" width="6" height="11" fill="#36b7bb"/>
+                        <rect x="57" y="21" width="6" height="15" fill="#36b7bb"/>
+                        <text x="56" y="54" fill="#e2f1e8" font-size="9" font-family="monospace" text-anchor="middle">1080</text>
+                        <text x="74" y="32" fill="#00f2fe" font-size="11" font-family="monospace" text-anchor="middle">&gt;</text>
+                        <rect x="82" y="20" width="20" height="16" fill="none" stroke="#d49a45" stroke-width="1.5"/>
+                        <line x1="82" y1="20" x2="102" y2="36" stroke="#d49a45"/>
+                        <line x1="82" y1="36" x2="102" y2="20" stroke="#d49a45"/>
+                        <text x="92" y="54" fill="#e2f1e8" font-size="9" font-family="monospace" text-anchor="middle">WIRE</text>
+                      </svg>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>RESOLUTION DEGRADATION</h3>
+                      <p><strong>IN-GAME:</strong> Render Tasks step down as you process them: <strong>8K → 4K → 2K → 1080p → 720p → WIREFRAME → PROCESSED</strong>. Each cleared layer pays <strong>+5 FLOPS</strong>; heavy hits (like Ray Core) can skip multiple layers at once.</p>
+                      <p><strong>REAL GPU:</strong> Higher resolutions multiply pixel count quadratically—an <strong>8K frame has 16× more pixels than 1080p</strong>, demanding vastly more shader math and memory bandwidth.</p>
+                    </div>
+                  </div>
+
+                </section>
+
+                <!-- TAB 6: THERMALS -->
+                <section class="guide-pane" data-guide-pane="thermals">
+                  <div class="guide-banner">// FILE C:\KERNEL_OS\THERMALS.LOG :: POWER &amp; COOLING</div>
+
+                  <div class="manual-entry" data-unlock-level="8" data-unlock-label="Level 08">
+                    <div class="manual-art" aria-hidden="true">
+                      <svg viewBox="0 0 84 68" width="84" height="68">
+                        <rect x="10" y="14" width="64" height="40" fill="#ff6b35" fill-opacity="0.16" stroke="#ff6b35" stroke-width="2"/>
+                        <text x="42" y="32" fill="#ff6b35" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">100 W</text>
+                        <text x="42" y="46" fill="#ffb830" font-size="8" font-family="monospace" text-anchor="middle">-40% DMG</text>
+                      </svg>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>DIE HEAT &amp; THERMAL THROTTLING</h3>
+                      <p><strong>IN-GAME:</strong> Active from Lv.08 onward. Deploying heavier cores adds watts (<code>5–20 W</code>) to <strong>Die Heat</strong>. Reaching <strong>100%</strong> triggers <strong>Thermal Throttling</strong> (<strong>-40% core damage</strong> &amp; <strong>50% auto-spawn clock</strong>) until heat cools to <strong>45%</strong>.</p>
+                      <p><strong>REAL GPU:</strong> When a GPU die approaches its thermal limit (~83–90°C), firmware automatically drops clock speeds and voltage (<em>thermal throttling</em>) to prevent permanent silicon damage.</p>
+                    </div>
+                  </div>
+
+                  <div class="manual-entry" data-unlock-level="8" data-unlock-label="Level 08">
+                    <div class="manual-art" aria-hidden="true">
+                      <svg viewBox="0 0 84 68" width="84" height="68">
+                        <circle cx="42" cy="34" r="22" fill="#0d261c" stroke="#00f2fe" stroke-width="2"/>
+                        <path d="M42 16 L46 32 L60 34 L46 38 L42 52 L38 38 L24 34 L38 30 Z" fill="#00f2fe" fill-opacity="0.35" stroke="#00f2fe"/>
+                      </svg>
+                    </div>
+                    <div class="manual-copy">
+                      <h3>LIQUID COOLING UPGRADES</h3>
+                      <p><strong>IN-GAME:</strong> Upgrade through <strong>240mm AIO → 360mm Custom Loop → LN2 Phase Change</strong> under <em>Additional Hardware</em>. Each tier adds <strong>+35 W</strong> thermal headroom, speeds passive cooling, and instantly vents <strong>-25 W</strong>.</p>
+                      <p><strong>REAL GPU:</strong> Better heatsinks, liquid loops, and phase-change cooling lower thermal resistance, letting GPUs sustain higher boost clocks under continuous heavy load.</p>
+                    </div>
+                  </div>
+                </section>
+
+              </div>
+            </div>
+
+            <div class="guide-os-footer">
+              <span>C:\KERNEL_OS\MANUAL\&gt; <span class="guide-cursor">_</span></span>
+              <span class="guide-hint">USE ↑ / ↓ OR CLICK TO BROWSE · ESC TO EXIT</span>
+            </div>
+          </div>
+        </div>
+                <div class="modal-actions">
+          <button id="replay-level" type="button" class="sm-btn big" hidden>REPLAY LEVEL</button>
+          <button id="over-campaign" type="button" class="sm-btn big" hidden>Return to campaign</button>
+          <button id="btn-modal-menu" type="button" class="sm-btn big" hidden>Quit to main menu</button>
+          <button id="btn-start" class="primary-btn">BACK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Reusable catalog reward; future sprites use campaignUnits[].artwork. -->
+  <section id="unit-reward" hidden role="dialog" aria-modal="true" aria-labelledby="reward-name">
+    <div class="reward-box">
+      <p id="reward-heading" class="menu-chip">NEW HARDWARE ONLINE</p>
+      <h1 id="reward-name"></h1>
+      <div id="reward-art" class="reward-art" aria-hidden="true">
+        <canvas id="reward-sprite" width="320" height="160" hidden></canvas>
+        <span id="reward-placeholder"><span aria-hidden="true">&#9671;</span><small>UNIT PREVIEW UNAVAILABLE</small></span>
+      </div>
+      <p id="reward-role"></p>
+      <p id="reward-description"></p>
+      <div id="reward-upgrade-details" hidden><h2>EFFECT</h2><p id="reward-effect"></p><h2>WHY IT MATTERS</h2><p id="reward-why"></p></div>
+      <p id="reward-note" class="reward-note">Available for deployment in campaign runs</p>
+      <p id="reward-save" role="status"></p>
+      <button id="reward-continue" type="button" class="primary-btn">CONTINUE</button>
+    </div>
+  </section>
+  <section id="gpu-concept" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="concept-title" aria-describedby="concept-explanation">
+    <div class="modal-box concept-box">
+      <h1 id="concept-title"></h1>
+      <div id="concept-tip-section"><h2>GAMEPLAY TIP</h2><p id="concept-tip"></p></div>
+      <p id="concept-explanation"></p>
+      <h2>WHY IT MATTERS</h2><p id="concept-why"></p>
+      <h2>IN THIS GAME</h2><p id="concept-gameplay"></p>
+      <p id="concept-storage" role="status"></p>
+      <button id="concept-continue" class="primary-btn" type="button">CONTINUE</button>
+    </div>
+  </section>
+  <section id="dev-reset-dialog" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="dev-reset-title">
+    <div class="modal-box concept-box">
+      <h1 id="dev-reset-title"></h1><p id="dev-reset-description"></p>
+      <div class="modal-actions">
+        <button id="dev-reset-cancel" class="primary-btn" type="button">CANCEL</button>
+        <button id="dev-reset-confirm" class="sm-btn" type="button">CONFIRM RESET</button>
+      </div>
+    </div>
+  </section>
+  <div id="crypto-effects" aria-hidden="true"></div>
+  <script>
+    // Menu backdrop: a 32 x 18 grid of GPU cores, some lit and blinking.
+    (function () {
+      var grid = document.getElementById("arcade-cores");
+      if (!grid) return;
+      var colors = ["c", "g", "a"], html = "";
+      for (var i = 0; i < 576; i++) {
+        var n = (i * 7919) % 97;
+        if (n < 9) html += '<span class="lit ' + colors[n % 3] + '" style="animation-delay:-' + ((i * 37) % 50) / 10 + 's"></span>';
+        else html += n < 16 ? '<span class="dim"></span>' : "<span></span>";
+      }
+      grid.innerHTML = html;
+    })();
+  </script>
+  <script src="game.js"></script>
+</body>
+</html>
