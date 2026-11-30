@@ -317,6 +317,9 @@ button:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 /* Drag & drop */
 .part { touch-action: pan-x; cursor: grab; }
 .station { touch-action: none; cursor: grab; }
+/* Dragging must never select text: the board, the shop and the drag ghost can't be highlighted. */
+.floor-wrap, .shop, .part, .station, .drag-ghost { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.station *, .part * { -webkit-user-drag: none; }
 .drag-ghost {
   position: fixed; z-index: 60; pointer-events: none; transform: translate(-50%, -60%) rotate(-3deg);
   background: #fffdf6; border: 2.5px solid var(--mustard); border-radius: 12px; padding: 6px 12px;
