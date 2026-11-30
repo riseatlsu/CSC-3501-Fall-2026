@@ -14,7 +14,8 @@ const newCpu = () => ({ pc: 0, regs: [0, 0, 5, 2], mem: { 10: 4, 11: 0, 12: 6 },
 
 function startLevel(i) {
   setupBoard(LEVELS[i], `Level ${i + 1} · ${LEVELS[i].title}`, i);
-  setMsg(i === 0 ? '👉 Drag a part onto the floor (or tap a part, then a tile).' : 'Build your kitchen, then press ▶ Open kitchen.');
+  setMsg(i === 0 ? '👉 Drag a part onto the floor (or tap a part, then a tile).'
+    : 'Build your kitchen, then press ▶ Open kitchen.' + (LEVELS[i].orders.length > 1 ? ' <i>Tip: ⏭ Step sends one order at a time.</i>' : ''));
   if (i !== 0) {
     // Levels 2-7: explain the new idea BEFORE the puzzle (first visit only; the 🆕 chip reopens it).
     const seen = load('cpuKitchenIntroSeen', []);
@@ -35,6 +36,8 @@ function setupBoard(lv, title, i, mode) {
   if ($('newChip')) $('newChip').onclick = () => showIntro(i);
   $('budget').textContent = lv.budget;
   $('limit').textContent = lv.limit ? ` / ${lv.limit}` : '';
+  // The cycle counter appears with the cycle key: from Level 3 (the first memory trips) and in Endless.
+  $('timeStat').classList.toggle('hidden', G.mode !== 'endless' && i < 2);
   // The clock-cycle key appears from Level 3 (the first level with memory trips) and in every Endless round.
   $('costNote').innerHTML = (G.mode === 'endless' || i >= 2) ? `<b>⏱ Clock cycles</b>: how long your orders take
     <div class="cost-row"><span>Each step along a belt</span><b>1</b></div>
@@ -244,6 +247,7 @@ function render() {
   // money / time
   $('floorHint').classList.toggle('gone', G.tiles.some(Boolean));
   $('btnUndo').disabled = G.running || !G.history.length;
+  renderRunButtons();
   $('money').textContent = spent();
   $('money').parentElement.classList.toggle('over', spent() > lv.budget);
   $('time').textContent = G.time;
@@ -270,7 +274,7 @@ function drawBelts(bad) {
     else lines += `<g class="${cls}"><line class="base" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}"/><line class="top" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}"/></g>`;
     plugs += `<circle class="${cls === 'bad' ? 'plug bad' : 'plug'}" cx="${e1.x}" cy="${e1.y}" r="7"/><circle class="${cls === 'bad' ? 'plug bad' : 'plug'}" cx="${e2.x}" cy="${e2.y}" r="7"/>`;
   };
-  G.belts.forEach(k => { const [a, b] = k.split('-'); if (has(a) && has(b)) add(a, b, G.idleBelts.has(k) ? 'idle' : ''); });
+  G.belts.forEach(k => { const [a, b] = k.split('-'); if (has(a) && has(b)) add(a, b, G.hiBelts && G.hiBelts.has(k) ? 'hi' : G.idleBelts.has(k) ? 'idle' : ''); });
   if (bad && has(bad[0]) && has(bad[1])) add(bad[0], bad[1], 'bad');
   $('belts').innerHTML = lines;
   $('plugs').innerHTML = plugs;
@@ -281,7 +285,7 @@ beltObserver.observe($('floorWrap'));
 function renderOrders(state) {
   $('orderList').innerHTML = G.lv.orders.map((o, i) => {
     const s = state ? state[i] : '';
-    const icon = s === 'done' ? '✅' : s === 'failed' ? '❌' : s === 'now' ? '🍳' : '🎫';
+    const icon = s === 'done' ? '✅' : s === 'failed' ? '❌' : s === 'now' ? '🍳' : s === 'next' ? '⏭' : '🎫';
     return `<div class="order ${s}"><span class="oi">${icon}</span><code>${fmt(o)}</code><span class="om">${meaning(o)}</span></div>`;
   }).join('');
 }

@@ -23,7 +23,9 @@ function renderMenu() {
   $('endlessCard').innerHTML = `<div class="num">Endless</div><div class="t">🍽️ Endless Service</div><div class="d">Random menus that keep getting harder. A fresh floor every round, 3 lives.</div><div class="stars">${best ? `🏆 Best: ${best} round${best === 1 ? '' : 's'}` : (LEVELS.every((_, i) => progress[i]) ? '✅ Levels done. Ready for service!' : 'Tip: play the levels first.')}</div>`;
 }
 
-$('btnRun').onclick = runKitchen;
+$('btnRun').onclick = openKitchen;
+$('btnStep').onclick = stepKitchen;
+$('btnStop').onclick = stopKitchen;
 $('btnHint').onclick = () => {
   if (!G) return;
   const f = G.lastFail;
@@ -46,6 +48,12 @@ $('btnMenu').onclick = () => { G = null; $('tokens').innerHTML = ''; closeModal(
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && G && !$('game').classList.contains('hidden')) { e.preventDefault(); undo(); }
 });
+// S = ⏭ Step (only on the game screen, with no window open)
+document.addEventListener('keydown', e => {
+  if (e.key.toLowerCase() !== 's' || e.ctrlKey || e.metaKey || e.altKey || !G) return;
+  if ($('game').classList.contains('hidden') || !$('modal').classList.contains('hidden')) return;
+  e.preventDefault(); stepKitchen();
+});
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (G) { G.selPart = G.selStation = null; if (!$('game').classList.contains('hidden')) render(); } } });
 renderMenu();
 
@@ -55,11 +63,14 @@ if (location.search.includes('autotest')) {
     start: startLevel,
     build(parts, belts) { parts.forEach((t, i) => { G.tiles[i] = t; }); belts.forEach(([a, b]) => G.belts.add(beltKey(a, b))); render(); },
     run: runKitchen,
+    step: stepKitchen,
+    stop: stopKitchen,
+    open: openKitchen,
     endless: startEndless,
     round: (r) => makeRound(r),
     plan: (orders, c) => { const p = planFor(orders, c); return { parts: [...p.parts], belts: [...p.belts].map(k => k.split('-')), time: p.time, cost: p.cost }; },
     lv: () => G.lv,
     E: () => E,
-    state: () => ({ spent: spent(), time: G.time, running: G.running, attempts: G.attempts, msg: $('msg').textContent, modal: !$('modal').classList.contains('hidden') }),
+    state: () => ({ spent: spent(), time: G.time, running: G.running, paused: !!G.paused, attempts: G.attempts, msg: $('msg').textContent, modal: !$('modal').classList.contains('hidden') }),
   };
 }

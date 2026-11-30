@@ -85,29 +85,50 @@ function visit(type, cls) { const el = $('tile' + where(type)); el.classList.rem
 
 const T = (ms) => (reduceMotion ? Math.min(ms, 150) : fast ? Math.round(ms * 0.3) : ms);
 
-async function runKitchen() {
+/* ---------- Step mode: one order at a time ----------
+   ⏭ Step starts a run that pauses after each order with a recap of its path.
+   While paused: ⏭ Step = next order, ▶ Run the rest = finish without pausing, ⏹ Stop = cancel.
+   A stepped run counts as ONE try, exactly like pressing ▶ Open kitchen. */
+function resumeRun(how) { const go = G && G.waitStep; if (!go) return false; G.waitStep = null; go(how); return true; }
+function stepKitchen() { if (!G) return; if (resumeRun('step')) return; if (!G.running) runKitchen(true); }
+function openKitchen() { if (!G) return; if (resumeRun('run')) return; runKitchen(); }
+function stopKitchen() { resumeRun('stop'); }
+function renderRunButtons() {
+  if (!G) return;
+  const busy = G.running && !G.paused;
+  $('btnRun').disabled = busy;
+  $('btnStep').disabled = busy;
+  $('btnRun').textContent = G.paused ? '▶ Run the rest' : '▶ Open kitchen';
+  $('btnStep').textContent = G.paused ? '⏭ Next order' : '⏭ Step';
+  $('btnStop').classList.toggle('hidden', !G.paused);
+  $('btnReset').classList.toggle('hidden', !!G.paused);
+}
+
+async function runKitchen(step) {
   if (G.running) return;
+  step = step === true;   // the ▶ button passes a click event, which must not count as Step
   G.selPart = null; G.selStation = null; G.lastFail = null;
   if (!has('PC')) {
     setMsg(`🏗️ Build your kitchen first! Every order starts at the ${P('PC')}.`, 'bad');
     render(); return;
   }
-  G.running = true; G.attempts += 1; G.time = 0; G.paths = [];
+  G.running = true; G.stepMode = step; G.paused = false; G.attempts += 1; G.time = 0; G.paths = [];
   sound('start');
   render();
-  $('btnRun').disabled = true;
-  setMsg('🍳 Kitchen open! Watch the orders travel along your belts.');
+  renderRunButtons();
+  setMsg(step ? '⏭ Step mode: watch one order at a time.' : '🍳 Kitchen open! Watch the orders travel along your belts.');
   const cpu = newCpu();
   const useCache = { CU: has('CACHE') && G.belts.has(beltKey('CU', 'CACHE')), ALU: has('CACHE') && G.belts.has(beltKey('ALU', 'CACHE')) };
   const state = G.lv.orders.map(() => '');
   const run = G;
-  let failed = null;
+  let failed = null, stopped = false;
+  const n = G.lv.orders.length;
   const used = new Set(['PC']), usedBelts = new Set();
   buildChanged();
 
   for (let i = 0; i < G.lv.orders.length && !failed; i++) {
     state[i] = 'now'; renderOrders(state);
-    const o = G.lv.orders[i], steps = routeFor(o, cpu, useCache);
+    const o = G.lv.orders[i], steps = routeFor(o, cpu, useCache), t0 = G.time;
     G.paths.push({ o, stops: steps.map(x => x.to) });
     const tok = document.createElement('div');
     tok.className = 'token'; tok.textContent = '🎫 ' + fmt(o);
@@ -139,6 +160,28 @@ async function runKitchen() {
     tok.remove();
     state[i] = failed ? 'failed' : 'done'; renderOrders(state);
     if (!failed) sound('serve');
+    // Step mode: pause after each order (except the last) and recap the path it just took.
+    if (!failed && G.stepMode && i < n - 1) {
+      const route = [P('CU'), ...steps.slice(3).map(x => P(x.to))].join(' → ');
+      setMsg(`✅ Order ${i + 1} of ${n}: <b>${fmt(o)}</b> went ${route} (${G.time - t0} cycles). Press <b>⏭ Next order</b>, or <b>▶ Run the rest</b> to finish.`, 'good');
+      // Light up this order's own path (after decode) on the floor, and mark the next order "up next".
+      G.hiBelts = new Set(); steps.slice(3).reduce((a, x) => { G.hiBelts.add(beltKey(a, x.to)); return x.to; }, 'CU');
+      drawBelts(); state[i + 1] = 'next'; renderOrders(state);
+      G.paused = true; renderRunButtons();
+      const how = await new Promise(res => { G.waitStep = res; });
+      if (G !== run) return;
+      G.paused = false; G.hiBelts = null; drawBelts(); state[i + 1] = ''; renderOrders(state); renderRunButtons();
+      if (how === 'stop') { stopped = true; break; }
+      if (how === 'run') G.stepMode = false;
+      setMsg(G.stepMode ? `⏭ Order ${i + 2} of ${n}…` : '🍳 Running the rest of the orders…');
+    }
+  }
+  if (G !== run) return;
+  if (stopped) {
+    $('tokens').innerHTML = ''; renderOrders(G.lv.orders.map(() => ''));
+    G.running = false; G.paused = false; G.time = 0; $('time').textContent = 0;
+    setMsg('⏹ Stopped. Change your kitchen, then press ⏭ Step or ▶ Open kitchen.');
+    render(); renderRunButtons(); return;
   }
   if (G !== run) return;
   if (!failed) {
@@ -164,8 +207,8 @@ async function runKitchen() {
     if (G.mode === 'endless') endlessCleared(); else levelDone();
   }
   if (G !== run) return;
-  G.running = false;
-  $('btnRun').disabled = false;
+  G.running = false; G.paused = false;
+  renderRunButtons();
   $('btnUndo').disabled = !G.history.length;
   setTimeout(() => { if (G === run && !G.running) { $('time').parentElement.classList.remove('over'); } }, 3000);
 }
@@ -214,6 +257,7 @@ function showHow() {
   openModal(`<div class="kicker">How to play</div><h3>Build a CPU kitchen</h3>
     <div class="how"><div><b>🛒</b>Drag a part onto the floor<br><small>(or tap it, then a tile)</small></div><div><b>✋</b>Drag a placed part to move it</div><div><b>🟫</b>Tap two parts to add a belt</div><div><b>▶️</b>Open the kitchen!</div></div>
     <p>Orders travel along your belts. If a part or belt is missing, the order gets stuck, and you'll see exactly where.</p>
+    <p>Want to watch closely? <b>⏭ Step</b> sends one order at a time and explains the path it took.</p>
     <div class="card-actions"><button class="btn go" id="hGo">Let's build!</button></div>`);
   $('hGo').onclick = closeModal;
 }

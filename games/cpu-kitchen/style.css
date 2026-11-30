@@ -349,3 +349,7 @@ button:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 #livesStat { cursor: pointer; }
 .intro-reopen { font-size: 13px; color: var(--muted); margin: 10px 0 0 !important; }
 .new-chip { white-space: nowrap; }
+/* Step mode: the last order's path stays lit, and the next order is marked "up next" */
+.belts g.hi line.base { stroke: var(--basil); opacity: 1; }
+.belts g.hi line.top { stroke: #c9f0d8; }
+.order.next { border-color: var(--mustard); border-style: dashed; border-width: 2px; }

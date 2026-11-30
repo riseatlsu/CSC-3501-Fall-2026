@@ -48,13 +48,13 @@ Press **▶ Play** on the title screen. It always starts the next level you have
 1. **Drag a part** from the Parts list onto an empty floor tile (each part has a cost). Or tap the part, then tap a tile.
 2. **Drag a placed part** to move it. Its belts come along. Drop it on another part to swap them.
 3. **Tap two placed parts** to add a conveyor belt between them (💰1). Tap the same pair again to remove it.
-4. Press **▶ Open kitchen** and watch every order travel through your kitchen.
+4. Press **▶ Open kitchen** and watch every order travel through your kitchen. Or press **⏭ Step** (or the **S** key) to send **one order at a time**: after each order the game pauses, lights up the path that order took in green, and explains it ("Order 2 of 3: ADD R3, R1, R2 went Control Unit → Registers → ALU → Registers, 6 cycles"). Then choose **⏭ Next order**, **▶ Run the rest**, or **⏹ Stop** to go back and change the kitchen. A stepped run counts as one try, like a normal run.
 5. **↶ Undo** (or Ctrl+Z) takes back your last change: a placed, moved, or removed part, a belt, or even Clear.
 6. If an order gets stuck, the game shows **where** it stopped, but not what's missing. Players have to work out where that instruction goes next.
    - **💡 Hint** reveals the missing part or belt (the belt shows as a red dashed line). Before the first run, it gives a general tip for the level.
 7. **⏩ Fast** speeds up the animation for quick retries. **🔇/🔊** turns the sound effects on or off. They start off, so the game is quiet in a classroom. **❓** shows how to play at any time.
 
-**⏱ Clock cycles** measure how long the orders take: each step along a belt costs 1, reading or writing data in memory costs 10, and a cache hit costs 1. A key explaining this appears from Level 3 (the first level with memory trips), and slow memory trips show "+10 cycles" as they happen.
+**⏱ Clock cycles** measure how long the orders take: each step along a belt costs 1, reading or writing data in memory costs 10, and a cache hit costs 1. The cycle counter and a key explaining it appear from Level 3 (the first level with memory trips), and slow memory trips show "+10 cycles" as they happen.
 
 Belts end in round **connector plugs**, so you can always tell which two parts a belt joins, even when it passes under another part.
 
@@ -177,6 +177,8 @@ Players build the CPU datapath themselves, and the game *shows* what's wrong ins
 | The game started with no context | A short story intro before Level 1 |
 | A first-time playthrough found that new ideas (cache, JUMP, BEQ, address math) were only explained *after* solving a level | A **"New" card** before each of Levels 2–7 explains the idea first, and a **🆕 What's new?** button reopens it |
 | The Cache was in the shop on Levels 2–3, before it had been explained or was useful | The Cache first appears in the shop on Level 4, the level that introduces it |
+| The cycle counter showed on Levels 1–2, before cycles were explained | The counter now appears on Level 3, together with the cycle key |
+| All orders ran in one go, which was too fast to follow on longer menus | **⏭ Step mode**: one order at a time, with the path lit up and explained after each order |
 | Long tips were squeezed next to the buttons and cut off on 768-pixel-tall laptop screens | The message now has its own full-width line above the buttons |
 | Endless didn't explain the hearts until you lost one | An Endless rules card before Round 1 (and on ❓ or clicking the hearts) |
 | Dragging a part selected its text, so the next drag grabbed the text | Text on the board and shop can't be selected while dragging |
