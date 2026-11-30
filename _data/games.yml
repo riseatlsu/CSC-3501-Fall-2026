@@ -33,6 +33,24 @@
   game_url: "/games/phaser-example/"
   thumbnail: "/games/phaser-example/thumbnail.png"
 
+- title: "Unqualified CPU Repair Shop"
+  authors:
+    - "Alex Landry"
+    - "Kade Tillis"
+    - "Aidan Penton"
+  topic: "CPU Organization"
+  description: >
+    Run a CPU repair shop: read each customer's complaint, use the reference
+    manual to work out which part is failing, then go inside the computer and
+    fix the ALU, Clock, Instruction Decoder, SRAM or Instruction Control
+    Pipeline through a minigame based on what that part does.
+  learning_objective: >
+    Identify the main parts of a CPU and explain what each one does by
+    connecting malfunction symptoms to the ALU, Clock, Instruction Decoder,
+    SRAM and Instruction Control Pipeline, using binary and decimal
+    conversion along the way.
+  game_url: "/games/unqualified-cpu-repair-shop/"
+  thumbnail: "/games/unqualified-cpu-repair-shop/thumbnail.png"
 - title: "Inside the Computer"
   authors: 
     - "Matthew Mendoza"
