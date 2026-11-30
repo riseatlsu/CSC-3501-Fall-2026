@@ -1,5 +1,15 @@
-- title: "Basic Example"
+- title: "Core Breach"
   authors:
+    - "Ford Carver-Dews"
+    - "Alex Nguyen"
+    - "Kenny Nguyen"
+    - "Johnnie Ellis II"
+    - "Zavier Lamotte"
+  topic: "GPU Architecture, Memory Bandwidth, and Parallel Processing"
+  description: "An HTML5 lane-defense auto-battler where players defend a motherboard CPU socket by deploying specialized GPU cores, managing VRAM bandwidth stalls and memory coalescing, configuring permanent GPUs in the Hardware Lab, and degrading incoming 8K-to-Wireframe render workloads."
+  learning_objective: "After completing the game, players will be able to explain how image resolution affects GPU workload complexity, identify and mitigate VRAM bandwidth stalls using bus width, compression, and memory coalescing, and evaluate architectural trade-offs across compute throughput, memory bandwidth, and thermal cooling."
+  game_url: "games/CoreBreach/"
+  thumbnail: "games/CoreBreach/thumbnail.png"
     - "Example Student"
   topic: "Cache Memory"
   description: >
@@ -35,3 +45,84 @@
   learning_objective: "After completing the game, the player should be able to identify the major processing, board-hardware, and cooling components of a GPU and explain how the three layers work together."
   game_url: "/games/gpu-architect/"
   thumbnail: "/games/gpu-architect/thumbnail.png"
+- title: "Bitbound: The Binary Knight"
+  authors:
+    - "Nathan Johnson"
+    - "Simeon Orji"
+    - "Donavan Heggs"
+    - "James Neal"
+  topic: "Number Representation"
+  description: >
+    Explore a fantasy computer kingdom in an untimed, turn-based adventure.
+    Power attacks and repair the land by converting unsigned binary, two's
+    complement, and IEEE 754 values to defeat Nullwyrm and rescue Ada.
+  learning_objective: >
+    Encode and decode unsigned binary and eight-bit two's complement integers,
+    assemble IEEE 754 binary32 values, and explain parity's limitations.
+  game_url: "/games/binary-survival/"
+  thumbnail: "/games/binary-survival/thumbnail.png"
+- title: "Unqualified CPU Repair Shop"
+  authors:
+    - "Alex Landry"
+    - "Kade Tillis"
+    - "Aidan Penton"
+  topic: "CPU Organization"
+  description: >
+    Run a CPU repair shop: read each customer's complaint, use the reference
+    manual to work out which part is failing, then go inside the computer and
+    fix the ALU, Clock, Instruction Decoder, SRAM or Instruction Control
+    Pipeline through a minigame based on what that part does.
+  learning_objective: >
+    Identify the main parts of a CPU and explain what each one does by
+    connecting malfunction symptoms to the ALU, Clock, Instruction Decoder,
+    SRAM and Instruction Control Pipeline, using binary and decimal
+    conversion along the way.
+  game_url: "/games/unqualified-cpu-repair-shop/"
+  thumbnail: "/games/unqualified-cpu-repair-shop/thumbnail.png"
+- title: "Inside the Computer"
+  authors: 
+    - "Matthew Mendoza"
+    - "Chase Vipperman"
+    - "Sarah Stenhouse"
+    - "Kauai Cooper"
+    - "Donovan Tessier"
+    - "Denis Garay"
+  topic: "Memory hierarchy & datapath: registers, ALUs, cache, memory bus, RAM, SSD"
+  description: >
+    Run a computer's hardware for a writer and an artist: schedule jobs into CPU lanes, reuse cached data, beat each job's deadline to keep the user patient, save finished work to the SSD, and upgrade your hardware across six escalating waves.
+  learning_objective: > 
+    After playing, the player can explain why reusing cached data avoids slow RAM fetches, what registers and ALUs do in a calculation, how memory bandwidth and computation create different bottlenecks, and why work is only safe once its SSD write completes.
+  game_url: "games/inside-the-computer/index.html"
+  thumbnail: "games/inside-the-computer/thumbnail.png"
+- title: "CPU Cycle Shop"
+  authors:
+    - "Jakobe Humphrey"
+    - "Keith Mayle"
+    - "Chase Cangelosi"
+    - "Micheal Brennan"
+  topic: "Computer Organization and Design"
+  description: >
+    Diagnose computer problems and complete technical repairs during a randomized workweek.
+  learning_objective: >
+    Identify the computer organization concept behind a reported problem, select an appropriate repair, and verify the result.
+  game_url: "/games/cpu-cycle-shop/"
+  thumbnail: "/games/cpu-cycle-shop/thumbnail.png"
+- title: "Logic Heist"
+  authors:
+    - "Scott Sonnier"
+    - "Ethan King"
+    - "Oghenetega Gbejewoh"
+    - "Keaton Hodgson"
+    - "Pablo Benitez Alvarez"
+  topic: "Digital Logic and Processor Design"
+  description: >
+    Break into a secure facility by building the circuits that control its locks.
+    Fourteen missions guide players from individual nMOS and pMOS transistors
+    through CMOS logic gates and full adders to a 4-bit ripple-carry adder and an
+    ALU adder/subtractor core.
+  learning_objective: >
+    Understand digital circuit construction and verification from transistor switches
+    through combinational CMOS gates to multi-bit arithmetic units, practicing truth-table
+    analysis, modular circuit hierarchy, and two's complement subtraction.
+  game_url: "/games/logic-heist/"
+  thumbnail: "/games/logic-heist/thumbnail.png"
