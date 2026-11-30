@@ -9,7 +9,7 @@ A browser-based educational repair-shop game developed for LSU's CSC 3501 Comput
 - Jakobe Humphrey
 - Keith Mayle
 - Chase Cangelosi
-- Michael Brennan
+- Micheal Brennan
 
 ## Educational purpose
 

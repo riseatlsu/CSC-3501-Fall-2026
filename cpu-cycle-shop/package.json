@@ -1,8 +1,0 @@
-{
-  "name": "cpu-cycle-shop",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "check": "node scripts/check-jobs.mjs"
-  }
-}
