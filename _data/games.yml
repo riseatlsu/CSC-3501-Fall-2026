@@ -33,6 +33,23 @@
   game_url: "/games/phaser-example/"
   thumbnail: "/games/phaser-example/thumbnail.png"
 
+- title: "Truthlight Bridge"
+  authors:
+    - "Luis Varela"
+    - "Armand Woods"
+    - "Cameron Guirdy"
+    - "George Matthew Morales"
+    - "Isaac Magdaleno"
+  topic: "Logic Gates and Digital Circuits"
+  description: >
+    Trapped in a cave under LSU, build logic-gate circuits from truth tables
+    to light bridges, then climb out to PFT or go deeper to face a robot
+    substitute professor.
+  learning_objective: >
+    Read and build truth tables, use AND, OR, NOT, XOR, NAND and NOR gates,
+    apply De Morgan's laws, and design adders, a comparator and an SR latch.
+  game_url: "/games/truthlight-bridge/"
+  thumbnail: "/games/truthlight-bridge/thumbnail.png"
 - title: "Overclocked: CPU Builder"
   authors:
     - "Bruce Brown"
