@@ -34,4 +34,4 @@ The game is broken up into levels. The game is designed to guide you through the
 
 ## Misc.
 
-the `source/` folder includes the uncompiled source code. You can also [take a look at the project here](https://github.com/Implycitt/CSC3501)
+You can [take a look at the project here](https://github.com/Implycitt/CSC3501).
