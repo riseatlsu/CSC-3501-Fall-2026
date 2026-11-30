@@ -22,3 +22,18 @@
     Understand how unsigned 8-bit binary numbers represent decimal values.
   game_url: "/games/phaser-example/"
   thumbnail: "/games/phaser-example/thumbnail.png"
+
+- title: "G.R.E.G. — A Breath of Brass"
+  authors:
+    - "Jon Antoon"
+    - "DJ Thompson"
+    - "Dwight Fowler"
+    - "Thadeuz Tibbs"
+    - "Eli Doerr"
+  topic: "Computer Organization and Digital Logic"
+  description: >
+    A story-driven educational adventure in which players repair a crashed spaceship by building digital circuits, interpreting binary data, constructing arithmetic and memory systems, and programming the flight computer.
+  learning_objective: >
+    Understand how binary representation, logic gates, arithmetic circuits, memory, and processor instructions work together to form a programmable computer.
+  game_url: "/games/greg-a-breath-of-brass/"
+  thumbnail: "/games/greg-a-breath-of-brass/thumbnail.png"

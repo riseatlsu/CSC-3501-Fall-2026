@@ -1,0 +1,57 @@
+/* Reuse the opening portrait/text and paper window for deliberate conversations. */
+.game .overlay:has(>.centered-conversation){align-items:center;justify-content:center;padding:clamp(12px,2cqw,30px);background:#07101cc9;pointer-events:auto}
+.game .paper-window.centered-conversation{box-sizing:border-box;width:min(78%,840px);max-height:90%;overflow:auto;overscroll-behavior:contain;padding:clamp(20px,3cqw,42px);border:2px solid #b69358;border-radius:11px;background:#fafafa;color:#223447;box-shadow:0 15px 55px #050b18aa}
+.game .centered-conversation .kicker{color:#687b8c;font-size:clamp(10px,.85cqw,13px);letter-spacing:1.3px}
+.game .centered-conversation h2{margin:.5em 0 .8em;font-size:clamp(22px,2.4cqw,35px);color:#223447}
+.game .centered-conversation .opening-intro-speaker{grid-template-columns:clamp(48px,6cqw,86px) minmax(0,1fr);gap:clamp(15px,2cqw,28px)}
+.game .centered-conversation .opening-intro-speaker img{width:100%;max-height:105px}
+.game .centered-conversation .opening-intro-speaker p{font:clamp(15px,1.45cqw,22px)/1.55 'Trebuchet MS',Arial,sans-serif;margin:0;overflow-wrap:anywhere}
+.game .centered-conversation .window-actions{justify-content:flex-end;margin-top:clamp(22px,3cqw,40px)}
+.game .centered-conversation .window-actions button{min-width:155px;min-height:48px;font:700 clamp(14px,1.2cqw,18px)/1.3 'Trebuchet MS',Arial,sans-serif}
+.conversation-speaker-badge{font:700 12px 'Trebuchet MS',Arial,sans-serif;overflow-wrap:anywhere;padding:10px;border:2px ridge #b59c70;border-radius:7px;background:#e1e8ed;text-align:center}
+/* Compact gate explanations belong to the conversation, not a second worksheet. */
+.gate-teaching-visual{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:18px;color:#edf3f9}
+.dialogue-truth-table{border-collapse:separate;border-spacing:0;width:220px;max-width:100%;overflow:hidden;border:1px solid #b89b61;border-radius:7px;background:#1e3044;color:#e6edf5;text-align:center;font:600 clamp(13px,1.1cqw,17px)/1.25 'Trebuchet MS',Arial,sans-serif}
+.dialogue-truth-table caption{color:#576a7e;font-size:.8em;letter-spacing:.08em;font-weight:700;padding-bottom:8px}
+.dialogue-truth-table th,.dialogue-truth-table td{padding:7px 14px;border:0;border-bottom:1px solid #435165;text-align:center}
+.dialogue-truth-table thead th{color:#efd092;background:#142235}
+.dialogue-truth-table tbody tr:last-child>*{border-bottom:0}
+.dialogue-truth-table .truth-high{background:#2b5148;color:#c0eac7}
+.dialogue-truth-table .truth-low{color:#b0bdcb;background:#26364a}
+.dialogue-truth-table .truth-high td:last-child{color:#b6f3bf;font-weight:800}
+.dialogue-truth-table .truth-current>*{box-shadow:inset 0 2px #ebc57b,inset 0 -2px #ebc57b}
+.dialogue-truth-table .truth-current>*:first-child{box-shadow:inset 2px 0 #ebc57b,inset 0 2px #ebc57b,inset 0 -2px #ebc57b}
+/* Recessed signal lamps retain the table's original cell sizing and literal digits. */
+.dialogue-truth-table{box-shadow:inset 0 1px #e1c79133,0 3px 8px #09152322}
+.dialogue-truth-table .truth-output-column{box-shadow:inset 1px 0 #bba37577}
+.dialogue-truth-table .truth-indicator{display:inline-block;min-width:1.5em;line-height:inherit;border-radius:3px;font:inherit;font-variant-numeric:tabular-nums;text-align:center;background:#2b3a49;color:#c6d0d8;box-shadow:inset 0 0 0 1px #6a7b8b88,inset 0 2px 3px #06111d88}
+.dialogue-truth-table .truth-input.truth-on{background:#59411e;color:#ffe0a0;text-shadow:0 0 5px #efb65066;box-shadow:inset 0 0 0 1px #bf995577,inset 0 1px #f6d99b33,0 0 7px #e8ad3c33}
+.dialogue-truth-table .truth-output{background:#152c40;color:#94bdd6;animation:truth-output-scan 280ms ease-out 1 both;animation-delay:calc(var(--truth-step,0)*140ms)}
+.dialogue-truth-table .truth-output.truth-on{background:#184153;color:#c1f7ff;text-shadow:0 0 5px #7ddff0aa;box-shadow:inset 0 0 0 1px #78b9c999,inset 0 1px #d1f5ff33,0 0 8px #70d5e044;animation-name:truth-output-pulse;animation-duration:360ms}
+@keyframes truth-output-scan{0%,100%{filter:brightness(1)}45%{filter:brightness(1.25)}}
+@keyframes truth-output-pulse{0%,100%{filter:brightness(1)}35%{filter:brightness(1.3)}65%{filter:brightness(1.04)}80%{filter:brightness(1.14)}}
+html[data-reduced-motion="true"] .dialogue-truth-table .truth-output{animation:none}
+@media(prefers-reduced-motion:reduce){.dialogue-truth-table .truth-output{animation:none}}
+.truth-observed{font-size:.8em;color:#b8e6ba}
+.interactive-truth{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px}
+.interactive-truth .dialogue-truth-table{width:100%}
+.interactive-truth .dialogue-truth-table th,.interactive-truth .dialogue-truth-table td{padding:8px}
+.not-teaching-circuit{width:100%;height:auto;overflow:visible}
+.not-teaching-circuit .terminal-label{fill:#182536;font:bold 20px 'Trebuchet MS',Arial,sans-serif}
+.not-teaching-circuit .contact-value{fill:#eff4f8;font:bold 30px 'Trebuchet MS',Arial,sans-serif;pointer-events:none}
+.not-teaching-circuit .input-value,.not-teaching-circuit .output-value{fill:#172434;stroke:#122031;stroke-width:2}
+.not-teaching-circuit .gate-name{fill:#1c2937;font:bold 16px 'Trebuchet MS',Arial,sans-serif}
+.not-teaching-circuit .gate-symbol{color:#142337}
+.not-teaching-circuit .clock-caption,.not-teaching-circuit .switch-position-label,.teaching-input-label{fill:#c8d5e0;font:bold 10px 'Trebuchet MS',Arial,sans-serif}
+.not-teaching-circuit [data-toggle]{cursor:pointer;touch-action:manipulation}
+.not-teaching-circuit [data-toggle]:focus{outline:3px solid #ffda8a;outline-offset:4px}
+.truth-demo-status{grid-column:1/-1;color:#344b60;font:600 14px/1.4 'Trebuchet MS',Arial,sans-serif;margin:0}
+.centered-conversation:has(.gate-teaching-visual) .window-actions{margin-top:16px}
+.centered-conversation:has(.gate-teaching-visual) button:disabled{opacity:.45;cursor:default}
+@media(max-width:700px){.interactive-truth{grid-template-columns:minmax(0,1fr) 100px;gap:8px}.dialogue-truth-table{font-size:13px}.interactive-truth .dialogue-truth-table th,.interactive-truth .dialogue-truth-table td{padding:5px}.truth-demo-status{font-size:12px}}
+@media(max-width:700px){.game .paper-window.centered-conversation{width:96%;padding:18px}.game .centered-conversation .opening-intro-speaker{grid-template-columns:42px minmax(0,1fr);gap:12px}.game .centered-conversation .opening-intro-speaker p{font-size:14px}.game .centered-conversation h2{font-size:22px}.game .centered-conversation .window-actions button{min-height:44px;min-width:135px}}
+/* Equipment lessons size to their content instead of the generic narrow compact popup.
+   This window is the sole scroll container, only when the game viewport is too short. */
+.game .paper-window.centered-conversation.equipment-introduction{width:min(840px,94%);height:auto;min-height:0;max-height:min(calc(100% - 24px),calc(100dvh - 48px));padding:clamp(18px,2cqw,28px);overflow:auto}
+.game .equipment-introduction h2{margin:10px 0 16px}
+.game .equipment-introduction .window-actions{margin-top:16px}
