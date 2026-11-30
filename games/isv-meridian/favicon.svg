@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="ISV Meridian">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#122048"/>
+      <stop offset="1" stop-color="#051c30"/>
+    </linearGradient>
+    <linearGradient id="hull" x1="32" y1="14" x2="32" y2="38" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f2fffd"/>
+      <stop offset="1" stop-color="#a8d9dd"/>
+    </linearGradient>
+    <linearGradient id="thrust" x1="32" y1="35" x2="32" y2="51" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f3a9c6"/>
+      <stop offset="1" stop-color="#93307e" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#2c5a70" stroke-width="2"/>
+  <path d="M32 7.5 53 19v26L32 56.5 11 45V19Z" fill="none" stroke="#336c84" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="8" r="2.1" fill="#69b7b6"/>
+  <circle cx="32" cy="56" r="2.1" fill="#69b7b6"/>
+  <circle cx="11" cy="19" r="2.1" fill="#d66f9c"/>
+  <circle cx="53" cy="19" r="2.1" fill="#d66f9c"/>
+  <circle cx="11" cy="45" r="2.1" fill="#d66f9c"/>
+  <circle cx="53" cy="45" r="2.1" fill="#d66f9c"/>
+  <path d="M32 15.5 41 37l-9-4.5-9 4.5Z" fill="url(#hull)"/>
+  <path d="M32 16v16.5" stroke="#336c84" stroke-width="1.5" opacity=".55"/>
+  <path d="M28 38.5 32 50l4-11.5-4 2Z" fill="url(#thrust)"/>
+</svg>
