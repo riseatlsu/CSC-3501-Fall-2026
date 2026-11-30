@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the Computer</title>
+<meta name="description" content="Inside the Computer — schedule jobs, reuse the cache, beat the deadlines and save to the SSD. A CSC 3501 Computer Organization & Design game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<div id="app">
+
+  <!-- ================= MENU ================= -->
+  <section id="screen-menu" class="screen active">
+    <div class="menu">
+      <div class="menu-art"><canvas id="menu-chip" width="96" height="96"></canvas></div>
+      <h1 class="title"><span>INSIDE THE</span><span class="big">COMPUTER</span></h1>
+      <p class="subtitle">Schedule the jobs. Reuse the cache. Beat the clock. Save the work.</p>
+      <div class="menu-main">
+        <button class="pbtn primary huge" id="btn-start">▶ START RUN</button>
+        <button class="pbtn huge" id="btn-tutorial">🎓 TUTORIAL</button>
+      </div>
+      <div class="menu-sub">
+        <button class="pbtn small" data-nav="guide">📘 Hardware Guide</button>
+        <button class="pbtn small" data-nav="settings">⚙ Settings</button>
+      </div>
+      <div class="menu-bitsy">
+        <canvas class="bitsy" id="menu-bitsy" width="16" height="16"></canvas>
+        <div class="bubble" id="menu-tip">New here? The tutorial takes about 3 minutes!</div>
+      </div>
+      <div class="menu-best" id="menu-best"></div>
+    </div>
+    <footer class="foot">CSC 3501 · Computer Organization &amp; Design · Registers · ALU · Cache · Memory Bus · RAM · SSD</footer>
+  </section>
+
+  <!-- ================= GUIDE ================= -->
+  <section id="screen-guide" class="screen">
+    <div class="page">
+      <div class="page-head"><button class="pbtn small" data-nav="menu">← Back</button><h2>HARDWARE GUIDE</h2><span></span></div>
+      <div class="guide" id="guide-body"></div>
+    </div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section id="screen-settings" class="screen">
+    <div class="page narrow">
+      <div class="page-head"><button class="pbtn small" data-nav="menu">← Back</button><h2>SETTINGS</h2><span></span></div>
+      <div class="panel settings">
+        <label class="srow"><span>🎵 Music volume</span><input type="range" id="set-music" min="0" max="1" step="0.05"></label>
+        <label class="srow"><span>🔊 Sound effects volume</span><input type="range" id="set-sfx" min="0" max="1" step="0.05"></label>
+        <label class="srow"><span>✨ Motion &amp; animations (off = reduced motion)</span><input type="checkbox" id="set-motion"></label>
+        <label class="srow"><span>💬 Bitsy's tips (warnings always show)</span><input type="checkbox" id="set-hints"></label>
+        <label class="srow"><span>🐢 Relaxed mode — longer timers, patience can't hit zero (for demos &amp; graders)</span><input type="checkbox" id="set-relaxed"></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section id="screen-game" class="screen">
+    <header class="hud">
+      <div class="hud-wave"><small id="hud-wave">WAVE 1/6</small><b id="hud-app">Essay Writer · First Draft</b></div>
+      <div class="hud-pat" id="hud-pat" title="If the user's patience reaches zero, they give up on this computer.">
+        <span class="pat-face" id="pat-face">🧑‍🎓</span>
+        <div class="pat-body">
+          <div class="hrow"><span id="pat-name">MAYA'S PATIENCE</span><b id="pat-val">100%</b></div>
+          <div class="pat-meter"><i id="pat-fill"></i></div>
+        </div>
+      </div>
+      <div class="hud-prog">
+        <div class="hrow"><span id="prog-word">PARAGRAPHS SAVED</span><b id="prog-label">0 / 4</b></div>
+        <div class="segs" id="prog-segs"></div>
+      </div>
+      <div class="hud-btns">
+        <button class="ibtn" id="btn-help" title="Help (H)">?</button>
+        <button class="ibtn" id="btn-mute" title="Mute (M)">♪</button>
+        <button class="ibtn" id="btn-pause" title="Pause (Esc)">II</button>
+      </div>
+    </header>
+
+    <main class="board" id="board">
+      <!-- jobs + Bitsy -->
+      <section class="leftcol">
+        <div class="zone jobs" id="jobs-zone">
+          <div class="zhead"><span>READY JOBS</span><small>drag → lane</small></div>
+          <div class="rack" id="rack"></div>
+          <div class="waiting" id="waiting"><span class="stack"></span><b>+0</b> waiting</div>
+          <div class="queue-box" id="queue-box" title="Ready jobs that haven't started yet. Above the limit, the user's app lags and patience drains.">
+            <div class="hrow"><span>REQUEST QUEUE</span><b id="queue-label">0 ready</b></div>
+            <div class="qmeter" id="queue-meter"></div>
+          </div>
+          <div class="burst" id="burst-note"></div>
+        </div>
+        <div class="dock" id="dock">
+          <canvas class="bitsy" id="dock-bitsy" width="16" height="16"></canvas>
+          <div class="dock-text idle" id="dock-text">Everything is running smoothly!</div>
+        </div>
+      </section>
+
+      <!-- CPU -->
+      <section class="zone cpu" id="cpu">
+        <div class="cpu-pins top"></div><div class="cpu-pins bottom"></div>
+        <div class="zhead" title="Each lane works like one CPU core's execution unit: its own registers and ALU. All lanes share the cache and the memory bus."><span>CPU</span><small>lanes ≈ cores · registers · ALUs</small></div>
+        <div class="alu" id="alu"><div class="alu-core">ALU</div><div class="alu-units" id="alu-units"></div></div>
+        <div class="regs" id="regs"></div>
+        <div class="lanes" id="lanes"></div>
+      </section>
+
+      <!-- app, memory, storage -->
+      <section class="memcol">
+        <div class="appwin" id="appwin">
+          <div class="aw-bar"><span class="aw-dots">■ ■ ■</span><span id="aw-title">Docs — essay.txt</span><span class="aw-status" id="aw-status">Ready</span></div>
+          <div class="aw-body" id="aw-body"></div>
+        </div>
+        <div class="mem-row">
+          <div class="cache" id="cache" title="Cache (SRAM): small and fast, shared by all lanes like a real CPU's L3 cache. It holds copies of RAM data in 64-byte cache lines; when full, the least-recently-used data is evicted.">
+            <div class="chip-notch"></div>
+            <div class="mlabel">⚡ CACHE <small>SRAM · shared by all lanes</small></div>
+            <div class="cache-slots" id="cache-slots"></div>
+            <div class="mspeed">hit 0.6s</div>
+            <div class="crate" id="cache-rate">hit rate —</div>
+          </div>
+          <div class="ram" id="ram" title="RAM (DRAM): holds all data and active work. Volatile — loses everything without power.">
+            <div class="ram-chips"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="mlabel">🧠 RAM <small>DRAM · every byte has an address · volatile</small></div>
+            <div class="ram-data" id="ram-data"></div>
+            <div class="mspeed">fetch 3.0s</div>
+            <div class="ram-pins"></div>
+          </div>
+        </div>
+        <div class="store-row">
+          <div class="tray" id="tray" title="Results are assembled here in RAM. Finished work is NOT saved until it reaches the SSD.">
+            <div class="tray-head">🧠 RAM · WORK IN PROGRESS <small>finished → drag to SSD ⇨</small></div>
+            <div class="ram-work" id="ram-work"></div>
+          </div>
+          <div class="ssd" id="ssd" data-drop="ssd" title="SSD (NAND flash): non-volatile. Work is saved only when its write finishes.">
+            <div class="ssd-label">💾 SSD <small>keeps data with power off</small></div>
+            <div class="ssd-slot" id="ssd-cur"><span>drop finished work here</span></div>
+            <div class="ssd-q" id="ssd-q"></div>
+            <div class="ssd-nand" id="ssd-nand"></div>
+            <div class="ssd-info" id="ssd-info"></div>
+          </div>
+        </div>
+      </section>
+
+      <svg id="traces" aria-hidden="true"></svg>
+      <div id="packets"></div>
+    </main>
+  </section>
+</div>
+
+<canvas id="fx"></canvas>
+<div id="toasts"></div>
+
+<!-- tutorial overlay -->
+<div class="tut" id="tut">
+  <div class="tut-spot" id="tut-spot"></div>
+  <div class="tut-box" id="tut-box">
+    <canvas class="bitsy" id="tut-bitsy" width="16" height="16"></canvas>
+    <div class="tut-main">
+      <div class="tut-head"><b>BITSY</b><small id="tut-count">1/15</small></div>
+      <div class="tut-text" id="tut-text"></div>
+      <div class="tut-task" id="tut-task"></div>
+      <div class="tut-btns"><button class="pbtn small ghost" id="tut-skip">Skip tutorial</button><button class="pbtn small primary" id="tut-next">Next ▶</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="modal-card panel" id="modal-card"></div></div>
+
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/bitsy.js"></script>
+<script src="js/appwin.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/main.js"></script>
+<script src="js/tutorial.js"></script>
+</body>
+</html>

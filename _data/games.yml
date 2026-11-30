@@ -25,12 +25,12 @@
 
 - title: "Inside the Computer"
   authors: 
-  - "Matthew Mendoza"
-  - "Chase Vipperman"
-  - "Sarah Stenhouse"
-  - "Kauai Cooper"
-  - "Donovan Tessier"
-  - "Denis Garay"
+    - "Matthew Mendoza"
+    - "Chase Vipperman"
+    - "Sarah Stenhouse"
+    - "Kauai Cooper"
+    - "Donovan Tessier"
+    - "Denis Garay"
   topic: "Memory hierarchy & datapath: registers, ALUs, cache, memory bus, RAM, SSD"
   description: >
     Run a computer's hardware for a writer and an artist: schedule jobs into CPU lanes, reuse cached data, beat each job's deadline to keep the user patient, save finished work to the SSD, and upgrade your hardware across six escalating waves.
