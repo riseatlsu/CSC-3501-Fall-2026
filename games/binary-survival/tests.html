@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Bitbound behavior tests</title><style>body{background:#10232b;color:#e8eadf;font:15px/1.6 monospace;padding:30px}pre{white-space:pre-wrap}a{color:#e7cb83}</style></head><body><h1>Bitbound behavior tests</h1><p>Deterministic memory-only tests. Your saved adventure is not modified.</p><pre id="results">Running…</pre><p><a href="index.html">Return to the game</a></p><script src="questions.js"></script><script src="world.js"></script><script src="core.js"></script><script src="questions.test.js"></script><script src="core.test.js"></script><script>
+try {
+  const education = runEducationTests();
+  const gameplay = runCoreTests();
+  document.getElementById('results').textContent = JSON.stringify({education, gameplay}, null, 2);
+  document.title = 'PASS — Bitbound behavior tests';
+} catch (error) {
+  document.getElementById('results').textContent = error.stack;
+  document.title = 'FAIL — Bitbound behavior tests';
+  throw error;
+}
+</script></body></html>
