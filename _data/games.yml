@@ -22,3 +22,16 @@
     Understand how unsigned 8-bit binary numbers represent decimal values.
   game_url: "/games/phaser-example/"
   thumbnail: "/games/phaser-example/thumbnail.png"
+
+- title: "GPU Architect"
+  authors:
+    - "William Faulk"
+    - "Krishna Conerly"
+    - "Candace Murphy"
+    - "Anthony Lee"
+    - "Mackenzie Millican"
+  topic: "GPU components and parallel processing architecture"
+  description: "Assemble a GPU one layer at a time by matching each component to the function it performs."
+  learning_objective: "After completing the game, the player should be able to identify the major processing, board-hardware, and cooling components of a GPU and explain how the three layers work together."
+  game_url: "/games/gpu-architect/"
+  thumbnail: "/games/gpu-architect/thumbnail.png"
