@@ -1,0 +1,97 @@
+/* P13: one illustrated sixteen-position register; all levers are sensor driven. */
+.pressure-console{width:98%;height:98%;max-height:98%;padding:1.1%;font-size:clamp(11px,1cqw,17px);border-color:#718091;background:linear-gradient(135deg,#394b5c,#263a4c 72%,#394b5c)}
+/* The workbench reads top to bottom, with two brass control decks around the data path. */
+.pressure-console .console-title{padding-bottom:.5cqw;gap:1cqw;flex:none}
+.pressure-console .console-title h2{font-size:2cqw}
+.pressure-console .console-title small{font-size:.7cqw}
+.pressure-console .console-close{width:3.3cqw;height:3.3cqw;flex-basis:3.3cqw;font-size:2.4cqw}
+.pressure-console .puzzle-console-brief{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:1cqw;padding:.35cqw .3cqw;flex:none}
+.pressure-console .puzzle-console-brief .puzzle-objective,.pressure-console .puzzle-console-brief>[data-puzzle-problem]{font-size:.82cqw}
+.pressure-console .console-working{
+ border:0;background:none;box-shadow:none;min-height:0;padding:.7cqw .65cqw .35cqw;overflow:hidden;
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto;align-content:center;
+}
+.pressure-control{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.15cqw .8cqw;
+ justify-self:center;width:92%;min-width:0;padding:.45cqw 1cqw .3cqw;
+ border:2px solid #121d2a;border-radius:.55cqw;background:linear-gradient(#3d5061,#263747);
+ box-shadow:inset 0 0 0 1px #8293a0,0 2px #101c28;
+}
+.pressure-control label,.pressure-hardware-label,.pressure-binary,.pressure-meter small,.pressure-sensor strong{text-transform:uppercase}
+.pressure-control label{color:#f5e5c7;font:700 1.08cqw/1.2 'Trebuchet MS',Arial,sans-serif;letter-spacing:.045em}
+.pressure-control output{
+ justify-self:end;text-align:right;min-width:8.4cqw;padding:.2cqw .65cqw;
+ background:#0c1c2a;border:1px solid #778898;border-radius:.3cqw;
+ color:#dbedf5;font:700 1.62cqw/1.06 Consolas,monospace;font-variant-numeric:tabular-nums;
+}
+.pressure-width-control{margin-top:.6cqw;box-shadow:inset 0 0 0 1px #b09867,0 2px #101c28}
+.pressure-width-control output{color:#ffe1a5}
+.pressure-range{grid-column:1/-1;display:grid;grid-template-columns:4.6cqw minmax(0,1fr) 4.6cqw;align-items:center;gap:.65cqw}
+.pressure-range>span{font:700 .76cqw Consolas,monospace;white-space:nowrap;color:#d4dce1}
+.pressure-range>span:last-child{text-align:right}
+.pressure-range input{appearance:none;width:100%;min-width:0;height:2.2cqw;margin:0;background:transparent;cursor:ew-resize;touch-action:pan-y}
+.pressure-range input::-webkit-slider-runnable-track{height:1.08cqw;border:2px solid #101a23;border-radius:.28cqw;background:linear-gradient(#3b281c,#b18d53 50%,#715133);box-shadow:0 1px #82929e,inset 0 1px 3px #0008}
+.pressure-range input::-moz-range-track{height:1.08cqw;border:2px solid #101a23;border-radius:.28cqw;background:linear-gradient(#3b281c,#b18d53 50%,#715133);box-shadow:0 1px #82929e,inset 0 1px 3px #0008}
+.pressure-range input::-webkit-slider-thumb{appearance:none;width:2.22cqw;height:2.2cqw;margin-top:calc(-.56cqw - 2px);border:2px solid #101924;border-radius:.35cqw;background:repeating-linear-gradient(90deg,transparent 0 22%,#202c3b70 22% 28%,transparent 28% 37%),linear-gradient(#dbe4e9,#8193a4);box-shadow:inset 0 0 0 2px #f0f1eaaa,0 2px 4px #0009}
+.pressure-range input::-moz-range-thumb{width:2.22cqw;height:2.2cqw;border:2px solid #101924;border-radius:.35cqw;background:repeating-linear-gradient(90deg,transparent 0 22%,#202c3b70 22% 28%,transparent 28% 37%),linear-gradient(#dbe4e9,#8193a4);box-shadow:inset 0 0 0 2px #f0f1eaaa,0 2px 4px #0009}
+.pressure-range input:focus-visible{outline:2px solid #f7dda1;outline-offset:2px}
+.pressure-range input:disabled{cursor:default;opacity:.5}
+
+.pressure-source{display:grid;justify-items:center;padding-top:.45cqw}
+.pressure-sensor{display:flex;align-items:center;gap:.6cqw;padding:.18cqw 1.15cqw .18cqw .3cqw;border:2px solid #131e29;border-radius:.45cqw;background:linear-gradient(#53677b,#2a3e51);box-shadow:inset 0 0 0 1px #8796a2,0 2px #101b28}
+.pressure-sensor svg{width:3.35cqw;height:3.35cqw}
+.pressure-sensor strong{font:700 .8cqw Consolas,monospace;color:#f4dfb5;letter-spacing:.055em}
+.pressure-lead{display:block;width:2.55cqw;height:1.28cqw;overflow:hidden;pointer-events:none}
+.pressure-lead .cable-shadow{stroke:#263540}
+
+.pressure-register-shell{
+ position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;height:15.2cqw;
+ padding:.5cqw 1.1cqw .45cqw;border:3px solid #101924;border-radius:.72cqw;
+ background:linear-gradient(165deg,#3d5061,#263a4c 75%);box-shadow:inset 0 0 0 2px #a08a60,inset 0 0 0 5px #263a4c,inset 0 8px 18px #07131b70,0 3px #0b1621;
+}
+.pressure-register-shell:before,.pressure-register-shell:after{content:'';position:absolute;width:.45cqw;height:.45cqw;top:.57cqw;border:1px solid #101a24;border-radius:50%;background:linear-gradient(135deg,#f1d291,#96713f);pointer-events:none}
+.pressure-register-shell:before{left:.6cqw}.pressure-register-shell:after{right:.6cqw}
+.pressure-hardware-label{display:flex;align-items:center;justify-content:space-between;gap:.8cqw;padding:.3cqw .65cqw .5cqw;border-bottom:1px solid #a78d5e7a;color:#f4dfb2;font:700 1cqw Consolas,monospace;letter-spacing:.04em}
+.pressure-hardware-label span,.pressure-hardware-label small{color:#bacbd7;font-size:.75cqw;white-space:nowrap}
+.pressure-bit-bank{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));align-items:center;padding:.2cqw .2cqw}
+.pressure-console .memory-cell{display:grid;justify-items:center;align-content:center;gap:.22cqw;position:relative;border:0;border-right:1px solid #9aabbb26;border-radius:0;padding:.22cqw .24cqw;background:none;box-shadow:none;text-shadow:none;cursor:default;transition:opacity .14s}
+.pressure-console .memory-cell:last-child{border-right:0}
+.pressure-console .memory-cell.first-active:not(:first-child){box-shadow:inset 2px 0 #c9a65f}
+.pressure-console .memory-cell.dormant{opacity:.5;filter:grayscale(1)}
+.pressure-bit-display{display:grid;place-items:center;width:84%;height:2.55cqw;border:2px inset #526777;border-radius:.28cqw;background:#101e2d;color:#c4cad0;font:700 1.92cqw/1 Consolas,monospace;box-shadow:inset 0 2px 5px #0006}
+.memory-cell.high .pressure-bit-display{color:#daedf6;border-color:#7b9bb0}
+.pressure-console .memory-cell .pressure-bit-toggle{display:block;width:1.86cqw;height:3.85cqw;pointer-events:none;overflow:visible}
+.pressure-switch-lever{transition:transform .14s cubic-bezier(.25,.7,.3,1)}
+.pressure-console .memory-cell .pressure-bit-label{font:700 .95cqw/1.2 Consolas,monospace;color:#e9dfc7}
+.pressure-bit-weight{font:700 .8cqw/1.2 Consolas,monospace;color:#cfbd99;white-space:nowrap}
+.pressure-binary{display:flex;justify-content:center;align-items:center;gap:.65cqw;padding:.45cqw .3cqw .15cqw;border-top:1px solid #8193a64a;color:#b9cbd8;font:.74cqw Consolas,monospace}
+.pressure-binary code{font-size:1cqw;letter-spacing:.14em;color:#e5eef3}
+
+.pressure-sample-readings{display:grid;grid-template-columns:1fr 1fr;column-gap:1cqw;width:70%;justify-self:center;text-align:center}
+.pressure-lead-output{grid-column:2;justify-self:center}
+.pressure-meter{display:grid;align-content:center;gap:.22cqw;min-height:4.1cqw;padding:.35cqw .5cqw;background:linear-gradient(#0a1825,#142b3c);border:2px solid #101c29;border-radius:.45cqw;box-shadow:inset 0 0 0 1px #7d8b92,0 2px #101c28}
+.pressure-meter small{font:700 .74cqw Consolas,monospace;letter-spacing:.07em;color:#bfccd3}
+.pressure-meter strong{font:700 2cqw/1 Consolas,monospace;color:#e8dfca}
+.pressure-meter strong span{font-size:.93cqw;color:#bbced9}
+.pressure-meter [data-stored-value]{color:#d0e6f1}
+.pressure-sample-readings>[data-storage-status]{grid-column:1/-1;min-height:1.1cqw;margin:.25cqw 0 0;font:700 .75cqw/1.25 Consolas,monospace;color:#ffb5a7}
+.pressure-sample-readings.overflow [data-stored-value]{color:#ffb5a7}
+.pressure-sample-readings.overflow .pressure-meter:last-of-type{box-shadow:inset 0 0 0 1px #ad685b,0 2px #101c28}
+
+.pressure-console .console-footer{flex:none;display:grid;grid-template-columns:minmax(0,1fr) repeat(2,17.2cqw);align-items:stretch;min-height:5cqw;padding-top:.4cqw;gap:.8cqw}
+.pressure-console .console-instruction{min-width:0;display:flex;align-items:center;font-size:.88cqw;padding:.6cqw .8cqw;line-height:1.35;background:#20364a;color:#e4dfd0;border-color:#d3b173}
+@container (max-width:640px){
+ .pressure-control,.pressure-meter,.pressure-sensor{border-width:1px}
+ .pressure-range input::-webkit-slider-thumb{border-width:1px;margin-top:calc(-.56cqw - 1px);box-shadow:inset 0 0 0 1px #f0f1eaaa}
+ .pressure-range input::-moz-range-thumb{border-width:1px;box-shadow:inset 0 0 0 1px #f0f1eaaa}
+ .pressure-range input::-webkit-slider-runnable-track{border-width:1px}
+ .pressure-range input::-moz-range-track{border-width:1px}
+ .pressure-register-shell{border-width:2px}
+ .pressure-bit-display{border-width:1px}
+}
+.pressure-console .p13-completion-overlay{position:absolute;inset:0;z-index:10;background:#061321a8}.pressure-console .p13-completion-overlay .completion-card{max-height:95%;overflow:auto}.pressure-test-results{margin:.4em 0;padding:.4em;border:1px solid #6d8795;border-radius:4px;font-size:.75em;text-align:left}.pressure-test-results summary{cursor:pointer;color:#e4c88f}.pressure-test-results>div{max-height:8em;overflow:auto;font-family:Consolas,monospace}.pressure-test-results p{margin:.25em}.pressure-test-results .pass{color:#b6e4ce}.pressure-test-results .fail{color:#ffb69e}.pressure-console .completion-card>p{font-size:.85em}
+@media(prefers-reduced-motion:reduce){.pressure-console *{animation:none!important;transition:none!important}}.pressure-console.reduced-motion *{animation:none!important;transition:none!important}
+
+.game .pressure-console .verification-window.p13-completion-overlay{position:absolute;inset:0;z-index:10;width:100%;height:100%;max-height:100%;display:block;margin:0;padding:0;border:0;background:none;box-shadow:none;overflow:hidden}
+.game .pressure-console .p13-completion-overlay .verification-result-copy.completion-card{max-height:100%;overflow:auto;gap:7px;padding:20px 26px}.game .pressure-console .p13-completion-overlay .completion-card>p{margin:0;font:13px/1.3 'Trebuchet MS',Arial,sans-serif}.game .pressure-console .p13-completion-overlay .completion-emblem{width:90px;height:72px}
+@container game (max-width:1155px){.game .pressure-console .p13-completion-overlay .verification-summary{padding:9px}.game .pressure-console .p13-completion-overlay .verification-result-copy.completion-card{gap:4px;padding:13px 20px}.game .pressure-console .p13-completion-overlay .completion-emblem{width:60px;height:48px}.game .pressure-console .p13-completion-overlay .completion-rewards>div{padding:6px}.game .pressure-console .p13-completion-overlay .completion-card h3{font-size:23px}.game .pressure-console .p13-completion-overlay .completion-puzzle{font-size:16px}}
