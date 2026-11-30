@@ -33,6 +33,14 @@
   game_url: "/games/phaser-example/"
   thumbnail: "/games/phaser-example/thumbnail.png"
 
+- title: "CPU Kitchen: Build the Kitchen"
+  authors:
+    - "Luc Doan"
+  topic: "CPU components, the datapath, and the fetch-decode-execute cycle"
+  description: "A CPU is a kitchen, and you're the builder. Buy CPU parts (Program Counter, memory, instruction register, control unit, registers, ALU, cache), place them on the floor, and connect them with conveyor-belt buses. Then open the kitchen and watch each instruction travel through your design. Missing parts and belts make orders get stuck right where the problem is. Seven guided levels, plus an Endless Service mode with random menus that keep getting harder."
+  learning_objective: "After playing, the player should be able to identify the main CPU components and trace the path that instructions and data take between them during fetch/decode and during ADD, LOAD, STORE, JUMP, branch (BEQ), and offset-LOAD instructions, and explain how a cache speeds up repeated memory accesses."
+  game_url: "/games/cpu-kitchen/"
+  thumbnail: "/games/cpu-kitchen/thumbnail.png"
 - title: "Hacker Highway"
   authors:
     - "Aditya Baisakh"
