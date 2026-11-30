@@ -22,3 +22,23 @@
     Understand how unsigned 8-bit binary numbers represent decimal values.
   game_url: "/games/phaser-example/"
   thumbnail: "/games/phaser-example/thumbnail.png"
+
+- title: "Logic Heist"
+  authors:
+    - "Scott Sonnier"
+    - "Ethan King"
+    - "Oghenetega Gbejewoh"
+    - "Keaton Hodgson"
+    - "Pablo Benitez Alvarez"
+  topic: "Digital Logic and Processor Design"
+  description: >
+    Break into a secure facility by building the circuits that control its locks.
+    Fourteen missions guide players from individual nMOS and pMOS transistors
+    through CMOS logic gates and full adders to a 4-bit ripple-carry adder and an
+    ALU adder/subtractor core.
+  learning_objective: >
+    Understand digital circuit construction and verification from transistor switches
+    through combinational CMOS gates to multi-bit arithmetic units, practicing truth-table
+    analysis, modular circuit hierarchy, and two's complement subtraction.
+  game_url: "/games/logic-heist/"
+  thumbnail: "/games/logic-heist/thumbnail.png"
