@@ -291,3 +291,20 @@
     analysis, modular circuit hierarchy, and two's complement subtraction.
   game_url: "/games/logic-heist/"
   thumbnail: "/games/logic-heist/thumbnail.png"
+
+- title: "Boolean Battles"
+  authors:
+    - "Gavin Morris"
+    - "Caiden Bordelon"
+  topic: "Boolean Logic Gates"
+  description: >-
+    A survival arcade game, identify a logic gate from its symbol and pick its
+    output before the timer runs out. The timer shrinks as you go, answer
+    streaks earn score multipliers and extra HP, and every mistake shows the
+    gate's rule.
+  learning_objective: >-
+    Evaluate the output of the seven basic logic gates (AND, OR, NOT, NAND,
+    NOR, XOR, XNOR) from their circuit symbols and input values, quickly and
+    accurately.
+  game_url: "/games/boolean-battles/"
+  thumbnail: "/games/boolean-battles/thumbnail.png"
