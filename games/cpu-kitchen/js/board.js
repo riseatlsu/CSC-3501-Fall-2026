@@ -15,7 +15,9 @@ const newCpu = () => ({ pc: 0, regs: [0, 0, 5, 2], mem: { 10: 4, 11: 0, 12: 6 },
 function startLevel(i) {
   setupBoard(LEVELS[i], `Level ${i + 1} · ${LEVELS[i].title}`, i);
   setMsg(i === 0 ? '👉 Drag a part onto the floor (or tap a part, then a tile).' : 'Build your kitchen, then press ▶ Open kitchen.');
-  if (i === 0 && !load('cpuKitchenHowSeen', false)) showHow();
+  if (i !== 0) return;
+  const how = () => { if (!load('cpuKitchenHowSeen', false)) showHow(); };
+  if (!load('cpuKitchenStorySeen', false)) showStory(how); else how();
 }
 
 /* Set up an empty kitchen floor for a level (or an Endless round). */

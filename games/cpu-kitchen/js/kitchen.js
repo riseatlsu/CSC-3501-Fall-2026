@@ -175,6 +175,7 @@ function levelDone() {
   const stars = 1 + (cost <= lv.par ? 1 : 0) + (G.attempts === 1 ? 1 : 0);
   const prev = progress[G.i];
   if (!prev || stars > prev.stars) { progress[G.i] = { stars }; save('cpuKitchenBuild', progress); }
+  const newRecipes = prev ? [] : RECIPES.filter(r => r.level === G.i).map(r => r.name);
   const hasNext = G.i < LEVELS.length - 1;
   openModal(`<div class="kicker">Orders served! 🍽️</div><h3>${lv.title}</h3>
     <div class="result-stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
@@ -185,6 +186,7 @@ function levelDone() {
       <div>${G.attempts === 1 ? '⭐' : '☆'} ${G.attempts === 1 ? 'Worked on the first try' : `Took ${G.attempts} tries`}</div>
     </div>
     <div class="learn">${lv.learn}<div class="path">${lv.path}</div></div>
+    ${newRecipes.length ? `<div class="new-recipe">📖 New in your Recipe Book: <b>${newRecipes.join(' & ')}</b></div>` : ''}
     <div class="card-actions"><button class="btn secondary" id="dStay">Stay here</button>
     ${hasNext ? '<button class="btn go" id="dNext">Next level →</button>' : '<button class="btn go" id="dDone">🏆 Finish</button>'}</div>`);
   $('dStay').onclick = closeModal;
@@ -205,8 +207,8 @@ function showFinale() {
 }
 
 /* ---------- Modals ---------- */
-function openModal(html) { $('modalCard').innerHTML = html; $('modal').classList.remove('hidden'); const b = $('modalCard').querySelector('.btn.go, .btn'); if (b) b.focus(); }
-function closeModal() { $('modal').classList.add('hidden'); }
+function openModal(html) { $('modalCard').classList.remove('wide'); $('modalCard').innerHTML = html; $('modal').classList.remove('hidden'); const b = $('modalCard').querySelector('.btn.go, .btn'); if (b) b.focus({ preventScroll: true }); $('modalCard').scrollTop = 0; }
+function closeModal() { $('modal').classList.add('hidden'); $('modalCard').classList.remove('wide'); }
 function showHow() {
   save('cpuKitchenHowSeen', true);
   openModal(`<div class="kicker">How to play</div><h3>Build a CPU kitchen</h3>
@@ -214,4 +216,34 @@ function showHow() {
     <p>Orders travel along your belts. If a part or belt is missing, the order gets stuck, and you'll see exactly where.</p>
     <div class="card-actions"><button class="btn go" id="hGo">Let's build!</button></div>`);
   $('hGo').onclick = closeModal;
+}
+
+/* ---------- Story intro (shown once, before Level 1) ---------- */
+function showStory(then) {
+  save('cpuKitchenStorySeen', true);
+  openModal(`<div class="kicker">Welcome, new kitchen manager</div><h3>🍳 The CPU Kitchen needs you!</h3>
+    <div class="story-art" aria-hidden="true">🔢 🥫 📌 👨‍🍳 🥣 🔥</div>
+    <p>The restaurant opens tonight, but the kitchen is <b>empty</b>, and orders are already coming in.</p>
+    <p>Every <b>order</b> is a CPU instruction. Every <b>station</b> is a part of a CPU. Build the kitchen, connect the stations with belts, and get dinner service running!</p>
+    <div class="card-actions"><button class="btn go" id="sGo">Let's build! →</button></div>`);
+  $('sGo').onclick = () => { closeModal(); if (then) then(); };
+}
+
+/* ---------- Recipe Book: every instruction's path, unlocked by beating levels ---------- */
+function recipeUnlocked(r) { return !!progress[r.level]; }
+function recipePath(r) {
+  const chips = r.path.map(t => `<span class="rchip">${PARTS[t].emoji} ${t === 'MEM' ? 'Memory' : t === 'CU' ? 'Control Unit' : t === 'REG' ? 'Registers' : t === 'CACHE' ? 'Cache' : t}</span>`);
+  if (r.miss) chips.splice(2, 0, `<span class="rchip miss">miss? 🥫 Memory</span>`);
+  return chips.join('<span class="rarrow">→</span>');
+}
+function showRecipes() {
+  const got = RECIPES.filter(recipeUnlocked).length;
+  openModal(`<div class="kicker">Recipe Book · ${got} / ${RECIPES.length} unlocked</div><h3>📖 Every instruction's path</h3>
+    <p class="rb-intro">Each instruction type takes its own path through the CPU. Beat levels to unlock more.</p>
+    <div class="recipes">${RECIPES.map(r => recipeUnlocked(r)
+      ? `<div class="recipe"><div class="rname">${r.name} <code>${r.ex}</code></div><div class="rpath">${recipePath(r)}</div><div class="rwhy">${r.why}</div></div>`
+      : `<div class="recipe locked"><div class="rname">🔒 ${r.name}</div><div class="rwhy">Beat Level ${r.level + 1} (${LEVELS[r.level].title}) to unlock.</div></div>`).join('')}</div>
+    <div class="card-actions"><button class="btn go" id="rClose">Close</button></div>`);
+  $('modalCard').classList.add('wide');
+  $('rClose').onclick = closeModal;
 }

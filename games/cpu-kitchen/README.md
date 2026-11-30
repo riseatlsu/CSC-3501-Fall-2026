@@ -7,6 +7,14 @@
 ▶️ **Play online:** https://riseatlsu.github.io/CSC-3501-Fall-2026/games/cpu-kitchen/ (after this project is added to the gallery)<br>
 ▶️ **Play offline:** open `index.html` in any modern browser. Nothing needs to be installed.
 
+![An ADD order gets stuck at the Registers because there's no ALU. After adding the ALU and a belt, the order is served.](screenshots/demo.gif)
+
+*An ADD order gets stuck at the Registers (there's no ALU). After adding the 🔥 ALU and one belt, it's served, and ADD is added to the Recipe Book.*
+
+| Title screen | Recipe Book |
+|---|---|
+| ![Title screen with the Play button and level list](screenshots/menu.png) | ![Recipe Book showing each instruction's path](screenshots/recipe-book.png) |
+
 ---
 
 ## Overview
@@ -33,6 +41,8 @@ This is measured in the game. A player can only finish a level by building a wor
 
 ## How to play
 
+Press **▶ Play** on the title screen. It always starts the next level you haven't beaten (and Endless once every level is done). The first time, a short story sets the scene: you're the new manager of a kitchen that opens tonight, every order is a CPU instruction, and every station is a part of a CPU.
+
 1. **Drag a part** from the Parts list onto an empty floor tile (each part has a cost). Or tap the part, then tap a tile.
 2. **Drag a placed part** to move it. Its belts come along. Drop it on another part to swap them.
 3. **Tap two placed parts** to add a conveyor belt between them (💰1). Tap the same pair again to remove it.
@@ -49,6 +59,12 @@ Belts end in round **connector plugs**, so you can always tell which two parts a
 The shop reminds players to *"Buy only what your orders need."* You have a **budget**, so buying everything isn't the smart move: you have to work out which parts the orders actually need.
 - The budget is **soft**. You can go over it, but the 💰 counter turns red and you lose the money star, so a player is never locked out.
 - After a successful run, any part or belt the orders never used is marked **💤 not used** (and the belt fades), so players can see for themselves what was wasted.
+
+## 📖 Recipe Book
+
+The **Recipe Book** (on the title screen) is a one-page reference for every instruction type: fetch & decode, ADD, LOAD, STORE, LOAD with a cache, JUMP, BEQ, and offset LOAD. Each page shows the instruction's path as a chain of parts, with a one-line explanation of why.
+
+Pages start locked 🔒 and unlock as the player beats the level that teaches them, and the results screen announces each new page. By the end, the player has built a summary of the whole learning objective.
 
 ## Levels
 
@@ -104,13 +120,14 @@ The generator was tested by producing 300 random rounds and checking that every 
   ├── style.css         kitchen look, animations, phone/tablet layout
   ├── thumbnail.png     800 × 450 gallery image
   ├── README.md
+  ├── screenshots/      demo GIF and screenshots used in this README
   └── js/
-      ├── data.js       CPU parts + prices, instructions, the 7 levels
+      ├── data.js       CPU parts + prices, instructions, the 7 levels, Recipe Book pages
       ├── helpers.js    shared utilities, saving settings, sound effects
       ├── board.js      the floor: placing/moving parts, belts, undo, drag & drop, drawing
-      ├── kitchen.js    "Open kitchen": order routes, checking, animation, results
+      ├── kitchen.js    "Open kitchen": order routes, checking, animation, results, story, Recipe Book
       ├── endless.js    Endless Service: random menus, budgets, lives
-      └── main.js       start menu, button wiring, test hook
+      └── main.js       title screen, ▶ Play, button wiring, test hook
   ```
   Each file starts with a comment explaining its job, so it's easy to find, explain, or change any part of the game.
 - Works offline. The Google Fonts link is optional and falls back to system fonts.
@@ -152,6 +169,9 @@ Players build the CPU datapath themselves, and the game *shows* what's wrong ins
 | The empty grid looked like a spreadsheet | Kitchen floor, counter spots, wall with an order window, empty-floor hint, 3 × 3 layout |
 | Mistakes were tedious to fix by hand | ↶ Undo |
 | Players wanted a reason to keep playing | 🍽️ Endless Service mode |
+| Next to the other games in the gallery, the menu looked like a web page, not a game | New title screen with a big ▶ Play button that continues where you left off, and an animated mini kitchen |
+| The paths were only shown once, after each level | 📖 Recipe Book: every instruction's path in one place, unlocked level by level |
+| The game started with no context | A short story intro before Level 1 |
 
 ### Automated testing
 Using the `?autotest` hook, automated browser tests (Playwright/Chromium) were run after every change:

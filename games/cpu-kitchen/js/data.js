@@ -119,3 +119,26 @@ const LEVELS = [
     learn: 'Real CPUs (like MIPS from the textbook) <b>calculate addresses with the ALU</b>: base register + offset. That\'s how a program reads <code>array[i]</code>: same code, different address each time.',
   },
 ];
+
+/* ---------- Recipe Book ----------
+   One page per instruction type: the path it takes through the CPU.
+   `level` is the index of the level that unlocks it. `path` lists the parts in order
+   (the same paths routeFor in kitchen.js uses). */
+const RECIPES = [
+  { level: 0, name: 'Fetch & decode', ex: 'every order', path: ['PC', 'MEM', 'IR', 'CU'],
+    why: 'Every instruction starts here. The PC says which ticket is next, memory hands it over, the IR holds it, and the Control Unit reads it.' },
+  { level: 1, name: 'ADD', ex: 'ADD R1, R2, R3', path: ['CU', 'REG', 'ALU', 'REG'],
+    why: 'Math never touches memory. The registers send two numbers to the ALU, and the answer goes back into a register.' },
+  { level: 2, name: 'LOAD', ex: 'LOAD R1, [10]', path: ['CU', 'MEM', 'REG'],
+    why: 'Copies a value from memory into a register. Memory is slow: 10 cycles.' },
+  { level: 2, name: 'STORE', ex: 'STORE R1, [11]', path: ['CU', 'REG', 'MEM'],
+    why: 'The opposite of LOAD: copies a register back into memory.' },
+  { level: 3, name: 'LOAD with a cache', ex: 'LOAD R1, [10] twice', path: ['CU', 'CACHE', 'REG'], miss: true,
+    why: 'Check the cache first. A hit takes 1 cycle. A miss makes the slow trip to memory and keeps a copy for next time.' },
+  { level: 4, name: 'JUMP', ex: 'JUMP 0', path: ['CU', 'PC'],
+    why: 'Changes the Program Counter, so a different ticket comes next. That\'s how programs repeat.' },
+  { level: 5, name: 'BEQ (branch)', ex: 'BEQ R1, R2, 0', path: ['CU', 'REG', 'ALU', 'PC'],
+    why: 'The ALU compares two registers. If they\'re equal, the PC jumps. Every if and loop works this way.' },
+  { level: 6, name: 'Offset LOAD', ex: 'LOAD R1, 8(R3)', path: ['CU', 'REG', 'ALU', 'MEM', 'REG'],
+    why: 'The ALU adds base register + offset to work out the address first. That\'s how programs read array[i].' },
+];

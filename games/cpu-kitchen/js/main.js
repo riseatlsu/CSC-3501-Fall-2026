@@ -14,6 +14,11 @@ function renderMenu() {
     return `<button class="level-card" data-i="${i}"><div class="num">Level ${i + 1}</div><div class="t">${lv.title}</div><div class="d">${lv.short}</div><div class="stars">${st}</div></button>`;
   }).join('');
   $('levelList').querySelectorAll('.level-card').forEach(b => b.onclick = () => startLevel(Number(b.dataset.i)));
+  // ▶ Play: the first level not beaten yet, or Endless once every level is done.
+  const next = LEVELS.findIndex((_, i) => !progress[i]);
+  $('btnPlay').textContent = next === 0 ? '▶ Play' : next > 0 ? `▶ Continue: Level ${next + 1}` : '▶ Play Endless';
+  $('btnPlay').onclick = () => (next >= 0 ? startLevel(next) : startEndless());
+  $('btnRecipes').textContent = `📖 Recipe Book ${RECIPES.filter(recipeUnlocked).length}/${RECIPES.length}`;
   const best = load('cpuKitchenEndlessBest', 0);
   $('endlessCard').innerHTML = `<div class="num">Endless</div><div class="t">🍽️ Endless Service</div><div class="d">Random menus that keep getting harder. A fresh floor every round, 3 lives.</div><div class="stars">${best ? `🏆 Best: ${best} round${best === 1 ? '' : 's'}` : (LEVELS.every((_, i) => progress[i]) ? '✅ Levels done. Ready for service!' : 'Tip: play the levels first.')}</div>`;
 }
@@ -34,6 +39,7 @@ $('btnHelp').onclick = showHow;
 $('btnUndo').onclick = undo;
 $('btnReset').onclick = () => { if (!G || G.running) return; if (G.tiles.some(Boolean)) saveForUndo(); G.tiles.fill(null); G.belts.clear(); buildChanged(); G.selPart = G.selStation = null; setMsg('Floor cleared.'); render(); };
 $('btnHow').onclick = showHow;
+$('btnRecipes').onclick = showRecipes;
 $('endlessCard').onclick = startEndless;
 $('btnMenu').onclick = () => { G = null; $('tokens').innerHTML = ''; closeModal(); goMenu(); };
 document.addEventListener('keydown', e => {

@@ -15,13 +15,38 @@
 <!-- ============ MENU ============ -->
 <div id="menu" class="screen">
   <div class="hero">
-    <div class="hero-emoji">👨‍🍳🏗️</div>
-    <h1>CPU Kitchen</h1>
-    <p class="tagline">Build the Kitchen!</p>
-    <p class="pitch">A CPU is a kitchen. Place the parts, connect them with belts, and serve every order.</p>
+    <div class="title-screen">
+      <div class="title-left">
+        <div class="title-chip">CSC 3501 · CPU GAME</div>
+        <h1 class="title"><span class="t-cpu">CPU</span><span class="t-kitchen">Kitchen</span></h1>
+        <p class="tagline">Build the Kitchen!</p>
+        <p class="pitch">A CPU is a kitchen. Place the parts, connect them with belts, and serve every order.</p>
+        <div class="title-actions">
+          <button class="btn go big" id="btnPlay">▶ Play</button>
+          <button class="btn secondary" id="btnRecipes">📖 Recipe Book</button>
+          <button class="btn secondary" id="btnHow">❓ How to play</button>
+        </div>
+      </div>
+      <div class="mini" aria-hidden="true">
+        <div class="mini-wall">ORDERS IN</div>
+        <div class="mini-floor">
+          <svg class="mini-belts" width="300" height="250" viewBox="0 0 300 250">
+            <path d="M50 40H250V125H50V210H250" fill="none" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M50 40H250V125H50V210H250" fill="none" stroke="#c9975f" stroke-width="2" stroke-dasharray="4 7"/>
+          </svg>
+          <div class="mst" style="left:50px;top:40px"><span>🔢</span>PC</div>
+          <div class="mst" style="left:250px;top:40px"><span>🥫</span>Memory</div>
+          <div class="mst" style="left:250px;top:125px"><span>📌</span>IR</div>
+          <div class="mst" style="left:50px;top:125px"><span>👨‍🍳</span>Control Unit</div>
+          <div class="mst" style="left:50px;top:210px"><span>🥣</span>Registers</div>
+          <div class="mst" style="left:250px;top:210px"><span>🔥</span>ALU</div>
+          <div class="mini-tok">🎫 ADD</div>
+        </div>
+      </div>
+    </div>
+    <h2 class="menu-h">Levels</h2>
     <div id="levelList" class="level-list"></div>
     <button class="level-card endless-card" id="endlessCard"></button>
-    <button class="btn secondary" id="btnHow">❓ How to play</button>
     <p class="objective"><b>🎯 What you'll learn:</b> the main parts of a CPU (Program Counter, memory, instruction register, control unit, registers, ALU, cache), and the path instructions and data take between them for fetch, decode, ADD, LOAD, STORE, JUMP, branches (BEQ), and loads that calculate their address. You'll also see why a cache makes repeated memory reads faster.</p>
   </div>
 </div>
