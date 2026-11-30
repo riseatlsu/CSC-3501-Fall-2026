@@ -1,24 +1,12 @@
-- title: "Basic Example"
+- title: "Core Breach"
   authors:
-    - "Example Student"
-  topic: "Cache Memory"
-  description: >
-    Predict whether each memory access will produce a cache hit or miss while
-    observing how blocks are mapped into a small direct-mapped cache.
-  learning_objective: >
-    Explain how memory addresses map to cache lines and distinguish cache hits
-    from cache misses in a direct-mapped cache.
-  game_url: "/games/html5-example/"
-  thumbnail: "/games/html5-example/thumbnail.png"
-
-- title: "Phaser Example"
-  authors:
-    - "Example Student"
-  topic: "Binary Representation"
-  description: >
-    Build decimal values by turning individual binary bits on and off while
-    observing how each power of two contributes to the final number.
-  learning_objective: >
-    Understand how unsigned 8-bit binary numbers represent decimal values.
-  game_url: "/games/phaser-example/"
-  thumbnail: "/games/phaser-example/thumbnail.png"
+    - "Ford Carver-Dews"
+    - "Alex Nguyen"
+    - "Kenny Nguyen"
+    - "Johnnie Ellis II"
+    - "Zavier Lamotte"
+  topic: "GPU Architecture, Memory Bandwidth, and Parallel Processing"
+  description: "An HTML5 lane-defense auto-battler where players defend a motherboard CPU socket by deploying specialized GPU cores, managing VRAM bandwidth stalls and memory coalescing, configuring permanent GPUs in the Hardware Lab, and degrading incoming 8K-to-Wireframe render workloads."
+  learning_objective: "After completing the game, players will be able to explain how image resolution affects GPU workload complexity, identify and mitigate VRAM bandwidth stalls using bus width, compression, and memory coalescing, and evaluate architectural trade-offs across compute throughput, memory bandwidth, and thermal cooling."
+  game_url: "games/CoreBreach/"
+  thumbnail: "games/CoreBreach/thumbnail.png"
