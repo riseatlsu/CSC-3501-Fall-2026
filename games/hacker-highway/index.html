@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hacker Highway — survive five lanes of digital logic challenges.">
+    <title>Hacker Highway</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23461d7c' stroke='%23fdd023' stroke-width='4'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='36' fill='%23fdd023'%3EH%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="js/audio.js" defer></script>
+    <script src="js/questions.js" defer></script>
+    <script src="js/cars.js" defer></script>
+    <script src="js/game.js" defer></script>
+</head>
+
+<body>
+    <main id="app">
+        <header class="game-header">
+            <h1>HACKER HIGHWAY</h1>
+            <p class="header-sub">LSU CSC 3501 · DIGITAL LOGIC ARCADE</p>
+            <button id="mute-btn" class="mute-btn" onclick="toggleSound()">Sound: ON</button>
+        </header>
+        <div id="screen" aria-live="polite">
+            <section class="panel">
+                <div class="center">
+                    <h2>CSC 3501 Digital Logic Game</h2>
+                    <p>
+                        Navigate five lanes of Baton Rouge traffic to reach LSU by wiring live logic-gate signals, completing truth tables, and solving Boolean algebra and binary adder challenges.
+                    </p>
+                </div>
+                <div class="lane-strip">
+                    <div class="lane-step active"><span>L1</span><small>Very Easy</small></div>
+                    <div class="lane-step"><span>L2</span><small>Easy</small></div>
+                    <div class="lane-step"><span>L3</span><small>Medium</small></div>
+                    <div class="lane-step"><span>L4</span><small>Hard</small></div>
+                    <div class="lane-step"><span>L5</span><small>Very Hard</small></div>
+                </div>
+                <div class="highway">
+                    <div class="road active focused lane-1">
+                        <span class="road-label">Lane 1 - Very Easy</span>
+                        <span class="car preview-car" aria-label="LSU car" title="Honk horn" onclick="honkHorn(this)"></span>
+                        <span class="flag" aria-label="Finish"></span>
+                    </div>
+                </div>
+                <div class="objective-box">
+                    <strong>Learning Objective:</strong> After completing Hacker Highway, you will be able to determine outputs for basic and inverted logic gates (AND, OR, NOT, XOR, XNOR, NAND, NOR), complete 2-input truth tables, apply Boolean algebra and De Morgan's Law, and compute Sum and Carry-out bits for binary half and full adders.
+                </div>
+                <div class="center">
+                    <h3>Rules</h3>
+                </div>
+                <ul class="how">
+                    <li>Navigate five lanes by solving two challenges per lane—every lane unlocks its barrier with interactive gates, binary adders, or truth tables.</li>
+                    <li>Topics include logic gates, truth tables, Boolean algebra, and binary adders.</li>
+                    <li>You start with three lives. Wrong answers cost one life and load a new question in the same lane.</li>
+                    <li>Each question has a 45-second timer, a streak counter for consecutive correct answers, and an optional Show Hint button.</li>
+                    <li>If you run out of lives, you get one redemption question to earn a life back.</li>
+                </ul>
+                <div class="center">
+                    <button id="start-btn" class="btn" onclick="startRace()">
+                        Start Game
+                    </button>
+                </div>
+            </section>
+        </div>
+        <footer class="game-footer">
+            <p>Hacker Highway | LSU CSC 3501</p>
+        </footer>
+    </main>
+</body>
+</html>
