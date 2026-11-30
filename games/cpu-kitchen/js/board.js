@@ -31,6 +31,8 @@ function setupBoard(lv, title, i, mode) {
   G = { i, lv, mode: mode || 'levels', tiles: Array(FLOOR_TILES).fill(null), belts: new Set(), selPart: null, selStation: null, running: false, attempts: 0, time: 0, idle: new Set(), idleBelts: new Set(), history: [] };
   showScreen('game');
   $('livesStat').classList.toggle('hidden', G.mode !== 'endless');
+  // The Recipe Book is a reference in the levels only. Endless is for practicing from memory.
+  $('btnBook').classList.toggle('hidden', G.mode === 'endless');
   $('lvlName').textContent = title;
   $('goal').innerHTML = lv.goal + (lv.intro && mode !== 'endless' ? ` <button class="new-chip" id="newChip" title="Show this level's new idea again">🆕 ${lv.intro.tag} · What's new?</button>` : '');
   if ($('newChip')) $('newChip').onclick = () => showIntro(i);

@@ -43,6 +43,7 @@ $('btnUndo').onclick = undo;
 $('btnReset').onclick = () => { if (!G || G.running) return; if (G.tiles.some(Boolean)) saveForUndo(); G.tiles.fill(null); G.belts.clear(); buildChanged(); G.selPart = G.selStation = null; setMsg('Floor cleared.'); render(); };
 $('btnHow').onclick = showHow;
 $('btnRecipes').onclick = showRecipes;
+$('btnBook').onclick = () => { if (G && G.mode !== 'endless') showRecipes(); };
 $('endlessCard').onclick = startEndless;
 $('btnMenu').onclick = () => { G = null; $('tokens').innerHTML = ''; closeModal(); goMenu(); };
 document.addEventListener('keydown', e => {

@@ -64,9 +64,11 @@ The shop reminds players to *"Buy only what your orders need."* You have a **bud
 
 ## 📖 Recipe Book
 
-The **Recipe Book** (on the title screen) is a one-page reference for every instruction type: fetch & decode, ADD, LOAD, STORE, LOAD with a cache, JUMP, BEQ, and offset LOAD. Each page shows the instruction's path as a chain of parts, with a one-line explanation of why.
+The **Recipe Book** (on the title screen, and the 📖 button during levels) is a one-page reference for every instruction type: fetch & decode, ADD, LOAD, STORE, LOAD with a cache, JUMP, BEQ, and offset LOAD. Each page shows the instruction's path as a chain of parts, with a one-line explanation of why.
 
 Pages start locked 🔒 and unlock as the player beats the level that teaches them, and the results screen announces each new page. By the end, the player has built a summary of the whole learning objective.
+
+During a level it works like notes: it only shows paths from levels already beaten, so it can't give away the current level. It's hidden in **Endless**, which is for practicing the paths from memory (💡 Hint and the summary after each round still help there).
 
 ## Levels
 
@@ -178,6 +180,7 @@ Players build the CPU datapath themselves, and the game *shows* what's wrong ins
 | A first-time playthrough found that new ideas (cache, JUMP, BEQ, address math) were only explained *after* solving a level | A **"New" card** before each of Levels 2–7 explains the idea first, and a **🆕 What's new?** button reopens it |
 | The Cache was in the shop on Levels 2–3, before it had been explained or was useful | The Cache first appears in the shop on Level 4, the level that introduces it |
 | The cycle counter showed on Levels 1–2, before cycles were explained | The counter now appears on Level 3, together with the cycle key |
+| Players had to leave a level to look up a path they'd already learned | 📖 Recipe Book button during levels (hidden in Endless, which tests memory) |
 | All orders ran in one go, which was too fast to follow on longer menus | **⏭ Step mode**: one order at a time, with the path lit up and explained after each order |
 | Long tips were squeezed next to the buttons and cut off on 768-pixel-tall laptop screens | The message now has its own full-width line above the buttons |
 | Endless didn't explain the hearts until you lost one | An Endless rules card before Round 1 (and on ❓ or clicking the hearts) |
