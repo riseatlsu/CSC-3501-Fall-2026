@@ -1,5 +1,15 @@
-- title: "Basic Example"
+- title: "Core Breach"
   authors:
+    - "Ford Carver-Dews"
+    - "Alex Nguyen"
+    - "Kenny Nguyen"
+    - "Johnnie Ellis II"
+    - "Zavier Lamotte"
+  topic: "GPU Architecture, Memory Bandwidth, and Parallel Processing"
+  description: "An HTML5 lane-defense auto-battler where players defend a motherboard CPU socket by deploying specialized GPU cores, managing VRAM bandwidth stalls and memory coalescing, configuring permanent GPUs in the Hardware Lab, and degrading incoming 8K-to-Wireframe render workloads."
+  learning_objective: "After completing the game, players will be able to explain how image resolution affects GPU workload complexity, identify and mitigate VRAM bandwidth stalls using bus width, compression, and memory coalescing, and evaluate architectural trade-offs across compute throughput, memory bandwidth, and thermal cooling."
+  game_url: "games/CoreBreach/"
+  thumbnail: "games/CoreBreach/thumbnail.png"
     - "Example Student"
   topic: "Cache Memory"
   description: >
