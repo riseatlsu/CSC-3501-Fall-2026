@@ -33,6 +33,22 @@
   game_url: "/games/phaser-example/"
   thumbnail: "/games/phaser-example/thumbnail.png"
 
+
+- title: "Chuck and the Robot Factory"
+  authors:
+    - "Sergio Nuno Zuniga"
+    - "Darrion Paul"
+  topic: "C Programming Operators"
+  description: >
+    Guide Chuck through five procedurally generated factory sectors.
+    Solve 30 C operator challenges, predict integer results, explain
+    your reasoning, and collect machine parts to unlock each exit.
+  learning_objective: >
+    Select appropriate C operators, predict integer expression results,
+    and explain how arithmetic, assignment, increment/decrement,
+    comparison, and logical operators affect program state.
+  game_url: "/games/chuck-and-the-robot-factory/"
+  thumbnail: "/games/chuck-and-the-robot-factory/thumbnail.png"
 - title: "Bit Cycler"
   authors:
     - "Stewart Greathouse"
