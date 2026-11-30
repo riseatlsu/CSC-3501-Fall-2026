@@ -6,49 +6,36 @@
     - "Johnnie Ellis II"
     - "Zavier Lamotte"
   topic: "GPU Architecture, Memory Bandwidth, and Parallel Processing"
-  description: "An HTML5 lane-defense auto-battler where players defend a motherboard CPU socket by deploying specialized GPU cores, managing VRAM bandwidth stalls and memory coalescing, configuring permanent GPUs in the Hardware Lab, and degrading incoming 8K-to-Wireframe render workloads."
-  learning_objective: "After completing the game, players will be able to explain how image resolution affects GPU workload complexity, identify and mitigate VRAM bandwidth stalls using bus width, compression, and memory coalescing, and evaluate architectural trade-offs across compute throughput, memory bandwidth, and thermal cooling."
-  game_url: "games/CoreBreach/"
-  thumbnail: "games/CoreBreach/thumbnail.png"
-    - "Example Student"
-  topic: "Cache Memory"
-  description: >
-    Predict whether each memory access will produce a cache hit or miss while
-    observing how blocks are mapped into a small direct-mapped cache.
-  learning_objective: >
-    Explain how memory addresses map to cache lines and distinguish cache hits
-    from cache misses in a direct-mapped cache.
-  game_url: "/games/html5-example/"
-  thumbnail: "/games/html5-example/thumbnail.png"
-
-- title: "Phaser Example"
-  authors:
-    - "Example Student"
-  topic: "Binary Representation"
-  description: >
-    Build decimal values by turning individual binary bits on and off while
-    observing how each power of two contributes to the final number.
-  learning_objective: >
-    Understand how unsigned 8-bit binary numbers represent decimal values.
-  game_url: "/games/phaser-example/"
-  thumbnail: "/games/phaser-example/thumbnail.png"
-
+  description: >-
+    An HTML5 lane-defense auto-battler where players defend a motherboard CPU
+    socket by deploying specialized GPU cores, managing VRAM bandwidth stalls and
+    memory coalescing, configuring permanent GPUs in the Hardware Lab, and
+    degrading incoming 8K-to-Wireframe render workloads.
+  learning_objective: >-
+    After completing the game, players will be able to explain how image
+    resolution affects GPU workload complexity, identify and mitigate VRAM
+    bandwidth stalls using bus width, compression, and memory coalescing, and
+    evaluate architectural trade-offs across compute throughput, memory bandwidth,
+    and thermal cooling.
+  game_url: "/games/CoreBreach/"
+  thumbnail: "/games/CoreBreach/thumbnail.png"
 
 - title: "Chuck and the Robot Factory"
   authors:
     - "Sergio Nuno Zuniga"
     - "Darrion Paul"
   topic: "C Programming Operators"
-  description: >
+  description: >-
     Guide Chuck through five procedurally generated factory sectors.
     Solve 30 C operator challenges, predict integer results, explain
     your reasoning, and collect machine parts to unlock each exit.
-  learning_objective: >
+  learning_objective: >-
     Select appropriate C operators, predict integer expression results,
     and explain how arithmetic, assignment, increment/decrement,
     comparison, and logical operators affect program state.
   game_url: "/games/chuck-and-the-robot-factory/"
   thumbnail: "/games/chuck-and-the-robot-factory/thumbnail.png"
+
 - title: "Bit Cycler"
   authors:
     - "Stewart Greathouse"
@@ -58,19 +45,20 @@
     - "Dimani Richardson"
     - "Z3k"
   topic: "Pipelining, Hazards and Branch Prediction"
-  description: >
+  description: >-
     A tycoon + rhythm game where every beat is one CPU clock cycle. You are the
     processor's control unit: route each instruction to its unit on the beat,
     stall for data hazards and guess branches, then spend what contracts pay on
     the hardware that does those jobs for you, from a single-cycle CPU to a
     pipelined, superscalar one with branch predictors and caches. Earn enough
     to pay the lease on your computers every Friday for six weeks.
-  learning_objective: >
+  learning_objective: >-
     Determine which unit of the processor each instruction must be routed to,
     when it has to stall for a value that isn't ready yet, and which way a
     branch is likely to go, and explain how each decision changes the CPI.
   game_url: "/games/bit-cycler/"
   thumbnail: "/games/bit-cycler/thumbnail.png"
+
 - title: "G.R.E.G. — A Breath of Brass"
   authors:
     - "Jon Antoon"
@@ -79,12 +67,13 @@
     - "Thadeuz Tibbs"
     - "Eli Doerr"
   topic: "Computer Organization and Digital Logic"
-  description: >
+  description: >-
     A story-driven educational adventure in which players repair a crashed spaceship by building digital circuits, interpreting binary data, constructing arithmetic and memory systems, and programming the flight computer.
-  learning_objective: >
+  learning_objective: >-
     Understand how binary representation, logic gates, arithmetic circuits, memory, and processor instructions work together to form a programmable computer.
   game_url: "/games/greg-a-breath-of-brass/"
   thumbnail: "/games/greg-a-breath-of-brass/thumbnail.png"
+
 - title: "Escape the CPU"
   authors:
     - "Reese Foret"
@@ -93,10 +82,10 @@
     - "Mikayla Ashley"
     - "Ellie Bendich"
   topic: "CPU architecture and cache memory"
-  description: >
+  description: >-
     Run through processor components, answer questions, and predict cache hits
     and misses to escape a pursuing bug.
-  learning_objective: >
+  learning_objective: >-
     Given a sequence of memory block requests and a two-line direct-mapped cache,
     predict hits and misses and identify the line filled or replaced.
   game_url: "/games/escape-the-cpu/"
@@ -110,15 +99,16 @@
     - "George Matthew Morales"
     - "Isaac Magdaleno"
   topic: "Logic Gates and Digital Circuits"
-  description: >
+  description: >-
     Trapped in a cave under LSU, build logic-gate circuits from truth tables
     to light bridges, then climb out to PFT or go deeper to face a robot
     substitute professor.
-  learning_objective: >
+  learning_objective: >-
     Read and build truth tables, use AND, OR, NOT, XOR, NAND and NOR gates,
     apply De Morgan's laws, and design adders, a comparator and an SR latch.
   game_url: "/games/truthlight-bridge/"
   thumbnail: "/games/truthlight-bridge/thumbnail.png"
+
 - title: "Overclocked: CPU Builder"
   authors:
     - "Bruce Brown"
@@ -126,26 +116,38 @@
     - "Jacob Wear"
     - "Gary Ye"
   topic: "CPU Design and Performance"
-  description: >
+  description: >-
     Build a 3D CPU one part at a time. Play 10 mini games on the control unit,
     ALU, registers, clock, decoder, pipeline, caches, floating point and
     multi-core scheduling to unlock parts, earn Compute, repair hardware
     faults, and test your CPU on real workloads in Speed Tests.
-  learning_objective: >
+  learning_objective: >-
     Identify pipeline hazards and choose forwarding, a stall or a flush;
     predict cache hits and misses under LRU replacement; explain how CPU parts
     and design choices change run time using Time = IC x CPI x cycle time; and
     describe how serial work limits multi-core speedup (Amdahl's law).
   game_url: "/games/overclocked/"
   thumbnail: "/games/overclocked/thumbnail.png"
+
 - title: "CPU Kitchen: Build the Kitchen"
   authors:
     - "Luc Doan"
   topic: "CPU components, the datapath, and the fetch-decode-execute cycle"
-  description: "A CPU is a kitchen, and you're the builder. Buy CPU parts (Program Counter, memory, instruction register, control unit, registers, ALU, cache), place them on the floor, and connect them with conveyor-belt buses. Then open the kitchen and watch each instruction travel through your design. Missing parts and belts make orders get stuck right where the problem is. Seven guided levels, plus an Endless Service mode with random menus that keep getting harder."
-  learning_objective: "After playing, the player should be able to identify the main CPU components and trace the path that instructions and data take between them during fetch/decode and during ADD, LOAD, STORE, JUMP, branch (BEQ), and offset-LOAD instructions, and explain how a cache speeds up repeated memory accesses."
+  description: >-
+    A CPU is a kitchen, and you're the builder. Buy CPU parts (Program Counter,
+    memory, instruction register, control unit, registers, ALU, cache), place them
+    on the floor, and connect them with conveyor-belt buses. Then open the kitchen
+    and watch each instruction travel through your design. Missing parts and belts
+    make orders get stuck right where the problem is. Seven guided levels, plus an
+    Endless Service mode with random menus that keep getting harder.
+  learning_objective: >-
+    After playing, the player should be able to identify the main CPU components
+    and trace the path that instructions and data take between them during
+    fetch/decode and during ADD, LOAD, STORE, JUMP, branch (BEQ), and offset-LOAD
+    instructions, and explain how a cache speeds up repeated memory accesses.
   game_url: "/games/cpu-kitchen/"
   thumbnail: "/games/cpu-kitchen/thumbnail.png"
+
 - title: "Hacker Highway"
   authors:
     - "Aditya Baisakh"
@@ -154,11 +156,11 @@
     - "Ryan Negrin"
     - "Bryce Sloan"
   topic: "Digital Circuit Troubleshooter"
-  description: >
+  description: >-
     Race across five lanes of Baton Rouge traffic to reach LSU by operating
     live logic-gate circuits, interactive half/full/2-bit adders, truth tables,
     and a 6-bit bitwise XOR rack to unlock each lane's signal barrier.
-  learning_objective: >
+  learning_objective: >-
     After completing the game, the player should be able to determine outputs
     for basic and inverted logic gates (AND, OR, NOT, XOR, XNOR, NAND, NOR),
     complete and interpret 2-input and bitwise truth tables, apply Boolean
@@ -166,6 +168,7 @@
     half-adders, full-adders, and 2-bit ripple-carry adders.
   game_url: "/games/hacker-highway/"
   thumbnail: "/games/hacker-highway/thumbnail.png"
+
 - title: "ISV Meridian"
   authors:
     - "Carson Bourgeois"
@@ -174,16 +177,17 @@
     - "Lydia Woldemichael"
     - "Quentin Bordelon"
   topic: "Digital logic and computer organization"
-  description: >
+  description: >-
     Repair seven starship systems by wiring combinational and sequential circuits
     and writing 16-bit assembly firmware, using live signals and test cases to
     verify every solution.
-  learning_objective: >
+  learning_objective: >-
     Given a Boolean specification, truth table, or clocked-memory behavior, build
     a circuit that passes every test case, and translate arithmetic and bitwise
     operations into 16-bit assembly that passes a supplied test suite.
   game_url: "/games/isv-meridian/"
   thumbnail: "/games/isv-meridian/thumbnail.png"
+
 - title: "GPU Architect"
   authors:
     - "William Faulk"
@@ -192,10 +196,16 @@
     - "Anthony Lee"
     - "Mackenzie Millican"
   topic: "GPU components and parallel processing architecture"
-  description: "Assemble a GPU one layer at a time by matching each component to the function it performs."
-  learning_objective: "After completing the game, the player should be able to identify the major processing, board-hardware, and cooling components of a GPU and explain how the three layers work together."
+  description: >-
+    Assemble a GPU one layer at a time by matching each component to the function
+    it performs.
+  learning_objective: >-
+    After completing the game, the player should be able to identify the major
+    processing, board-hardware, and cooling components of a GPU and explain how
+    the three layers work together.
   game_url: "/games/gpu-architect/"
   thumbnail: "/games/gpu-architect/thumbnail.png"
+
 - title: "Bitbound: The Binary Knight"
   authors:
     - "Nathan Johnson"
@@ -203,35 +213,37 @@
     - "Donavan Heggs"
     - "James Neal"
   topic: "Number Representation"
-  description: >
+  description: >-
     Explore a fantasy computer kingdom in an untimed, turn-based adventure.
     Power attacks and repair the land by converting unsigned binary, two's
     complement, and IEEE 754 values to defeat Nullwyrm and rescue Ada.
-  learning_objective: >
+  learning_objective: >-
     Encode and decode unsigned binary and eight-bit two's complement integers,
     assemble IEEE 754 binary32 values, and explain parity's limitations.
   game_url: "/games/binary-survival/"
   thumbnail: "/games/binary-survival/thumbnail.png"
+
 - title: "Unqualified CPU Repair Shop"
   authors:
     - "Alex Landry"
     - "Kade Tillis"
     - "Aidan Penton"
   topic: "CPU Organization"
-  description: >
+  description: >-
     Run a CPU repair shop: read each customer's complaint, use the reference
     manual to work out which part is failing, then go inside the computer and
     fix the ALU, Clock, Instruction Decoder, SRAM or Instruction Control
     Pipeline through a minigame based on what that part does.
-  learning_objective: >
+  learning_objective: >-
     Identify the main parts of a CPU and explain what each one does by
     connecting malfunction symptoms to the ALU, Clock, Instruction Decoder,
     SRAM and Instruction Control Pipeline, using binary and decimal
     conversion along the way.
   game_url: "/games/unqualified-cpu-repair-shop/"
   thumbnail: "/games/unqualified-cpu-repair-shop/thumbnail.png"
+
 - title: "Inside the Computer"
-  authors: 
+  authors:
     - "Matthew Mendoza"
     - "Chase Vipperman"
     - "Sarah Stenhouse"
@@ -239,12 +251,13 @@
     - "Donovan Tessier"
     - "Denis Garay"
   topic: "Memory hierarchy & datapath: registers, ALUs, cache, memory bus, RAM, SSD"
-  description: >
+  description: >-
     Run a computer's hardware for a writer and an artist: schedule jobs into CPU lanes, reuse cached data, beat each job's deadline to keep the user patient, save finished work to the SSD, and upgrade your hardware across six escalating waves.
-  learning_objective: > 
+  learning_objective: >-
     After playing, the player can explain why reusing cached data avoids slow RAM fetches, what registers and ALUs do in a calculation, how memory bandwidth and computation create different bottlenecks, and why work is only safe once its SSD write completes.
-  game_url: "games/inside-the-computer/index.html"
-  thumbnail: "games/inside-the-computer/thumbnail.png"
+  game_url: "/games/inside-the-computer/"
+  thumbnail: "/games/inside-the-computer/thumbnail.png"
+
 - title: "CPU Cycle Shop"
   authors:
     - "Jakobe Humphrey"
@@ -252,12 +265,13 @@
     - "Chase Cangelosi"
     - "Micheal Brennan"
   topic: "Computer Organization and Design"
-  description: >
+  description: >-
     Diagnose computer problems and complete technical repairs during a randomized workweek.
-  learning_objective: >
+  learning_objective: >-
     Identify the computer organization concept behind a reported problem, select an appropriate repair, and verify the result.
   game_url: "/games/cpu-cycle-shop/"
   thumbnail: "/games/cpu-cycle-shop/thumbnail.png"
+
 - title: "Logic Heist"
   authors:
     - "Scott Sonnier"
@@ -266,12 +280,12 @@
     - "Keaton Hodgson"
     - "Pablo Benitez Alvarez"
   topic: "Digital Logic and Processor Design"
-  description: >
+  description: >-
     Break into a secure facility by building the circuits that control its locks.
     Fourteen missions guide players from individual nMOS and pMOS transistors
     through CMOS logic gates and full adders to a 4-bit ripple-carry adder and an
     ALU adder/subtractor core.
-  learning_objective: >
+  learning_objective: >-
     Understand digital circuit construction and verification from transistor switches
     through combinational CMOS gates to multi-bit arithmetic units, practicing truth-table
     analysis, modular circuit hierarchy, and two's complement subtraction.
