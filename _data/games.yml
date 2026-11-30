@@ -22,3 +22,21 @@
     Understand how unsigned 8-bit binary numbers represent decimal values.
   game_url: "/games/phaser-example/"
   thumbnail: "/games/phaser-example/thumbnail.png"
+
+- title: "Escape the CPU"
+  authors:
+    - "Reese Foret"
+    - "Destiny Rotich"
+    - "Serenity Scott"
+    - "Mikayla Ashley"
+    - "Ellie Bendich"
+  topic: "CPU architecture and cache memory"
+  description: >
+    Run through processor components, answer questions, and predict cache hits
+    and misses to escape a pursuing bug.
+  learning_objective: >
+    Given a sequence of memory block requests and a two-line direct-mapped cache,
+    predict hits and misses and identify the line filled or replaced.
+  game_url: "/games/escape-the-cpu/"
+  thumbnail: "/games/escape-the-cpu/thumbnail.png"
+
