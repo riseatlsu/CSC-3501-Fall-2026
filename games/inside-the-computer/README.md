@@ -120,8 +120,8 @@ inside-the-computer/
   topic: "Memory Hierarchy"
   description: "Run a computer's hardware for a writer and an artist: schedule jobs into CPU lanes, reuse cached data, beat each job's deadline to keep the user patient, save finished work to the SSD, and upgrade your hardware across six escalating waves."
   learning_objective: "After playing, the player can explain why reusing cached data avoids slow RAM fetches, what registers and ALUs do in a calculation, how memory bandwidth and computation create different bottlenecks, and why work is only safe once its SSD write completes."
-  game_url: "games/inside-the-computer/index.html"
-  thumbnail: "games/inside-the-computer/thumbnail.png"
+  game_url: "/games/inside-the-computer/"
+  thumbnail: "/games/inside-the-computer/thumbnail.png"
 ```
 
 ## Credits & AI use
