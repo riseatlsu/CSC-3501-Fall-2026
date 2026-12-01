@@ -291,3 +291,19 @@
     analysis, modular circuit hierarchy, and two's complement subtraction.
   game_url: "/games/logic-heist/"
   thumbnail: "/games/logic-heist/thumbnail.png"
+
+- title: "Twilight Trails"
+  authors:
+    - "Connor Turner"
+    - "Tyler Lallande"
+  topic: "CPU instruction execution, memory hierarchy, and pipelining"
+  description: >-
+    A three-chapter adventure through CPU foundations, memory and storage, and
+    pipeline performance. Complete five instruction-building stages per chapter
+    to trace CPU operations, read and update memory, and explore pipeline hazards.
+  learning_objective: >-
+    Explain how instructions move through the CPU, use registers and the ALU,
+    read and update memory by address, recognize cache reuse, and describe
+    pipeline overlap, forwarding, branch flushing, and hazard scheduling.
+  game_url: "/games/twilight-trails/"
+  thumbnail: "/games/twilight-trails/thumbnail.png"

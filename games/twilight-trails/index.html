@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#09141f" />
+  <title>Twilight Trails — Inside the CPU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="23" cy="8" r="4" fill="#f4c46b"/><path d="M1 28 12 9l7 12 4-6 8 13Z" fill="#74dcc0"/></svg><span>Twilight Trails</span></div>
+    <nav class="route" aria-label="Stages"><ol id="level-list"></ol></nav>
+    <div class="tools">
+      <span class="sr-only" id="progress-label" aria-live="polite"></span>
+      <button class="tool" id="guide-button" type="button">How to play</button>
+      <button class="tool icon" id="restart-top" type="button" aria-label="Restart from stage 1" title="Restart from stage 1">↻</button>
+      <button class="tool sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Turn sound off"><span aria-hidden="true">♪</span><span id="sound-label">Sound on</span></button>
+    </div>
+  </header>
+
+  <main class="game">
+    <section class="mission" aria-labelledby="mission-title">
+      <div class="mission-scroll" id="mission-scroll">
+        <p class="stage-meta"><span id="chapter-count">CHAPTER 1 · CPU FOUNDATIONS · STAGE 1 OF 5</span><span id="skill-label"></span></p>
+        <h1 id="mission-title"></h1>
+        <p class="brief" id="brief-copy"></p>
+        <p class="goal"><b>Goal</b> <span id="brief-goal"></span></p>
+        <details class="hint"><summary>Need a hint?</summary><p id="hint-text"></p><p id="brief-hint"></p></details>
+        <div class="builder-head"><h2>Your program</h2><button class="link" id="reset-code" type="button">Clear</button></div>
+        <div class="instruction-builder" id="instruction-builder"></div>
+        <details class="manual-code" id="manual-code"><summary>Type the code instead</summary><div class="editor-wrap"><div class="line-numbers" id="line-numbers">1</div><textarea id="code-editor" aria-label="Write assembly code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div></details>
+      </div>
+      <div class="run-dock">
+        <div class="console" id="console" aria-live="polite"></div>
+        <div class="run-row"><button class="link" id="show-solution" type="button">Reveal an example</button><button class="run-button" id="run-button" type="button" aria-keyshortcuts="Control+Enter Meta+Enter">Run code</button></div>
+      </div>
+    </section>
+
+    <div class="machine" id="machine">
+      <figure class="scene" id="scene">
+        <svg class="scene-art" viewBox="0 0 1000 380" aria-hidden="true">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b1730"/><stop offset=".6" stop-color="#1d4055"/><stop offset="1" stop-color="#6b7d78"/></linearGradient>
+  <linearGradient id="land" x2="0" y2="1"><stop stop-color="#1a4344"/><stop offset="1" stop-color="#0b242a"/></linearGradient>
+  <linearGradient id="aurora" x2="1"><stop stop-color="#74dcc0" stop-opacity="0"/><stop offset=".45" stop-color="#74dcc0" stop-opacity=".42"/><stop offset="1" stop-color="#a99bd6" stop-opacity="0"/></linearGradient>
+  <radialGradient id="warm"><stop stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+  <filter id="blur" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+  <path id="pine" d="M24 0 36 24H30L43 48H35L50 76H28V90H20V76H-2L13 48H5L18 24H12Z"/>
+ </defs>
+ <rect width="1000" height="380" fill="url(#sky)"/>
+ <g filter="url(#blur)" fill="none" stroke="url(#aurora)"><path d="M-40 112C140 20 290 120 450 82S760 10 1040 74" stroke-width="34"/><path d="M40 142C210 78 360 150 540 108S830 60 1040 118" stroke-width="12"/></g>
+ <g fill="#f4efd9"><circle cx="52" cy="40" r="1.6"/><circle cx="130" cy="78" r="1"/><circle cx="215" cy="28" r="1.2"/><circle cx="300" cy="66" r="1.7"/><circle cx="372" cy="34" r="1"/><circle cx="468" cy="52" r="1.3"/><circle cx="545" cy="22" r="1"/><circle cx="655" cy="60" r="1.6"/><circle cx="724" cy="30" r="1"/><circle cx="905" cy="98" r="1.2"/><circle cx="958" cy="36" r="1.7"/><circle cx="86" cy="126" r="1"/><circle cx="610" cy="112" r="1"/></g>
+ <circle cx="836" cy="62" r="52" fill="url(#warm)" opacity=".35"/><circle cx="836" cy="62" r="23" fill="#f8e7b9"/><circle cx="846" cy="55" r="21" fill="#172f49" opacity=".35"/>
+ <path d="M0 214 112 128 172 176 318 76 452 184 548 122 640 180 770 92 872 166 934 130 1000 176V260H0Z" fill="#2a4660"/>
+ <path d="m318 76-48 33 24-5 17 17 15-19 26 12ZM770 92l-38 29 21-5 15 15 12-18 22 9Z" fill="#a9c3cc" opacity=".55"/>
+ <path d="M0 232C110 168 196 222 292 188S478 226 590 184S790 224 880 190S970 200 1000 192V270H0Z" fill="#1c394c"/>
+ <path d="M0 236C180 212 320 244 500 222S820 214 1000 232V380H0Z" fill="url(#land)"/>
+ <use href="#pine" transform="translate(8 238) scale(0.55)" fill="#143440"/><use href="#pine" transform="translate(40 232) scale(0.75)" fill="#143440"/><use href="#pine" transform="translate(72 240) scale(0.5)" fill="#143440"/><use href="#pine" transform="translate(196 226) scale(0.6)" fill="#143440"/><use href="#pine" transform="translate(222 232) scale(0.42)" fill="#143440"/><use href="#pine" transform="translate(388 222) scale(0.55)" fill="#143440"/><use href="#pine" transform="translate(412 230) scale(0.8)" fill="#143440"/><use href="#pine" transform="translate(590 226) scale(0.5)" fill="#143440"/><use href="#pine" transform="translate(612 218) scale(0.7)" fill="#143440"/><use href="#pine" transform="translate(792 222) scale(0.62)" fill="#143440"/><use href="#pine" transform="translate(822 232) scale(0.45)" fill="#143440"/><use href="#pine" transform="translate(962 226) scale(0.72)" fill="#143440"/><use href="#pine" transform="translate(990 236) scale(0.5)" fill="#143440"/>
+ <path d="M-20 318C40 318 55 288 100 282S230 330 300 316S420 258 500 266S630 332 700 318S830 252 900 262S990 292 1020 286" fill="none" stroke="#06161c" stroke-width="30" stroke-linecap="round" opacity=".65"/>
+ <path d="M-20 318C40 318 55 288 100 282S230 330 300 316S420 258 500 266S630 332 700 318S830 252 900 262S990 292 1020 286" fill="none" stroke="#4c6a62" stroke-width="20" stroke-linecap="round"/>
+ <path class="trail-dash" id="trail-path" d="M-20 318C40 318 55 288 100 282S230 330 300 316S420 258 500 266S630 332 700 318S830 252 900 262S990 292 1020 286" fill="none" stroke="#f4c46b" stroke-width="2.5" stroke-dasharray="3 12" stroke-linecap="round"/>
+
+ <!-- IF: trailhead signpost -->
+ <g class="landmark" data-st="IF" transform="translate(100 270)"><ellipse class="halo" cy="-28" rx="70" ry="58" fill="url(#warm)"/><path d="M-4 0V-72H4V0Z" fill="#6b4c3a"/><path d="M-30-68H26L40-58 26-48H-30Z" fill="#a57955"/><path d="M30-42H-24L-36-33-24-24H30Z" fill="#8d6446"/><path d="M-20-58H20M-16-33H18" stroke="#3d2a20" stroke-width="3"/></g>
+ <!-- ID: lantern post -->
+ <g class="landmark" data-st="ID" transform="translate(300 300)"><ellipse class="halo" cy="-58" rx="74" ry="62" fill="url(#warm)"/><path d="M-18 0V-82H16V-72" fill="none" stroke="#6b4c3a" stroke-width="6"/><path d="M4-70H28L24-40H8Z" fill="#f4c46b"/><path d="M2-72H30M6-39H26M16-70V-40" stroke="#2a2520" stroke-width="4"/></g>
+ <!-- EX: campfire -->
+ <g class="landmark" data-st="EX" transform="translate(500 250)"><ellipse class="halo" cy="-22" rx="76" ry="62" fill="url(#warm)"/><path class="flame" d="M-17-6C-30-30-4-36-6-62C16-44 4-34 14-28C16-36 20-38 22-44C36-24 26-6 8-2H-6Z" fill="#f08a58"/><path class="flame" d="M-8-6C-14-18 0-24 1-38C14-24 18-12 6-4Z" fill="#ffd77c"/><path d="M-30-8 30 8M30-8-30 8" stroke="#7a5138" stroke-width="8" stroke-linecap="round"/></g>
+ <!-- MEM: lake -->
+ <g class="landmark" data-st="MEM" transform="translate(700 282)"><ellipse class="halo" cy="-8" rx="92" ry="54" fill="url(#warm)"/><ellipse cy="-8" rx="68" ry="22" fill="#2f6f86"/><ellipse cy="-8" rx="68" ry="22" fill="none" stroke="#9fd6d0" stroke-opacity=".5" stroke-width="2"/><path d="M-38-14H8M-14-5H40M-30 3H2" stroke="#d8f2e8" stroke-opacity=".65" stroke-width="2.5" stroke-linecap="round"/><path d="M42-20v-28M50-18v-20M-52-16v-24" stroke="#6f9a72" stroke-width="3"/></g>
+ <!-- WB: cabin -->
+ <g class="landmark" data-st="WB" transform="translate(900 248)"><ellipse class="halo" cy="-24" rx="78" ry="62" fill="url(#warm)"/><path d="M-36 0V-34H36V0Z" fill="#68493a"/><path d="M-36-11H36M-36-23H36" stroke="#48312a" stroke-width="3"/><path d="M-47-30 0-68 47-30Z" fill="#273746" stroke="#8da9b1" stroke-width="3"/><path d="M-8 0V-22H8V0Z" fill="#f4c46b"/><path d="M-28-26h12v11h-12zM17-26h12v11H17z" fill="#ffd98c"/><path d="M20-52v-18h10v26" fill="#48312a"/></g>
+ <use href="#pine" transform="translate(-18 392) scale(1.5)" fill="#071a20"/><use href="#pine" transform="translate(22 398) scale(1.05)" fill="#071a20"/><use href="#pine" transform="translate(168 400) scale(0.85)" fill="#071a20"/><use href="#pine" transform="translate(372 404) scale(1.0)" fill="#071a20"/><use href="#pine" transform="translate(404 398) scale(0.7)" fill="#071a20"/><use href="#pine" transform="translate(566 402) scale(0.8)" fill="#071a20"/><use href="#pine" transform="translate(770 404) scale(0.95)" fill="#071a20"/><use href="#pine" transform="translate(946 396) scale(1.1)" fill="#071a20"/><use href="#pine" transform="translate(978 392) scale(1.55)" fill="#071a20"/>
+ <!-- Journey robot: origin is between his feet; app.js moves him along #trail-path -->
+ <g id="robot"><g class="robot-body" transform="scale(1.15)">
+  <ellipse cy="1" rx="19" ry="4" fill="#04121a" opacity=".5"/>
+  <g class="leg leg-a"><path d="M-6-14V-3" stroke="#8fa9b5" stroke-width="5" stroke-linecap="round"/><path d="M-9-2H-1" stroke="#dce8ea" stroke-width="5" stroke-linecap="round"/></g>
+  <g class="leg leg-b"><path d="M6-14V-3" stroke="#8fa9b5" stroke-width="5" stroke-linecap="round"/><path d="M4-2H12" stroke="#dce8ea" stroke-width="5" stroke-linecap="round"/></g>
+  <g class="bob">
+   <path d="M-13-28-19-19M13-28 19-19" stroke="#8fa9b5" stroke-width="4.5" stroke-linecap="round"/>
+   <rect x="-13" y="-34" width="26" height="21" rx="6" fill="#dce8ea" stroke="#07151d" stroke-width="2"/>
+   <circle class="core" cy="-23" r="4.5" fill="#74dcc0"/>
+   <path d="M0-57V-65" stroke="#8fa9b5" stroke-width="2.5"/><circle cy="-67" r="3.5" fill="#f4c46b"/>
+   <rect x="-17" y="-58" width="34" height="23" rx="9" fill="#dce8ea" stroke="#07151d" stroke-width="2"/>
+   <rect x="-12" y="-53" width="26" height="13" rx="6" fill="#102a38"/>
+   <g class="eyes" fill="#8ff5da"><circle cx="-3" cy="-46.5" r="3"/><circle cx="8" cy="-46.5" r="3"/></g>
+  </g>
+ </g></g>
+</svg>
+        <div class="scene-title"><b id="level-name"></b><span id="level-subtitle"></span></div>
+        <output class="readout" id="cpu-readout"></output>
+        <div class="stations"><div class="station" data-st="IF" style="--x:10%;--y:87%"><b>IF</b><span>Fetch</span></div><div class="station" data-st="ID" style="--x:30%;--y:93%"><b>ID</b><span>Decode</span></div><div class="station" data-st="EX" style="--x:50%;--y:80%"><b>EX</b><span>Execute</span></div><div class="station" data-st="MEM" style="--x:70%;--y:93%"><b>MEM</b><span>Memory</span></div><div class="station" data-st="WB" style="--x:90%;--y:79%"><b>WB</b><span>Writeback</span></div></div>
+        <div class="packets" id="packets" aria-hidden="true"></div>
+      </figure>
+
+      <section class="state" aria-label="Processor state">
+        <div class="state-box"><h2>Registers</h2><div class="cells" id="registers"></div></div>
+        <div class="state-box"><h2>Memory</h2><div class="cells" id="memory"></div></div>
+        <div class="state-box" id="extra-box"><h2 id="extra-title"></h2><div class="cells" id="extra"></div></div>
+      </section>
+
+      <section class="timing" aria-labelledby="timing-title">
+        <div class="timing-head">
+          <h2 id="timing-title">Pipeline timing</h2>
+          <div class="stepper" id="stepper"><button type="button" id="step-back" aria-label="Previous cycle">‹</button><span id="cycle-label">Not run yet</span><button type="button" id="step-forward" aria-label="Next cycle">›</button><button type="button" id="replay">Replay</button></div>
+        </div>
+        <div class="timing-body" id="timing-body"></div>
+        <p class="timing-note" id="timing-note"></p>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-title">
+    <div class="guide-dialog-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> QUICK GUIDE</div><h2 id="guide-title">How to play</h2></div><button class="close-playground" id="close-guide" type="button" aria-label="Close how to play">×</button></div>
+    <ol class="guide-steps"><li><b>Play one chapter at a time</b><span>Each chapter has five stages. Finish all five to unlock the next chapter.</span></li><li><b>Read the task</b><span>The brief explains the computer concept and what your instruction sequence needs to do.</span></li><li><b>Build your sequence</b><span>Choose one suggested instruction at each step, or open the editor to type.</span></li><li><b>Run and learn</b><span>Watch instructions move through the datapath. After each chapter, continue, choose an unlocked chapter, or replay the chapter.</span></li></ol>
+    <p class="guide-objective">The chapters cover CPU foundations, memory and storage, and pipeline performance.</p>
+    <div class="guide-tip"><span>♪</span><span>Ambient music and interface sounds start enabled. Use the header button to mute or turn them back on.</span></div>
+  </dialog>
+  <dialog class="finish-dialog" id="finish-dialog" aria-labelledby="finish-title">
+    <div class="finish-mark" aria-hidden="true">✦</div>
+    <div class="eyebrow"><span class="eyebrow-line"></span><span id="finish-eyebrow">CHAPTER COMPLETE</span></div>
+    <h2 id="finish-title">Chapter complete.</h2>
+    <p id="finish-copy"></p>
+    <div class="finish-summary"><span id="finish-count">05</span><span><b id="finish-summary-title">Five stages complete</b><small id="finish-summary-topic"></small></span></div>
+    <div class="chapter-finish-actions"><button class="primary-button" id="continue-chapter" type="button">Continue to next chapter →</button><button class="secondary-button" id="restart-chapter" type="button">Restart this chapter</button></div>
+    <div id="unlocked-chapters" class="unlocked-chapters"></div>
+  </dialog>
+  <dialog class="restart-confirm" id="restart-confirm" aria-labelledby="restart-confirm-title" aria-describedby="restart-confirm-copy">
+    <div class="eyebrow"><span class="eyebrow-line"></span> RESTART ADVENTURE</div>
+    <h2 id="restart-confirm-title">Start over?</h2>
+    <p id="restart-confirm-copy">Your stage progress will be reset and the game will return to stage 1.</p>
+    <div class="restart-confirm-actions"><button id="restart-cancel" class="secondary-button" type="button">Keep playing</button><button id="restart-confirm-button" class="primary-button" type="button">Restart game</button></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
