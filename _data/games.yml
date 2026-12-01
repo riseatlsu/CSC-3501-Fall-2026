@@ -291,3 +291,19 @@
     analysis, modular circuit hierarchy, and two's complement subtraction.
   game_url: "/games/logic-heist/"
   thumbnail: "/games/logic-heist/thumbnail.png"
+
+- title: "Pathforge"
+  authors:
+    - "Wajid Zahid"
+  topic: "Processor Datapath Architecture and Control Signals"
+  description: >
+    Interactive single-cycle datapath game where players configure control
+    signals and trace instruction flow across processor components to execute
+    instructions accurately.
+  learning_objective: >
+    After playing, the player should be able to trace how R-type, load, store,
+    and branch instructions flow through processor datapath components and
+    configure control signals to execute instructions without unintended state
+    writes.
+  game_url: "/games/pathforge/"
+  thumbnail: "/games/pathforge/thumbnail.png"
