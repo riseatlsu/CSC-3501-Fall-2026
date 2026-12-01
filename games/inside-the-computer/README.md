@@ -117,7 +117,7 @@ inside-the-computer/
 ```yaml
 - title: "Inside the Computer"
   authors: ["Matthew Mendoza", "Chase Vipperman", "Sarah Stenhouse", "Kauai Cooper", "Donovan Tessier", "Denis Garay"]
-  topic: "Memory hierarchy & datapath: registers, ALUs, cache, memory bus, RAM, SSD"
+  topic: "Memory Hierarchy"
   description: "Run a computer's hardware for a writer and an artist: schedule jobs into CPU lanes, reuse cached data, beat each job's deadline to keep the user patient, save finished work to the SSD, and upgrade your hardware across six escalating waves."
   learning_objective: "After playing, the player can explain why reusing cached data avoids slow RAM fetches, what registers and ALUs do in a calculation, how memory bandwidth and computation create different bottlenecks, and why work is only safe once its SSD write completes."
   game_url: "games/inside-the-computer/index.html"
