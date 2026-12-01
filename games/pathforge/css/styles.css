@@ -1,0 +1,38 @@
+:root{--bg:#f4f2fa;--ink:#1f1235;--pur:#4a1f82;--deep:#2d1257;--yel:#ffd21f;--line:#e0dbec;--ok:#1c8a4a;--bad:#c0263a;--mut:#6b6480}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 50px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:18px}
+h1{margin:0;font-size:60px;line-height:1;letter-spacing:-2px;font-weight:800;color:var(--ink)}
+.sub{margin:10px 0 6px;color:var(--mut);max-width:520px;font-size:14px}
+.link{background:none;border:0;padding:0;color:var(--pur);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.scorebox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 22px;font-size:13px;white-space:nowrap}
+.scorebox b{display:block;font-size:24px;color:var(--pur)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 24px #4a1f8218}
+.panel{background:var(--deep);color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:14px}
+.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#cdbbf0;font-weight:700}
+.eyebrow.dark{color:var(--pur);margin:16px 0 8px}
+.asm{font:800 30px ui-monospace,Consolas,monospace;color:var(--yel);margin:6px 0}
+.panel .mono{color:#cdbbf0;font-size:13px}.panel p{margin:6px 0 0}
+.diag{padding:10px}#dp{width:100%;height:auto;display:block}
+.blk{fill:var(--pur);stroke:#9a7ad8;stroke-width:1.5}.mux{fill:#6a35bd}.lbl{fill:#fff;font:14px system-ui;text-anchor:middle}
+.ctl{fill:var(--yel);font:bold 13px ui-monospace,monospace}.note{fill:#cdbbf0;font:12px system-ui;text-anchor:middle}
+.wire{fill:none;stroke:#6d5a96;stroke-width:2}.wire.on{stroke:#3df08a;stroke-width:4}.wire.bad{stroke:#ff5c6c}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px}
+.tile{background:#efe8fb;border:2px solid transparent;border-radius:10px;padding:8px 4px 10px;cursor:pointer;color:var(--pur);font:inherit;text-align:center}
+.tile small{display:block;font-size:12px;font-weight:700}.tile b{display:block;font-size:30px;line-height:1.2}.tile em{display:block;font-size:11px;font-style:normal;min-height:28px}
+.tile:hover{border-color:var(--pur)}.tile.on{background:var(--pur);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+button.yellow{background:var(--yel);color:var(--deep);border:0;border-radius:6px;padding:14px 34px;font:800 15px system-ui;text-transform:uppercase;cursor:pointer}
+button.yellow:hover{filter:brightness(.95)}button.ghost{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 18px;font:inherit;cursor:pointer}
+.box{border-top:1px solid var(--line);padding:12px 2px 4px}.box h3{margin:0 0 6px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--pur)}
+#live ul{margin:0;padding-left:18px}#fb li{margin:4px 0}#fb h3.okh{color:var(--ok)}#fb h3.badh{color:var(--bad)}
+.tag{color:var(--bad);font-family:ui-monospace,monospace;font-weight:700}
+#state{column-count:3;column-gap:28px}#state h3,#state table{break-inside:avoid}table{border-collapse:collapse;width:100%;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+td,th{padding:2px 6px;border-bottom:1px solid var(--line);text-align:left}td.chg{color:var(--ok);font-weight:700}td.err,.err{color:var(--bad);font-weight:700}
+#pills{display:flex;gap:8px;justify-content:center;margin-top:14px}.pill{width:34px;height:34px;border-radius:50%;border:2px solid #cfc4e6;background:#fff;color:var(--pur);font-weight:700;cursor:pointer;padding:0}
+.pill.cur{border-color:var(--pur)}.pill.done{background:var(--pur);color:#fff;border-color:var(--pur)}.pill:disabled{opacity:.35;cursor:not-allowed}
+.overlay{position:fixed;inset:0;background:#1f123588;display:flex;align-items:center;justify-content:center;z-index:9}.overlay.hide{display:none}
+.modal{background:#fff;border-radius:16px;max-width:560px;padding:24px;max-height:90vh;overflow:auto}.modal h2{margin-top:0}
+@media(max-width:700px){h1{font-size:42px}#state{column-count:1}}
+.tip{color:#ffe98a}.tile.locked{opacity:.55;cursor:default}.tile.locked:hover{border-color:transparent}
+.val{fill:#9dffc9;font:bold 12px ui-monospace,Consolas,monospace}
