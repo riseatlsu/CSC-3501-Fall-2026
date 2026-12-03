@@ -1,3 +1,76 @@
+- title: "Bit Cycler"
+  authors:
+    - "Stewart Greathouse"
+    - "Javin Vezinat"
+    - "Ishaan Acharya"
+    - "Phuc Dinh"
+    - "Dimani Richardson"
+    - "Izek Robles"
+  topic: "Pipelining, Hazards and Branch Prediction"
+  description: >-
+    A tycoon + rhythm game where every beat is one CPU clock cycle. You are the
+    processor's control unit: route each instruction to its unit on the beat,
+    stall for data hazards and guess branches, then spend what contracts pay on
+    the hardware that does those jobs for you, from a single-cycle CPU to a
+    pipelined, superscalar one with branch predictors and caches. Earn enough
+    to pay the lease on your computers every Friday for six weeks.
+  learning_objective: >-
+    Determine which unit of the processor each instruction must be routed to,
+    when it has to stall for a value that isn't ready yet, and which way a
+    branch is likely to go, and explain how each decision changes the CPI.
+  game_url: "/games/bit-cycler/"
+  thumbnail: "/games/bit-cycler/thumbnail.png"
+
+- title: "Truthlight Bridge"
+  authors:
+    - "Luis Varela"
+    - "Armand Woods"
+    - "Cameron Guirdy"
+    - "George Matthew Morales"
+    - "Isaac Magdaleno"
+  topic: "Logic Gates and Digital Circuits"
+  description: >-
+    Trapped in a cave under LSU, build logic-gate circuits from truth tables
+    to light bridges, then climb out to PFT or go deeper to face a robot
+    substitute professor.
+  learning_objective: >-
+    Read and build truth tables, use AND, OR, NOT, XOR, NAND and NOR gates,
+    apply De Morgan's laws, and design adders, a comparator and an SR latch.
+  game_url: "/games/truthlight-bridge/"
+  thumbnail: "/games/truthlight-bridge/thumbnail.png"
+
+- title: "G.R.E.G. — A Breath of Brass"
+  authors:
+    - "Jon Antoon"
+    - "DJ Thompson"
+    - "Dwight Fowler"
+    - "Thadeuz Tibbs"
+    - "Eli Doerr"
+  topic: "Computer Organization and Digital Logic"
+  description: >-
+    A story-driven educational adventure in which players repair a crashed spaceship by building digital circuits, interpreting binary data, constructing arithmetic and memory systems, and programming the flight computer.
+  learning_objective: >-
+    Understand how binary representation, logic gates, arithmetic circuits, memory, and processor instructions work together to form a programmable computer.
+  game_url: "/games/greg-a-breath-of-brass/"
+  thumbnail: "/games/greg-a-breath-of-brass/thumbnail.png"
+
+- title: "Escape the CPU"
+  authors:
+    - "Reese Foret"
+    - "Destiny Rotich"
+    - "Serenity Scott"
+    - "Mikayla Ashley"
+    - "Ellie Bendich"
+  topic: "CPU architecture and cache memory"
+  description: >-
+    Run through processor components, answer questions, and predict cache hits
+    and misses to escape a pursuing bug.
+  learning_objective: >-
+    Given a sequence of memory block requests and a two-line direct-mapped cache,
+    predict hits and misses and identify the line filled or replaced.
+  game_url: "/games/escape-the-cpu/"
+  thumbnail: "/games/escape-the-cpu/thumbnail.png"
+  
 - title: "Core Breach"
   authors:
     - "Ford Carver-Dews"
@@ -35,79 +108,6 @@
     comparison, and logical operators affect program state.
   game_url: "/games/chuck-and-the-robot-factory/"
   thumbnail: "/games/chuck-and-the-robot-factory/thumbnail.png"
-
-- title: "Bit Cycler"
-  authors:
-    - "Stewart Greathouse"
-    - "Javin Vezinat"
-    - "Ishaan Acharya"
-    - "Phuc Dinh"
-    - "Dimani Richardson"
-    - "Izek Robles"
-  topic: "Pipelining, Hazards and Branch Prediction"
-  description: >-
-    A tycoon + rhythm game where every beat is one CPU clock cycle. You are the
-    processor's control unit: route each instruction to its unit on the beat,
-    stall for data hazards and guess branches, then spend what contracts pay on
-    the hardware that does those jobs for you, from a single-cycle CPU to a
-    pipelined, superscalar one with branch predictors and caches. Earn enough
-    to pay the lease on your computers every Friday for six weeks.
-  learning_objective: >-
-    Determine which unit of the processor each instruction must be routed to,
-    when it has to stall for a value that isn't ready yet, and which way a
-    branch is likely to go, and explain how each decision changes the CPI.
-  game_url: "/games/bit-cycler/"
-  thumbnail: "/games/bit-cycler/thumbnail.png"
-
-- title: "G.R.E.G. — A Breath of Brass"
-  authors:
-    - "Jon Antoon"
-    - "DJ Thompson"
-    - "Dwight Fowler"
-    - "Thadeuz Tibbs"
-    - "Eli Doerr"
-  topic: "Computer Organization and Digital Logic"
-  description: >-
-    A story-driven educational adventure in which players repair a crashed spaceship by building digital circuits, interpreting binary data, constructing arithmetic and memory systems, and programming the flight computer.
-  learning_objective: >-
-    Understand how binary representation, logic gates, arithmetic circuits, memory, and processor instructions work together to form a programmable computer.
-  game_url: "/games/greg-a-breath-of-brass/"
-  thumbnail: "/games/greg-a-breath-of-brass/thumbnail.png"
-
-- title: "Escape the CPU"
-  authors:
-    - "Reese Foret"
-    - "Destiny Rotich"
-    - "Serenity Scott"
-    - "Mikayla Ashley"
-    - "Ellie Bendich"
-  topic: "CPU architecture and cache memory"
-  description: >-
-    Run through processor components, answer questions, and predict cache hits
-    and misses to escape a pursuing bug.
-  learning_objective: >-
-    Given a sequence of memory block requests and a two-line direct-mapped cache,
-    predict hits and misses and identify the line filled or replaced.
-  game_url: "/games/escape-the-cpu/"
-  thumbnail: "/games/escape-the-cpu/thumbnail.png"
-
-- title: "Truthlight Bridge"
-  authors:
-    - "Luis Varela"
-    - "Armand Woods"
-    - "Cameron Guirdy"
-    - "George Matthew Morales"
-    - "Isaac Magdaleno"
-  topic: "Logic Gates and Digital Circuits"
-  description: >-
-    Trapped in a cave under LSU, build logic-gate circuits from truth tables
-    to light bridges, then climb out to PFT or go deeper to face a robot
-    substitute professor.
-  learning_objective: >-
-    Read and build truth tables, use AND, OR, NOT, XOR, NAND and NOR gates,
-    apply De Morgan's laws, and design adders, a comparator and an SR latch.
-  game_url: "/games/truthlight-bridge/"
-  thumbnail: "/games/truthlight-bridge/thumbnail.png"
 
 - title: "Overclocked: CPU Builder"
   authors:
