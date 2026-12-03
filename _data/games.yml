@@ -70,6 +70,61 @@
     predict hits and misses and identify the line filled or replaced.
   game_url: "/games/escape-the-cpu/"
   thumbnail: "/games/escape-the-cpu/thumbnail.png"
+
+- title: "Logic Heist"
+  authors:
+    - "Scott Sonnier"
+    - "Ethan King"
+    - "Oghenetega Gbejewoh"
+    - "Keaton Hodgson"
+    - "Pablo Benitez Alvarez"
+  topic: "Digital Logic and Processor Design"
+  description: >-
+    Break into a secure facility by building the circuits that control its locks.
+    Fourteen missions guide players from individual nMOS and pMOS transistors
+    through CMOS logic gates and full adders to a 4-bit ripple-carry adder and an
+    ALU adder/subtractor core.
+  learning_objective: >-
+    Understand digital circuit construction and verification from transistor switches
+    through combinational CMOS gates to multi-bit arithmetic units, practicing truth-table
+    analysis, modular circuit hierarchy, and two's complement subtraction.
+  game_url: "/games/logic-heist/"
+  thumbnail: "/games/logic-heist/thumbnail.png"
+  
+- title: "CPU Kitchen: Build the Kitchen"
+  authors:
+    - "Luc Doan"
+  topic: "CPU components, the datapath, and the fetch-decode-execute cycle"
+  description: >-
+    A CPU is a kitchen, and you're the builder. Buy CPU parts (Program Counter,
+    memory, instruction register, control unit, registers, ALU, cache), place them
+    on the floor, and connect them with conveyor-belt buses. Then open the kitchen
+    and watch each instruction travel through your design. Missing parts and belts
+    make orders get stuck right where the problem is. Seven guided levels, plus an
+    Endless Service mode with random menus that keep getting harder.
+  learning_objective: >-
+    After playing, the player should be able to identify the main CPU components
+    and trace the path that instructions and data take between them during
+    fetch/decode and during ADD, LOAD, STORE, JUMP, branch (BEQ), and offset-LOAD
+    instructions, and explain how a cache speeds up repeated memory accesses.
+  game_url: "/games/cpu-kitchen/"
+  thumbnail: "/games/cpu-kitchen/thumbnail.png"
+
+- title: "Chuck and the Robot Factory"
+  authors:
+    - "Sergio Nuno Zuniga"
+    - "Darrion Paul"
+  topic: "C Programming Operators"
+  description: >-
+    Guide Chuck through five procedurally generated factory sectors.
+    Solve 30 C operator challenges, predict integer results, explain
+    your reasoning, and collect machine parts to unlock each exit.
+  learning_objective: >-
+    Select appropriate C operators, predict integer expression results,
+    and explain how arithmetic, assignment, increment/decrement,
+    comparison, and logical operators affect program state.
+  game_url: "/games/chuck-and-the-robot-factory/"
+  thumbnail: "/games/chuck-and-the-robot-factory/thumbnail.png"
   
 - title: "Core Breach"
   authors:
@@ -93,22 +148,6 @@
   game_url: "/games/CoreBreach/"
   thumbnail: "/games/CoreBreach/thumbnail.png"
 
-- title: "Chuck and the Robot Factory"
-  authors:
-    - "Sergio Nuno Zuniga"
-    - "Darrion Paul"
-  topic: "C Programming Operators"
-  description: >-
-    Guide Chuck through five procedurally generated factory sectors.
-    Solve 30 C operator challenges, predict integer results, explain
-    your reasoning, and collect machine parts to unlock each exit.
-  learning_objective: >-
-    Select appropriate C operators, predict integer expression results,
-    and explain how arithmetic, assignment, increment/decrement,
-    comparison, and logical operators affect program state.
-  game_url: "/games/chuck-and-the-robot-factory/"
-  thumbnail: "/games/chuck-and-the-robot-factory/thumbnail.png"
-
 - title: "Overclocked: CPU Builder"
   authors:
     - "Bruce Brown"
@@ -128,25 +167,6 @@
     describe how serial work limits multi-core speedup (Amdahl's law).
   game_url: "/games/overclocked/"
   thumbnail: "/games/overclocked/thumbnail.png"
-
-- title: "CPU Kitchen: Build the Kitchen"
-  authors:
-    - "Luc Doan"
-  topic: "CPU components, the datapath, and the fetch-decode-execute cycle"
-  description: >-
-    A CPU is a kitchen, and you're the builder. Buy CPU parts (Program Counter,
-    memory, instruction register, control unit, registers, ALU, cache), place them
-    on the floor, and connect them with conveyor-belt buses. Then open the kitchen
-    and watch each instruction travel through your design. Missing parts and belts
-    make orders get stuck right where the problem is. Seven guided levels, plus an
-    Endless Service mode with random menus that keep getting harder.
-  learning_objective: >-
-    After playing, the player should be able to identify the main CPU components
-    and trace the path that instructions and data take between them during
-    fetch/decode and during ADD, LOAD, STORE, JUMP, branch (BEQ), and offset-LOAD
-    instructions, and explain how a cache speeds up repeated memory accesses.
-  game_url: "/games/cpu-kitchen/"
-  thumbnail: "/games/cpu-kitchen/thumbnail.png"
 
 - title: "Hacker Highway"
   authors:
@@ -271,26 +291,6 @@
     Identify the computer organization concept behind a reported problem, select an appropriate repair, and verify the result.
   game_url: "/games/cpu-cycle-shop/"
   thumbnail: "/games/cpu-cycle-shop/thumbnail.png"
-
-- title: "Logic Heist"
-  authors:
-    - "Scott Sonnier"
-    - "Ethan King"
-    - "Oghenetega Gbejewoh"
-    - "Keaton Hodgson"
-    - "Pablo Benitez Alvarez"
-  topic: "Digital Logic and Processor Design"
-  description: >-
-    Break into a secure facility by building the circuits that control its locks.
-    Fourteen missions guide players from individual nMOS and pMOS transistors
-    through CMOS logic gates and full adders to a 4-bit ripple-carry adder and an
-    ALU adder/subtractor core.
-  learning_objective: >-
-    Understand digital circuit construction and verification from transistor switches
-    through combinational CMOS gates to multi-bit arithmetic units, practicing truth-table
-    analysis, modular circuit hierarchy, and two's complement subtraction.
-  game_url: "/games/logic-heist/"
-  thumbnail: "/games/logic-heist/thumbnail.png"
 
 - title: "Twilight Trails"
   authors:
