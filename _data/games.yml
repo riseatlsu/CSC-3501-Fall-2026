@@ -298,16 +298,18 @@
     - "Tyler Lallande"
   topic: "CPU instruction execution, memory hierarchy, and pipelining"
   description: >-
-    A three-chapter adventure through CPU foundations, memory and storage, and
-    pipeline performance. Complete five instruction-building stages per chapter
-    to trace CPU operations, read and update memory, and explore pipeline hazards.
+    Guide a robot through five CPU-themed chapters by predicting instruction
+    and memory outcomes, selecting assembly sequences, and tracing results on a
+    processor map. Challenges build from registers and ALU operations to memory
+    transfers, cache behavior, pipeline hazards, forwarding, and branches,
+    ending with an integrated capstone.
   learning_objective: >-
-    Explain how instructions move through the CPU, use registers and the ALU,
-    read and update memory by address, recognize cache reuse, and describe
-    pipeline overlap, forwarding, branch flushing, and hazard scheduling.
+    After completing the game, players will be able to predict register and
+    memory results for short instruction sequences, identify cache hits and
+    misses from access patterns, and explain how dependencies, forwarding,
+    stalls, and branch flushing affect pipeline execution.
   game_url: "/games/twilight-trails/"
   thumbnail: "/games/twilight-trails/thumbnail.png"
-  
 - title: "Pathforge"
   authors:
     - "Wajid Zahid"
