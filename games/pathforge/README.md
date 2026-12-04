@@ -1,7 +1,7 @@
 # Pathforge — Datapath & Control Signal Builder
 
-**Authors:** Wajid Zahid; [Team Member 2]; [Team Member 3]; [Team Member 4]; [Team Member 5]
-**Course:** CSC 3501 — Computer Organization and Design
+**Author:** Wajid Zahid  
+**Course:** CSC 3501 — Computer Organization and Design  
 **Topic:** Single-cycle processor datapath and control signals, inspired by Patterson & Hennessy, *Computer Organization and Design*.
 
 ## Learning Objective
@@ -31,6 +31,15 @@ The control signals are the gameplay. Each round shows one instruction; the play
 
 Each round is worth 100 points, minus 20 per wrong answer (minimum 20); the maximum score is 800.
 
+## Bonus: Signal Invaders (arcade spin-off)
+
+`arcade/index.html` is a retro Space Invaders spin-off that practises the same control signals. Instructions (`add`, `lw`, `sw`, `beq`) fall from the top; the player flips the 8 control signals and fires. Correct signals destroy the instruction; wrong signals corrupt a register and the game explains why in plain language. It opens with a short story and a guided `add` tutorial, and has a beginner glossary.
+
+- **Modes (chosen first):** Novice (very slow, mistakes cost nothing, the wrong switches glow), Intermediate, Ace and Fronchetti (fastest, with flashing and shaking visuals). The wording gets simpler in Novice and more technical in Ace and Fronchetti. A wrong answer or a breach sends the invaders back to the top. Novice and Intermediate also show a “light up N boxes” tip, explain why the switches are the answer the first time each instruction type is solved (building from add to load, store and branch), and show a one-line recap afterwards.
+- **Settings:** five themes (Arcade, Game Boy, Sketch Paper, N64 3D, PS2 Chrome), four fonts, sound and music volume, CRT lines.
+- **Controls:** keys 1–8 flip signals, Space fires, P pauses, M toggles music, Esc closes Settings.
+- Open it from the **Arcade spin-off** link on the Pathforge page, or at `/games/pathforge/arcade/`.
+
 ## How to Play / Controls
 
 1. Read the instruction and goal at the top (locked 🔒 signals are pre-set for early rounds).
@@ -51,7 +60,7 @@ Open <http://localhost:8000>. All paths are relative, so the game also works fro
 
 ## Technologies
 
-HTML5, CSS and vanilla JavaScript (inline SVG for the datapath). No external libraries, CDNs, images or audio.
+HTML5, CSS and vanilla JavaScript (inline SVG for the datapath). No libraries or images. The optional arcade spin-off loads Google Fonts (with system-font fallbacks) and makes its music with the browser’s Web Audio API.
 
 ## Technical Simplifications
 
@@ -69,6 +78,7 @@ pathforge/
 ├── index.html
 ├── README.md
 ├── thumbnail.png
+├── arcade/index.html        (Signal Invaders arcade spin-off)
 ├── css/styles.css
 └── js/ levels.js · sim.js · datapath.js · game.js
 ```
