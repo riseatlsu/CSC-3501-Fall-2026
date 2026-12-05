@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pathforge: Signal Invaders</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Patrick+Hand&display=swap">
+<style>
+:root{--bg:#05060d;--ink:#d8ffe8;--g:#39ff88;--c:#37d8ff;--m:#ff4fd8;--y:#ffe14a;--r:#ff4b5c;--dim:#7a88a8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:10px/1.7 var(--font);display:flex;justify-content:center}
+.cab{width:100%;max-width:780px;padding:14px 12px 34px}
+h1{margin:6px 0 4px;font-size:24px;color:var(--g);text-shadow:0 0 14px var(--g),3px 3px 0 #0a5a30;text-align:center}
+.sub{text-align:center;color:var(--dim);font-size:8px;margin-bottom:12px}
+.hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--y);margin-bottom:8px}.hud b{color:#fff}
+.screen{position:relative;border:3px solid var(--c);box-shadow:0 0 20px #37d8ff55;border-radius:6px;overflow:hidden;background:#000}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#00000030 2px 3px)}
+.ov{position:absolute;inset:0;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;gap:8px;z-index:2;overflow:auto}
+.ov h2{margin:0;font-size:18px;color:var(--g)}.ov h2.bad{color:var(--r)}.ov p,.ov li{margin:2px 0;max-width:600px;font-size:9px}.ov ul{padding:0;list-style:none}.ov .asm{color:var(--y);font-size:11px}.ov ol{text-align:left;max-width:560px;font-size:9px;padding-left:18px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.btn{background:var(--y);color:#201a00;border:0;padding:12px 18px;box-shadow:4px 4px 0 #8a6d00}.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #8a6d00}
+#live{margin:10px 0;padding:8px 10px;border:2px dashed #2b3a5a;color:var(--c);font-size:8px;min-height:44px}
+#sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(min-width:700px){#sw{grid-template-columns:repeat(8,1fr)}}
+.sw{background:#0b1022;border:2px solid #2b3a5a;padding:6px 2px;text-align:center;display:flex;flex-direction:column;gap:3px;font-size:7px}
+.sw i{font-style:normal;color:var(--dim)}.sw span{color:var(--dim);font-size:8px}
+.sw.on{border-color:var(--g);box-shadow:0 0 10px #39ff8866;background:#07261a}.sw.on span{color:var(--g)}
+.sw:focus-visible,.btn:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.row{display:flex;gap:10px;margin:12px 0;align-items:center;flex-wrap:wrap}.row small{color:var(--dim);font-size:8px}
+details{border:2px solid #2b3a5a;padding:8px 10px;font-size:8px}summary{cursor:pointer;color:var(--y)}
+.tw{overflow-x:auto}table{border-collapse:collapse;margin-top:8px;width:100%}td,th{border:1px solid #2b3a5a;padding:4px 5px;text-align:center;white-space:nowrap}th{color:var(--c)}td:first-child{color:var(--g)}
+.coach{position:absolute;left:0;right:0;bottom:0;background:#000e;border-top:2px solid var(--y);padding:10px 12px;z-index:2;display:none;font-size:9px;text-align:left}.coach p{margin:0 0 8px;max-width:640px}.sw.hint{border-color:var(--y);animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 14px var(--y)}}
+@media(prefers-reduced-motion:reduce){.btn:active{transform:none}.sw.hint{animation:none;box-shadow:0 0 14px var(--y)}}
+:root{--font:"Press Start 2P","Courier New",monospace}
+.noscan::after{display:none}#set{z-index:3;background:var(--bg)}
+.srow{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;max-width:560px;font-size:9px;text-align:left}.srow>div{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{background:none;border:2px solid var(--dim);padding:6px 8px;font-size:8px;color:var(--ink)}.chip.on{background:var(--g);color:var(--bg);border-color:var(--g)}
+input[type=range]{accent-color:var(--g);width:190px}.gear{background:none;color:var(--ink);border:2px solid var(--dim);box-shadow:none}
+.f-alt .hud,.f-alt #live,.f-alt .sw,.f-alt .ov p,.f-alt .ov li,.f-alt .ov ol,.f-alt details,.f-alt .row small,.f-alt .sub,.f-alt .coach,.f-alt .srow,.f-alt .chip{font-size:13px}.f-alt h1{font-size:32px}.f-alt .ov h2{font-size:24px}.f-alt .sw span{font-size:12px}.f-alt .btn{font-size:14px}.f-alt .ov .asm{font-size:15px}
+.t-sketch .sw,.t-sketch #live,.t-sketch details{background:#fffaf0;border-color:#555}.t-sketch .ov,.t-sketch .coach{background:#f6f0dfee}.t-sketch .hud b{color:#222}.t-sketch .btn{background:#ffe9a8;border:2px solid #222;box-shadow:3px 3px 0 #555;color:#222}.t-sketch .screen{border:3px dashed #333;box-shadow:none;border-radius:2px}.t-sketch h1{text-shadow:none;transform:rotate(-1.5deg)}.t-sketch .sw.on{background:#dff0d8}.t-sketch .chip.on{color:#fff}
+.t-gameboy .sw,.t-gameboy #live,.t-gameboy details{background:#0f380f;border-color:#306230}.t-gameboy .btn{color:#0f380f}.t-gameboy .hud b{color:#e0f8a0}.t-gameboy .ov,.t-gameboy .coach{background:#0f380fee}
+.t-n64 .screen,.t-ps2 .screen{border-radius:16px}.t-n64 .sw,.t-ps2 .sw{border-radius:10px;background:linear-gradient(#1b3f8f,#0a1f5c)}.t-ps2 .sw{background:linear-gradient(#10224f,#050a1f)}.t-n64 .btn,.t-ps2 .btn{border-radius:14px;border:0;box-shadow:0 4px 0 #0006,inset 0 2px 0 #fff9}.t-n64 canvas{image-rendering:auto;filter:blur(.5px) saturate(1.25)}.t-ps2 h1{text-shadow:0 0 18px var(--c)}
+.modes{display:grid;gap:8px;width:100%;max-width:540px}
+.mode{background:#0b1022;border:2px solid var(--c);text-align:left;padding:10px 12px;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.mode b{color:var(--y);font-size:11px}.mode span{font-size:8px}.f-alt .mode span{font-size:12px}.f-alt .mode b{font-size:14px}
+.mode:hover,.mode:focus-visible{border-color:var(--g);outline:none;transform:translateX(5px)}
+.mode.fr{border:3px solid transparent;background:linear-gradient(#12002a,#12002a) padding-box,linear-gradient(90deg,#ff0040,#ffe14a,#39ff88,#37d8ff,#ff4fd8,#ff0040) border-box;background-size:100% 100%,300% 100%;animation:fshift 1.2s linear infinite}
+.mode.fr b{text-shadow:2px 0 #f0f,-2px 0 #0ff;animation:rb 1s linear infinite}
+@keyframes fshift{to{background-position:0 0,300% 0}}@keyframes rb{to{filter:hue-rotate(360deg)}}
+@keyframes kick{0%,100%{transform:translate(0)}20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,-4px)}80%{transform:translate(4px,4px)}}
+.kick{animation:kick .25s}
+.m-fronch canvas{animation:rb 2.5s linear infinite}.m-fronch h1{animation:rb 1.5s linear infinite;text-shadow:3px 0 #f0f,-3px 0 #0ff}.m-fronch .screen{box-shadow:0 0 30px #f0f,0 0 60px #0ff}.m-fronch .hud b{animation:rb 1s linear infinite}
+.t-sketch .mode{background:#fffaf0}
+@media(prefers-reduced-motion:reduce){.mode.fr,.mode.fr b,.m-fronch canvas,.m-fronch h1,.m-fronch .hud b,.kick{animation:none}}
+.sw.glow{border-color:var(--y);box-shadow:0 0 16px var(--y);animation:pulse 1s infinite}
+@media(prefers-reduced-motion:reduce){.sw.glow{animation:none}}
+.btn.gear{color:var(--ink)}
+</style></head><body>
+<main class="cab">
+<h1>PATHFORGE</h1>
+<div class="sub">SIGNAL INVADERS: a Space Invaders spin-off for x86 processor datapaths &nbsp;·&nbsp; <a href="../" style="color:var(--c)">← Back to Pathforge</a></div>
+<div class="hud"><span>SCORE <b id="sc">0</b></span><span>HI <b id="hi">0</b></span><span id="md"></span><span>WAVE <b id="wv">1</b></span><span>REGISTERS <b id="rg">3</b></span></div>
+<div class="screen"><canvas id="c" width="720" height="420"></canvas><div class="ov" id="ov"></div><div class="coach" id="coach"></div><div class="ov" id="set" style="display:none"></div></div>
+<div id="live"></div>
+<div id="sw"></div>
+<div class="row"><button class="btn" id="fire">FIRE (SPACE)</button><button class="btn gear" id="pause">PAUSE (P)</button><button class="btn gear" id="gear">SETTINGS</button><small>Keys 1–8 flip signals. M mutes sound.</small></div>
+<details><summary>Words to know (beginner glossary)</summary><p><b>x86</b>: the instruction set used by most laptops and desktops. A typical instruction is <code>add eax, ecx</code>.</p><p><b>CPU</b>: the brain of a computer. It follows tiny commands one at a time.</p><p><b>Instruction</b>: one tiny command, like add, mov or cmp.</p><p><b>Register</b>: a super-fast storage box inside the CPU that holds one number. x86 names them EAX, EBX, ECX, EDX and so on.</p><p><b>First operand</b>: in x86, <code>add eax, ecx</code> means EAX = EAX + ECX. The first register is both an input and where the answer goes.</p><p><b>ALU</b>: the CPU’s calculator. It adds, subtracts and compares.</p><p><b>Memory (RAM)</b>: bigger storage outside the registers. <code>mov eax, [ebx+4]</code> loads a value from memory into a register. <code>mov [ebx+8], edx</code> stores a register into memory.</p><p><b>Displacement</b>: the plain number added to a register to find a memory address, like the 4 in [ebx+4].</p><p><b>Flags (ZF)</b>: little status lights the CPU sets after math. ZF = 1 means “the answer was zero”.</p><p><b>cmp and je</b>: <code>cmp</code> subtracts two values only to set the flags. <code>je</code> (“jump if equal”) jumps when ZF = 1.</p><p><b>Control signals</b>: on/off switches that tell the CPU which parts to use.</p><p><b>Bug</b>: a mistake. Here it means wrong switches that damage a register.</p></details><details><summary>Signal cheat sheet</summary><div class="tw"><table>
+<tr><th>instr</th><th>RegWrite</th><th>ALUSrc</th><th>ALUOp</th><th>MemRead</th><th>MemWrite</th><th>MemtoReg</th><th>FlagsWrite</th><th>Branch</th></tr>
+<tr><td>add</td><td>1</td><td>0</td><td>add</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>mov load</td><td>1</td><td>1</td><td>add</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>mov store</td><td>0</td><td>1</td><td>add</td><td>0</td><td>1</td><td>any</td><td>0</td><td>0</td></tr>
+<tr><td>cmp</td><td>0</td><td>0</td><td>sub</td><td>0</td><td>0</td><td>any</td><td>1</td><td>0</td></tr>
+<tr><td>je</td><td>0</td><td>any</td><td>any</td><td>0</td><td>0</td><td>any</td><td>0</td><td>1</td></tr></table></div></details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const SIGS=["RegWrite", "ALUSrc", "ALUOp", "MemRead", "MemWrite", "MemtoReg", "FlagsWrite", "Branch"];
+const OPTF={"RegWrite": ["don’t save", "save answer"], "ALUSrc": ["use register", "use number"], "ALUOp": ["add", "subtract"], "MemRead": ["off", "read RAM"], "MemWrite": ["off", "write RAM"], "MemtoReg": ["ALU answer", "RAM value"], "FlagsWrite": ["keep flags", "update flags"], "Branch": ["off", "jump if ZF=1"]};const OPTT={"RegWrite": ["off", "on"], "ALUSrc": ["reg", "imm/disp"], "ALUOp": ["add", "sub"], "MemRead": ["off", "on"], "MemWrite": ["off", "on"], "MemtoReg": ["ALU", "mem"], "FlagsWrite": ["off", "on"], "Branch": ["off", "on"]};let OPT=OPTF;
+const GOLD={"add": [1, 0, 0, 0, 0, 0, 1, 0], "sub": [1, 0, 1, 0, 0, 0, 1, 0], "ld": [1, 1, 0, 1, 0, 1, 0, 0], "st": [0, 1, 0, 0, 1, null, 0, 0], "cmp": [0, 0, 1, 0, 0, null, 1, 0], "je": [0, null, null, 0, 0, null, 0, 1]};
+const WHYM={"RegWrite": ["This instruction must NOT change any register. Nothing should be saved.", "This instruction must save its answer into a register (the first operand)."], "ALUSrc": ["The calculator (ALU) must use two registers here, not a plain number.", "The calculator must add the plain number (the displacement) to the address in the register."], "ALUOp": ["The calculator must ADD here.", "The calculator must SUBTRACT here."], "MemRead": ["Only a load (mov reg, [address]) reads memory (RAM).", "A load must read memory (RAM)."], "MemWrite": ["Only a store (mov [address], reg) may write memory. Otherwise data gets overwritten!", "A store must write to memory (RAM)."], "MemtoReg": ["Save the calculator’s answer, not the value from memory.", "A load must save the value it read from memory."], "FlagsWrite": ["mov, store and je do not touch the flags. Leave FlagsWrite off.", "add, sub and cmp update the flags (like ZF = “the answer was zero”). Turn FlagsWrite on."], "Branch": ["This is not a jump, so Branch stays off.", "je is a jump: Branch on, so it can jump when ZF = 1."]};
+const TYPES={"add": {"n": "ADD", "col": "#37d8ff", "asm": ["add eax, ecx", "add edx, ebx", "add ecx, eax"], "tip": "Add two registers; the answer replaces the first one. Flags update.", "tipN": "Add two registers. The answer goes into the first one. Flags update."}, "ld": {"n": "LOAD", "col": "#39ff88", "asm": ["mov eax, [ebx+4]", "mov ecx, [ebx+8]"], "tip": "ALU finds the address (register + number), read memory, save it in a register.", "tipN": "Find the memory spot, read it, save it in a register."}, "st": {"n": "STORE", "col": "#ffe14a", "asm": ["mov [ebx+8], edx", "mov [ebx+12], ecx"], "tip": "ALU finds the address, write to memory. No register or flag changes.", "tipN": "Find the memory spot and put a value there. Save nothing."}, "cmp": {"n": "CMP", "col": "#ff4fd8", "asm": ["cmp eax, ecx", "cmp edx, ebx"], "tip": "ALU subtracts and updates the flags. Nothing is saved in a register.", "tipN": "Compare two values by subtracting. Only the flags change."}, "je": {"n": "JE", "col": "#ff4b5c", "asm": ["je +12", "je +20"], "tip": "Jump if the ZF flag is 1. The ALU is not needed.", "tipN": "Jump only if the last compare found them equal."}};
+const W=720,H=420,GROUND=350,REGN=['EAX','EBX','ECX'];
+const FONTS={pixel:'"Press Start 2P","Courier New",monospace',mono:'"VT323","Courier New",monospace',hand:'"Patrick Hand","Comic Sans MS",cursive',clean:'system-ui,"Segoe UI",sans-serif'},V=['--bg','--ink','--g','--c','--y','--m','--r','--dim'];
+const TH={
+arcade:{n:'Arcade',mode:'px',scan:1,v:['#05060d','#d8ffe8','#39ff88','#37d8ff','#ffe14a','#ff4fd8','#ff4b5c','#7a88a8'],map:{}},
+gameboy:{n:'Game Boy',mode:'px',scan:0,v:['#0f380f','#9bbc0f','#9bbc0f','#8bac0f','#9bbc0f','#8bac0f','#e0f8a0','#5f8a1f'],map:{'#000':'#0f380f','#4b5a80':'#306230','#ffe14a':'#9bbc0f','#37d8ff':'#8bac0f','#39ff88':'#9bbc0f','#ff4b5c':'#e0f8a0','#7a88a8':'#5f8a1f','#ff4fd8':'#cfe86a'}},
+sketch:{n:'Sketch Paper',mode:'sketch',scan:0,v:['#f6f0df','#222222','#2a6a3a','#2b5d9b','#8a5a00','#a3317a','#b3261e','#6b6455'],map:{'#000':'#f6f0df','#4b5a80':'#cfc6ac','#ffe14a':'#222','#37d8ff':'#2b5d9b','#39ff88':'#2a6a3a','#ff4b5c':'#b3261e','#7a88a8':'#6b6455','#ff4fd8':'#a3317a','#fff':'#222'}},
+n64:{n:'N64 3D',mode:'3d',scan:0,sky:['#0b3d91','#6fb7ff'],grid:'#ffffff66',v:['#0b2a6b','#ffffff','#00e676','#ffd400','#ffd400','#ff3d3d','#ff5252','#9db8ff'],map:{'#000':'#0b3d91','#37d8ff':'#ffd400','#39ff88':'#00c853','#ffe14a':'#ffffff','#ff4fd8':'#ff5a3d','#ff4b5c':'#ff3d3d','#4b5a80':'#ffffff'}},
+ps2:{n:'PS2 Chrome',mode:'3d',scan:0,sky:['#02040f','#0a1f5c'],grid:'#2b6bffaa',v:['#02040f','#dbe7ff','#8cffd1','#7fd0ff','#e8eeff','#b48cff','#ff6b8a','#6f86c4'],map:{'#000':'#02040f','#37d8ff':'#7fd0ff','#39ff88':'#8cffd1','#ffe14a':'#e8eeff','#ff4fd8':'#b48cff','#ff4b5c':'#ff6b8a','#4b5a80':'#2b3d7a'}}};
+const CK='sigInvCfg';let cfg={theme:'arcade',font:'pixel',sfx:.6,music:.5,musicOn:1,scan:1};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(CK)||'{}'))}catch(e){}
+if(!TH[cfg.theme])cfg.theme='arcade';if(!FONTS[cfg.font])cfg.font='pixel';
+const saveCfg=()=>{try{localStorage.setItem(CK,JSON.stringify(cfg))}catch(e){}};
+const MODES={
+novice:{n:'NOVICE',d:'Very slow. Tips always on. Mistakes cost nothing and the wrong switch glows.',sp:5,spw:.8,sp0:11,spm:5,max:2,tips:99,pool:1,need:3,nw:1,mul:1,bpm:-15},
+inter:{n:'INTERMEDIATE',d:'Steady pace. Tips in the first two waves.',sp:11,spw:2,sp0:7,spm:3.8,max:3,tips:2,pool:1,need:5,nw:2,mul:1.5,bpm:0},
+ace:{n:'ACE',d:'Fast. No tips. Every instruction type from wave 1.',sp:17,spw:3,sp0:5.5,spm:3,max:4,tips:0,pool:3,need:6,nw:2,mul:2,bpm:10},
+fronch:{n:'FRONCHETTI',d:'Blistering speed, glitching reality, flashing lights. Good luck.',sp:26,spw:4.5,sp0:3.8,spm:2,max:5,tips:0,pool:3,need:7,nw:3,mul:3,bpm:45}};
+let mode='inter',ghost=0,hl=[],WHY=WHYM,toast='',toastT=0,seen={};
+const WHYN={"RegWrite": ["This instruction must NOT save anything into a register. Turn saving <b>off</b>.", "The answer has to be saved somewhere, so turn saving <b>on</b>."], "ALUSrc": ["The calculator should use two registers here, not a plain number. Pick <b>use register</b>.", "The calculator needs the plain number to find the memory spot. Pick <b>use number</b>."], "ALUOp": ["The calculator should <b>add</b> here.", "The calculator should <b>subtract</b> here (subtracting is how it compares two values)."], "MemRead": ["This instruction does not read memory. Turn it <b>off</b>.", "A load must READ from memory. Turn it <b>on</b>."], "MemWrite": ["This instruction must NOT write into memory. Turn it <b>off</b>.", "A store must WRITE into memory. Turn it <b>on</b>."], "MemtoReg": ["Save the calculator’s answer. Pick <b>ALU answer</b>.", "A load saves the value it got from memory. Pick <b>RAM value</b>."], "FlagsWrite": ["This instruction does not update the flags (the little status lights). Turn it <b>off</b>.", "This instruction updates the flags (like “was the answer zero?”). Turn it <b>on</b>."], "Branch": ["This is not a jump, so keep Branch <b>off</b>.", "je is a jump! Turn Branch <b>on</b>."]},WHYT={"RegWrite": ["sw/cmp/je must not write the register file.", "Result must be written to the destination (first operand)."], "ALUSrc": ["reg-reg form: ALU input B = register operand.", "memory/immediate form: ALU input B = displacement or immediate."], "ALUOp": ["ALU adds (add, address calculation).", "ALU subtracts (sub, cmp)."], "MemRead": ["Only mov reg,[mem] asserts MemRead.", "mov reg,[mem] needs MemRead."], "MemWrite": ["Only mov [mem],reg asserts MemWrite; otherwise memory is corrupted.", "mov [mem],reg needs MemWrite."], "MemtoReg": ["Write-back selects the ALU result.", "Write-back selects memory data."], "FlagsWrite": ["mov and je leave EFLAGS unchanged.", "add/sub/cmp update EFLAGS (ZF)."], "Branch": ["Non-branch: do not take the jump.", "je: jump when ZF = 1."]};
+const EXP={"add": {"n": "Think of add like a recipe. Step 1: hand the two registers to the calculator (ALUSrc = use register, ALUOp = add). Step 2: in x86 the FIRST register is both an input and the place the answer goes back to, so only RegWrite is needed (there is no “destination” switch). Step 3: add also updates the flags (FlagsWrite on). Step 4: memory is not needed, so MemRead and MemWrite stay off.", "i": "ALU adds the two registers (ALUSrc = reg, ALUOp add). The result goes back into the first operand (RegWrite on, MemtoReg = ALU). add updates EFLAGS (FlagsWrite on). Memory off.", "b": "This is where everything starts. The other instructions change this recipe.", "s": "Two registers added, answer saved in the first one, flags updated."}, "ld": {"n": "A load (mov reg, [address]) is the add recipe with changes. Change 1: the calculator adds a register and a plain number to find a memory spot (ALUSrc = use number). Change 2: memory is READ (MemRead on). Change 3: the value from memory is what gets saved (MemtoReg = RAM value). Change 4: mov does not touch the flags (FlagsWrite off).", "i": "Address = register + displacement: ALUSrc on, ALUOp add. MemRead on. Write-back takes memory data (MemtoReg) into the destination (RegWrite on). mov leaves the flags alone.", "b": "Add. Same saving step, but the answer comes from memory and the calculator only finds the address.", "s": "Found the address, read memory, saved the value in a register."}, "st": {"n": "A store (mov [address], reg) is a load run backwards. The spot is found the same way (ALUSrc = use number, ALUOp = add), but memory is WRITTEN (MemWrite on) and nothing is saved in a register (RegWrite off). The flags stay unchanged too.", "i": "Address = register + displacement (ALUSrc on, ALUOp add). MemWrite on stores the register value. RegWrite and FlagsWrite off; MemtoReg doesn’t matter.", "b": "Load. Same address trick, opposite direction.", "s": "Found the address and wrote to memory. No register or flag changed."}, "cmp": {"n": "cmp compares two registers by SUBTRACTING them (ALUOp = subtract) but throws the answer away: nothing is saved (RegWrite off). Its only job is to update the flags (FlagsWrite on), like ZF = 1 when the two values are equal.", "i": "ALU subtracts (ALUSrc reg, ALUOp sub) and updates EFLAGS (FlagsWrite on). The result is discarded: RegWrite, MemRead and MemWrite off.", "b": "Add and store. It uses the calculator like add, but keeps nothing except the flags.", "s": "Subtracted to compare. Only the flags changed."}, "je": {"n": "je means “jump if equal”. It does not need the calculator at all: it just looks at the ZF flag that an earlier cmp set. If ZF = 1, Branch lets the CPU jump. Nothing is saved, memory is not used and the flags stay as they are.", "i": "je reads ZF from EFLAGS: Branch on, jump taken when ZF = 1. ALU unused; RegWrite, MemRead, MemWrite and FlagsWrite off.", "b": "Compare. cmp sets the ZF flag and je reads it. That is how x86 makes decisions in two steps.", "s": "Jumped because ZF = 1. Nothing was saved."}};
+function explain(tg){if(mode!=='novice'&&mode!=='inter')return;const E=EXP[tg.type],first=!seen[tg.type];seen[tg.type]=1;
+ if(first){st='msg';const lit=SIGS.filter((s,i)=>GOLD[tg.type][i]).join(', ');
+  show(`<h2>YES! HERE IS WHY</h2><p class="asm">${tg.asm}</p><p>${mode==='novice'?E.n:E.i}</p><p><b>Builds on:</b> ${E.b}</p><p><b>Boxes lit:</b> ${lit}</p><button class="btn" data-act>GOT IT (SPACE)</button>`)}
+ else{toast=E.s;toastT=3.5}}
+function restartTop(){inv.sort((a,b)=>b.y-a.y).forEach((v,i)=>v.y=-34-i*110);const M=MODES[mode];spawnT=Math.max(M.spm,M.sp0-wave*.5)}
+function wrongShot(wrong,g,html){restartTop();html+='<p>The invaders restart from the top.</p>';
+ if(mode==='novice'){hl=wrong.map(i=>({i,v:g[i]}));combo=0;st='msg';renderSw();beep(200,.2);show(`<h2 class="bad">NOT QUITE!</h2>${html}<p>No register lost in Novice mode. The glowing switches show what to fix.</p><button class="btn" data-act>TRY AGAIN (SPACE)</button>`)}
+ else hurt('BUG!',html)}
+function togglePause(){if(prevSt)return;if(st==='play'){st='pause';try{ac&&ac.suspend()}catch(e){}show('<h2>PAUSED</h2><p>Take your time. Everything is frozen.</p><button class="btn" data-act="resume">RESUME (P)</button>')}else if(st==='pause'){st='play';try{ac&&ac.resume()}catch(e){}hide()}}const hiKey=()=>'sigInvHi_'+mode;
+function kick(){const s=document.querySelector('.screen');s.classList.remove('kick');void s.offsetWidth;s.classList.add('kick')}
+function modeScreen(){st='mode';show(`<h2>CHOOSE YOUR MODE</h2><div class="modes">${Object.keys(MODES).map((k,i)=>`<button class="mode${k==='fronch'?' fr':''}" data-mode="${k}"><b>${i+1}. ${MODES[k].n}</b><span>${MODES[k].d}</span></button>`).join('')}</div><p>Keys 1–4 also work. Fronchetti has flashing and shaking visuals.</p>`)}
+function setMode(k){mode=k;WHY=k==='novice'?WHYN:(k==='ace'||k==='fronch')?WHYT:WHYM;OPT=(k==='ace'||k==='fronch')?OPTT:OPTF;seen={};try{hi=+localStorage.getItem(hiKey())||0}catch(e){hi=0}applyTheme();st='title';show(titleHTML())}
+const cv=$('c'),real=cv.getContext('2d');
+const ctx=new Proxy(real,{get:(t,k)=>typeof t[k]==='function'?t[k].bind(t):t[k],set:(t,k,v)=>{if(typeof v==='string'){if(k==='fillStyle'||k==='strokeStyle')v=TH[cfg.theme].map[v]||v;else if(k==='font')v=v.replace(/^(\d+)px .*$/,(m,n)=>Math.round(n*(cfg.font==='pixel'?1:1.4))+'px '+FONTS[cfg.font])}t[k]=v;return true}});
+const stars=Array.from({length:70},(_,i)=>({x:(i*97)%W,y:(i*53)%H,s:i%5===0?2:1}));
+const BMP=['00100000100','00010001000','00111111100','01101110110','11111111111','10111111101','10100000101','00011011000'];
+let st='title',sig=Array(8).fill(0),inv=[],parts=[],shot=null,score=0,hi=0,wave=1,kills=0,lives=3,combo=0,spawnT=0,banner=0,t=0,bad=[0,0,0],muted=false;
+
+let ac,sg,mg,mStep=0,mNext=0,mTimer=0,nbuf,prevSt='',sp=0;
+function audio(){if(!ac){ac=new AudioContext();sg=ac.createGain();mg=ac.createGain();sg.connect(ac.destination);mg.connect(ac.destination);vols()}return ac}
+function vols(){if(sg){sg.gain.value=cfg.sfx;mg.gain.value=cfg.musicOn?cfg.music*.5:0}}
+const beep=(f,d=.08)=>{try{audio();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(sg);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+// chiptune loop: A minor, F, C, G (arpeggio lead, bass, kick, snare, hats). Tempo rises with the wave.
+const NOTE=n=>440*Math.pow(2,(n-69)/12),BASS=[45,41,48,43],ARP=[[69,72,76,72,81,76,72,76],[65,69,72,69,77,72,69,72],[64,67,72,67,76,72,67,72],[67,71,74,71,79,74,71,74]];
+function tone(ty,f,t0,d,v){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(mg);o.start(t0);o.stop(t0+d)}
+function noise(t0,d,v){if(!nbuf){nbuf=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const a=nbuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=ac.createBufferSource(),g=ac.createGain();s.buffer=nbuf;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);s.connect(g);g.connect(mg);s.start(t0);s.stop(t0+d)}
+function sched(){if(!ac)return;if(!cfg.musicOn){mNext=ac.currentTime;return}const ei=60/(140+MODES[mode].bpm+Math.min(wave,8)*6)/2;
+ while(mNext<ac.currentTime+.25){const bar=(mStep>>3)&3,k=mStep&7,t0=Math.max(mNext,ac.currentTime);
+  tone('square',NOTE(ARP[bar][k]),t0,ei*.9,.22);tone('triangle',NOTE(BASS[bar]+(k===2||k===6?12:0)),t0,ei*.95,.5);
+  if(k%4===0)tone('sine',110,t0,.12,.7);if(k%4===2)noise(t0,.1,.25);else if(k%2===1)noise(t0,.03,.08);
+  mNext+=ei;mStep++}}
+function startMusic(){try{audio();if(ac.state==='suspended')ac.resume();if(!mTimer){mNext=ac.currentTime+.05;mTimer=setInterval(sched,80)}}catch(e){}}
+function applyTheme(){const T=TH[cfg.theme],r=document.documentElement.style;V.forEach((k,i)=>r.setProperty(k,T.v[i]));r.setProperty('--font',FONTS[cfg.font]);document.body.className='t-'+cfg.theme+(cfg.font!=='pixel'?' f-alt':'')+' m-'+mode;$('md').textContent=MODES[mode].n;document.querySelector('.screen').classList.toggle('noscan',!cfg.scan)}
+const STORY=[['YEAR 2049','The city runs on one machine: <b>CORE-1</b>. Every light, train and heart monitor depends on it.'],['THE GLITCH','Overnight, rogue instructions (tiny computer commands) began falling into the processor. Nothing is deciding what they do, and registers (tiny storage boxes) are being overwritten.'],['YOU','You are the last <b>Control Unit</b>. Flip the control signals, fire each instruction through the datapath, and keep the 3 registers alive.']];
+function story(i){st='story';sp=i;startMusic();show(`<h2>${STORY[i][0]}</h2><p>${STORY[i][1]}</p><button class="btn" data-act="sn">${i<2?'NEXT (SPACE)':'BEGIN TRAINING (SPACE)'}</button>`)}
+function setHTML(){const opt=(k,o)=>Object.keys(o).map(v=>`<button class="chip${cfg[k]===v?' on':''}" data-k="${k}" data-v="${v}">${o[v].n||o[v]}</button>`).join('');
+ return `<h2>SETTINGS</h2><div class="srow"><b>Theme</b><div>${opt('theme',TH)}</div></div><div class="srow"><b>Font</b><div>${opt('font',{pixel:'Pixel',mono:'Terminal',hand:'Handwritten',clean:'Clean'})}</div></div><div class="srow"><b>Sound effects</b><input type="range" id="rs" min="0" max="1" step=".05" value="${cfg.sfx}"></div><div class="srow"><b>Music volume</b><input type="range" id="rm" min="0" max="1" step=".05" value="${cfg.music}"></div><div class="srow"><b>Music</b><button class="chip${cfg.musicOn?' on':''}" data-t="musicOn">${cfg.musicOn?'ON':'OFF'}</button></div><div class="srow"><b>CRT lines</b><button class="chip${cfg.scan?' on':''}" data-t="scan">${cfg.scan?'ON':'OFF'}</button></div><p>Keys: 1–8 flip signals. Space fires. M toggles music. Esc closes this.</p><button class="btn" id="sx">CLOSE</button>`}
+function bindSet(){const s=$('set'),re=()=>{s.innerHTML=setHTML();bindSet()};
+ s.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{cfg[b.dataset.k]=b.dataset.v;if(b.dataset.k==='theme')cfg.scan=TH[cfg.theme].scan;applyTheme();saveCfg();re()});
+ s.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=b.dataset.t;cfg[k]=cfg[k]?0:1;if(k==='musicOn'&&cfg.musicOn)startMusic();applyTheme();vols();saveCfg();re()});
+ $('rs').oninput=e=>{cfg.sfx=+e.target.value;vols();saveCfg();beep(660,.05)};$('rm').oninput=e=>{cfg.music=+e.target.value;vols();saveCfg()};$('sx').onclick=closeSet}
+function openSet(){if(prevSt)return;prevSt=st;if(st==='play')st='paused';$('set').innerHTML=setHTML();$('set').style.display='flex';bindSet()}
+function closeSet(){$('set').style.display='none';if(st==='paused')st=prevSt;prevSt=''}
+const need=()=>MODES[mode].need+wave*MODES[mode].nw;
+const show=h=>{$('ov').innerHTML=h;$('ov').style.display='flex'};
+const hide=()=>{$('ov').style.display='none';startMusic()};
+function buildSw(){$('sw').innerHTML=SIGS.map((s,i)=>`<button class="sw" data-i="${i}"><i>${i+1}</i><b>${s}</b><span></span></button>`).join('');
+ document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{toggle(+b.dataset.i);b.blur()})}
+function renderSw(){document.querySelectorAll('.sw').forEach((b,i)=>{b.classList.toggle('on',!!sig[i]);b.classList.toggle('glow',hl.some(h=>h.i===i&&sig[i]!==h.v));b.lastChild.textContent=OPT[SIGS[i]][sig[i]]});
+ const[rw,as,op,mr,mw,m2r,fw,br]=sig;
+ $('live').textContent=(mode==='ace'||mode==='fronch')?`ALU: ${op?'sub':'add'} (${as?'reg, disp/imm':'reg, reg'}) | MEM: ${mw?'write':mr?'read':'idle'} | REG: ${rw?(m2r?'MemData':'ALUresult')+' -> first operand':'no write'} | FLAGS: ${fw?'ZF updated':'unchanged'} | JE: ${br?'taken if ZF=1':'off'}`:`Calculator (ALU) ${op?'subtracts':'adds'} ${as?'a register + a plain number':'two registers'} | Memory (RAM): ${mw?'a value is written':mr?'a value is read':'not used'} | Saving: ${rw?'the '+(m2r?'value from memory':'calculator answer')+' goes into the first register named':'nothing is saved to a register'} | ZF flag: ${fw?'updated from the answer':'unchanged'} | Jump: ${br?'happens only if ZF = 1':'no'}`}
+function toggle(i){if(st!=='play'&&st!=='tut')return;sig[i]=1-sig[i];beep(300,.03);renderSw();if(st==='tut')tutCheck()}
+function pool(){const w=wave+MODES[mode].pool-1;return w===1?['add','ld']:w===2?['add','ld','st']:['add','ld','st','cmp','je']}
+function spawn(){const p=pool(),ty=p[Math.floor(Math.random()*p.length)],a=TYPES[ty].asm;let x=40,k=0;
+ do{x=30+Math.random()*(W-100);k++}while(k<8&&inv.some(v=>v.y<70&&Math.abs(v.x-x)<70));
+ inv.push({x,y:-34,type:ty,asm:a[Math.floor(Math.random()*a.length)]})}
+const target=()=>inv.reduce((a,b)=>!a||b.y>a.y?b:a,null);
+function explode(x,y,c){if(mode==='fronch')kick();const n=mode==='fronch'?70:22;for(let i=0;i<n;i++){const a=Math.random()*6.28,s=40+Math.random()*120;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.6,c:mode==='fronch'?'hsl('+Math.floor(Math.random()*360)+',100%,60%)':c})}}
+function start(){inv=[];parts=[];shot=null;score=0;wave=1;kills=0;lives=3;combo=0;spawnT=0;banner=2;bad=[0,0,0];hl=[];sig=Array(8).fill(0);st='play';hide();$('coach').style.display='none';document.querySelectorAll('.sw').forEach(b=>b.classList.remove('hint'));renderSw()}
+function act(){if(st==='title')story(0);else if(st==='story'){sp<2?story(sp+1):tut()}else if(st==='over')start();else if(st==='pause')togglePause();else if(st==='msg'){st='play';hide()}}
+let tutStep=0;
+const TUT=[
+ {t:'This is one instruction: <b>add eax, ecx</b>. It means: add the numbers stored in EAX and ECX, and save the answer back in EAX. (A register is a tiny storage box inside the CPU.) You will flip the control signals, the switches that tell the CPU what to do. I will guide you.',next:1,hi:-1},
+ {t:'<b>Step 1.</b> The answer has to be saved in a register. Turn <b>RegWrite</b> on (key 1). It is the permission to save.',hi:0,ok:()=>sig[0]===1},
+ {t:'<b>Step 2.</b> In x86 the FIRST register (EAX) is both an input and the place the answer goes back to, so there is no “destination” switch to set. Press <b>NEXT</b>.',next:1,hi:-1},
+ {t:'<b>Step 3.</b> An add also updates the flags, small status lights such as ZF (“the answer was zero”). Turn <b>FlagsWrite</b> on (key 7).',hi:6,ok:()=>sig[6]===1},
+ {t:'<b>Step 4.</b> Check the rest. ALUOp stays on <b>add</b>. ALUSrc stays on <b>register</b> because an add uses two registers. MemRead, MemWrite, MemtoReg and Branch stay <b>off</b> because an add never touches memory. The line under the screen should match.',next:1,hi:-1,ok:()=>sig.every((v,i)=>GOLD.add[i]===null||v===GOLD.add[i]),warn:'Not yet. Only RegWrite and FlagsWrite should be on. Turn the others off.'},
+ {t:'Everything is set. Press <b>FIRE</b>!',hi:-1,fire:1},
+ {t:'Direct hit! You just ran an <b>add</b>: it read two registers, the ALU added them, and the answer was saved back in EAX. Now it’s your turn. Real instructions will fall, so read the TARGET at the top and set the signals yourself.',next:1,hi:-1}];
+function coach(){const s=TUT[tutStep];$('coach').innerHTML=`<p>${s.t}</p>${s.next?`<button class="btn" data-co>${tutStep===6?'START GAME':'NEXT'}</button>`:''}`;document.querySelectorAll('.sw').forEach((b,i)=>b.classList.toggle('hint',i===s.hi))}
+function tut(){inv=[{x:W/2-22,y:150,type:'add',asm:'add eax, ecx'}];parts=[];shot=null;score=0;wave=1;kills=0;lives=3;combo=0;bad=[0,0,0];sig=Array(8).fill(0);tutStep=0;st='tut';hide();$('coach').style.display='block';renderSw();coach()}
+function tutCheck(){const s=TUT[tutStep];if(s&&s.ok&&!s.next&&s.ok()){tutStep++;coach()}}
+function advance(){if(tutStep===6){start();return}const s=TUT[tutStep];if(!s.next)return;if(s.ok&&!s.ok()){$('coach').firstChild.innerHTML=s.warn;return}tutStep++;coach()}
+function tutFire(){if(tutStep>5||!inv.length)return;const g=GOLD.add,w=g.map((v,i)=>i).filter(i=>g[i]!==null&&sig[i]!==g[i]);
+ if(w.length){const i=w[0];$('coach').firstChild.innerHTML='Not yet. <b>'+SIGS[i]+'</b> is set to '+OPT[SIGS[i]][sig[i]]+'. '+WHY[SIGS[i]][g[i]];beep(150,.15);return}
+ const tg=inv[0];shot={x:tg.x+22,y:tg.y+16,t:.2,ok:true};beep(660,.06);explode(tg.x+22,tg.y+16,TYPES.add.col);inv=[];beep(880,.1);seen.add=1;tutStep=6;coach()}
+function hurt(title,html){lives--;bad[lives]=1;combo=0;beep(110,.3);
+ if(lives<=0){if(score>hi){hi=score;try{localStorage.setItem(hiKey(),hi)}catch(e){}}st='over';
+  show(`<h2 class="bad">GAME OVER</h2>${html}<p>SCORE ${score} | HI ${hi}</p><button class="btn" data-act>PLAY AGAIN (SPACE)</button>`)}
+ else{st='msg';show(`<h2 class="bad">${title}</h2>${html}<p>A register was corrupted. ${lives} left.</p><button class="btn" data-act>CONTINUE (SPACE)</button>`)}}
+function fire(){if(prevSt)return;if(st==='tut'){tutFire();return}if(st!=='play')return;const tg=target();if(!tg){beep(120);return}
+ const g=GOLD[tg.type],wrong=g.map((v,i)=>i).filter(i=>g[i]!==null&&sig[i]!==g[i]);
+ shot={x:tg.x+22,y:tg.y+16,t:.2,ok:!wrong.length};beep(660,.06);
+ if(!wrong.length){inv.splice(inv.indexOf(tg),1);explode(tg.x+22,tg.y+16,TYPES[tg.type].col);combo++;hl=[];renderSw();score+=Math.round((100+Math.min(combo-1,5)*25)*MODES[mode].mul);kills++;beep(880,.1);explain(tg);
+  if(kills>=need()){wave++;kills=0;banner=2;beep(1040,.25)}}
+ else{explode(tg.x+22,tg.y+16,'#ff4b5c');
+  wrongShot(wrong,g,`<p class="asm">${tg.asm}</p><ul>${wrong.map(i=>`<li><b>${SIGS[i]} = ${OPT[SIGS[i]][sig[i]]}</b>: ${WHY[SIGS[i]][g[i]]}</li>`).join('')}</ul>`)}}
+function update(dt){banner-=dt;spawnT-=dt;toastT-=dt;
+ const M=MODES[mode];if(inv.length===0||(spawnT<=0&&inv.length<M.max)){spawn();spawnT=Math.max(M.spm,M.sp0-wave*.5)}
+ const sp=M.sp+wave*M.spw;inv.forEach(v=>v.y+=sp*dt);
+ const b=inv.find(v=>v.y+32>=GROUND);
+ if(b){inv.splice(inv.indexOf(b),1);restartTop();explode(b.x+22,b.y+16,'#ff4b5c');hurt('STALL!',`<p class="asm">${b.asm}</p><p>It reached the register file and was never executed. The other invaders restart from the top.</p>`)}}
+function drawInv(x,y,c,f){const r=BMP.slice(),m=TH[cfg.theme].mode;if(f)r[7]='01100000110';if(mode==='fronch'&&!ghost){ghost=1;ctx.globalAlpha=.55;drawInv(x-4+Math.sin(t*18)*3,y,'#ff4b5c',f);drawInv(x+4,y+Math.cos(t*15)*2,'#37d8ff',f);ctx.globalAlpha=1;ghost=0}
+ r.forEach((row,j)=>{for(let i=0;i<11;i++)if(row[i]==='1'){const px=x+i*4,py=y+j*4;
+  if(m==='3d'){ctx.fillStyle='#000a';ctx.fillRect(px+3,py+3,4,4);ctx.fillStyle=c;ctx.fillRect(px,py,4,4);ctx.fillStyle='#fff6';ctx.fillRect(px,py,4,1.5);ctx.fillRect(px,py,1.5,4)}
+  else if(m==='sketch'){ctx.fillStyle=c;ctx.fillRect(px+Math.sin(px*7+py)*.7,py+Math.cos(py*5+px)*.7,4,4);ctx.strokeStyle='#222';ctx.lineWidth=.6;ctx.strokeRect(px+.3,py+.3,3.4,3.4)}
+  else{ctx.fillStyle=c;ctx.fillRect(px,py,4,4)}}})}
+function fronchBg(){ctx.fillStyle='hsl('+((t*90)%360)+',80%,10%)';ctx.fillRect(0,0,W,H);ctx.font='12px monospace';ctx.fillStyle='hsl('+((t*90+180)%360)+',100%,55%)';
+ for(let i=0;i<24;i++){const x=i*30+8,y=((t*(60+i*13)+i*97)%(H+40))-20;ctx.fillText(((i*7+Math.floor(t*6))%2)?'1':'0',x,y);ctx.fillText('0',x,y-16)}
+ ctx.strokeStyle='hsla('+((t*200)%360)+',100%,60%,.5)';ctx.lineWidth=2;ctx.beginPath();const sy=(t*140)%H;ctx.moveTo(0,sy);ctx.lineTo(W,sy);ctx.stroke()}
+function bgFx(){const T=TH[cfg.theme];if(mode==='fronch'){fronchBg();return}
+ if(T.mode==='3d'){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,T.sky[0]);g.addColorStop(1,T.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.strokeStyle=T.grid;ctx.lineWidth=1;const hy=GROUND-60;ctx.beginPath();for(let i=-8;i<=8;i++){ctx.moveTo(W/2+i*20,hy);ctx.lineTo(W/2+i*110,H)}for(let k=0;k<8;k++){const p=((k+t*.5)%8)/8,y=hy+(H-hy)*p*p;ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke()}
+ else if(T.mode==='sketch'){ctx.strokeStyle='#d9d2bd';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<W;x+=30){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=0;y<H;y+=30){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke()}}
+function draw(){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);bgFx();ctx.fillStyle='#4b5a80';stars.forEach(s=>ctx.fillRect(s.x,(s.y+t*6*s.s)%H,s.s,s.s));
+ ctx.font='9px "Press Start 2P",monospace';ctx.textAlign='center';
+ const tg=st==='play'||st==='msg'||st==='tut'||st==='paused'||st==='pause'?target():null,f=Math.floor(t*2)%2;
+ inv.forEach(v=>{const c=TYPES[v.type].col;drawInv(v.x,v.y,c,f);ctx.fillStyle=c;ctx.fillText(TYPES[v.type].n,v.x+22,v.y-6)});
+ if(tg){ctx.strokeStyle='#fff';ctx.lineWidth=2;const x=tg.x-6,y=tg.y-4;[[0,0,1,1],[56,0,-1,1],[0,40,1,-1],[56,40,-1,-1]].forEach(([a,b,dx,dy])=>{ctx.beginPath();ctx.moveTo(x+a+dx*8,y+b);ctx.lineTo(x+a,y+b);ctx.lineTo(x+a,y+b+dy*8);ctx.stroke()})}
+ ctx.textAlign='left';ctx.fillStyle='#ffe14a';ctx.font='10px "Press Start 2P",monospace';
+ ctx.fillText(tg?'TARGET  '+tg.asm:'INCOMING...',12,20);
+ if(tg&&wave<=MODES[mode].tips){ctx.fillStyle='#37d8ff';ctx.font='8px "Press Start 2P",monospace';ctx.fillText('TIP: '+(mode==='novice'?TYPES[tg.type].tipN:TYPES[tg.type].tip),12,38)}
+ if(tg&&(mode==='novice'||mode==='inter')){const need2=GOLD[tg.type].filter(v=>v).length,have=sig.filter(v=>v).length;ctx.textAlign='left';ctx.fillStyle=need2===have?'#39ff88':'#37d8ff';ctx.font='8px "Press Start 2P",monospace';ctx.fillText('TIP: LIGHT UP '+need2+' BOX'+(need2>1?'ES':'')+'  (LIT NOW: '+have+')',12,wave<=MODES[mode].tips?54:38)}
+ ctx.fillStyle='#39ff88';ctx.fillRect(0,GROUND,W,2);const cx=W/2;ctx.fillRect(cx-20,GROUND-10,40,10);ctx.fillRect(cx-6,GROUND-18,12,8);ctx.fillRect(cx-2,GROUND-26,4,8);
+ ctx.textAlign='center';ctx.font='8px "Press Start 2P",monospace';ctx.fillText('CONTROL UNIT',cx,GROUND+24);
+ REGN.forEach((n,i)=>{const x=60+i*70;ctx.fillStyle=bad[i]?'#ff4b5c':'#37d8ff';ctx.fillRect(x,GROUND+34,56,26);ctx.fillStyle='#000';ctx.fillText(bad[i]?'X':n,x+28,GROUND+52)});
+ ctx.fillStyle='#7a88a8';ctx.fillText('REGISTER FILE',W-90,GROUND+52);
+ if(shot&&shot.t>0){ctx.strokeStyle=shot.ok?'#39ff88':'#ff4b5c';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,GROUND-26);ctx.lineTo(shot.x,shot.y);ctx.stroke();shot.t-=.016}
+ parts=parts.filter(p=>p.l>0);parts.forEach(p=>{p.x+=p.vx*.016;p.y+=p.vy*.016;p.l-=.016;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,3,3)});
+ if(banner>0&&st==='play'){ctx.fillStyle='#ff4fd8';ctx.font='20px "Press Start 2P",monospace';ctx.fillText('WAVE '+wave,W/2,H/2-30);ctx.font='9px "Press Start 2P",monospace';ctx.fillText('CLEAR '+need()+' INSTRUCTIONS',W/2,H/2-6)}
+ if(toastT>0){ctx.textAlign='center';ctx.fillStyle='#39ff88';ctx.font='8px "Press Start 2P",monospace';ctx.fillText('CORRECT! '+toast,W/2,GROUND-44)}
+ $('sc').textContent=score;$('hi').textContent=Math.max(hi,score);$('wv').textContent=wave+' ('+kills+'/'+need()+')';$('rg').textContent=lives}
+let last=0;function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;t+=dt;if(st==='play')update(dt);draw();requestAnimationFrame(loop)}
+$('ov').addEventListener('click',e=>{const mb=e.target.closest('[data-mode]');if(mb){setMode(mb.dataset.mode);return}const a=e.target.dataset.act;if(a===undefined)return;if(a==='skip')start();else if(a==='mode')modeScreen();else act()});
+$('coach').addEventListener('click',e=>{if(e.target.dataset.co!==undefined)advance()});
+$('fire').onclick=e=>{if(prevSt)closeSet();else fire();e.currentTarget.blur()};
+addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key;if(prevSt){if(k==='Escape'||((k===' '||k==='Enter')&&!/^(BUTTON|INPUT)$/.test(e.target.tagName)))closeSet();return}
+ if(st==='mode'){const ks=Object.keys(MODES),i=+k-1;if(ks[i])setMode(ks[i]);return}
+ if(k==='p'||k==='P'){togglePause();return}
+ if(k===' '||k==='Enter'){e.preventDefault();if(st==='tut'){TUT[tutStep].next?advance():fire()}else st==='play'?fire():act();return}
+ if(k>='1'&&k<='8')toggle(+k-1);if(k==='m'||k==='M'){cfg.musicOn=cfg.musicOn?0:1;saveCfg();if(cfg.musicOn)startMusic();vols()}});
+const titleHTML=()=>`<h2>PATHFORGE</h2><p class="asm">SIGNAL INVADERS | MODE: ${MODES[mode].n}</p><p>Instructions (tiny computer commands) are invading! You are the CPU’s control unit, the part that decides what happens.</p>
+<ol><li>The lowest invader is your target. Its instruction is shown at the top.</li><li>Flip the 8 control signals (keys 1–8 or click) so that instruction runs correctly.</li><li>Press FIRE. Correct signals destroy it. Wrong signals cause a bug and corrupt a register.</li><li>Lose all 3 registers and it is game over. Chain hits for combo points.</li></ol>
+<p>New here? Play the story and a quick tutorial first.</p><button class="btn" data-act="tut">PLAY (SPACE)</button><button class="btn" data-act="skip">SKIP STORY + TUTORIAL</button><button class="btn gear" data-act="mode">CHANGE MODE</button>`;modeScreen();
+buildSw();renderSw();$('gear').onclick=e=>{prevSt?closeSet():openSet();e.currentTarget.blur()};$('pause').onclick=e=>{togglePause();e.currentTarget.blur()};document.addEventListener('visibilitychange',()=>{if(document.hidden&&st==='play')togglePause()});applyTheme();requestAnimationFrame(loop);
+</script></body></html>
