@@ -297,14 +297,14 @@
     - "Gavin Morris"
     - "Caiden Bordelon"
   topic: "Boolean Logic Gates"
-  description: >-
-    A survival arcade game, identify a logic gate from its symbol and pick its
-    output before the timer runs out. The timer shrinks as you go, answer
-    streaks earn score multipliers and extra HP, and every mistake shows the
-    gate's rule.
-  learning_objective: >-
+  description: >
+    A full-screen arcade space shooter where every shot is a logic question:
+    read gate symbols, truth tables and two-gate circuits, then answer before
+    the timer runs out to blast waves of enemy bugs. Streaks power up your
+    ship; misses let enemies dive at it.
+  learning_objective: >
     Evaluate the output of the seven basic logic gates (AND, OR, NOT, NAND,
-    NOR, XOR, XNOR) from their circuit symbols and input values, quickly and
-    accurately.
+    NOR, XOR, XNOR) from their circuit symbols, identify a gate from its truth
+    table, and trace the output of a two-gate circuit, quickly and accurately.
   game_url: "/games/boolean-battles/"
   thumbnail: "/games/boolean-battles/thumbnail.png"
