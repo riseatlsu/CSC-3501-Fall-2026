@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Boolean Battles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Scrolling star field behind every screen -->
+    <canvas id="stars" aria-hidden="true"></canvas>
+
+    <!--Title Screen-->
+    <section id="menu" class="screen">
+        <p class="kicker">CSC 3501 · Logic Gate Arcade</p>
+        <h1 class="title">Boolean<br><span>Battles</span></h1>
+        <p class="tagline">Think fast. Think binary. Survive.</p>
+
+        <div class="menu-ship" id="menuShip" aria-hidden="true"></div>
+
+        <div class="menu-buttons">
+            <button id="playButton" class="btn btn-primary">Play</button>
+            <button id="howButton" class="btn btn-ghost">How to Play</button>
+        </div>
+
+        <div class="hiscore" id="best"></div>
+
+        <div class="menu-gates" aria-hidden="true">
+            <div class="menu-gate" style="--i:0"><img src="images/AND.png" alt=""><span>AND</span></div>
+            <div class="menu-gate" style="--i:1"><img src="images/OR.png" alt=""><span>OR</span></div>
+            <div class="menu-gate" style="--i:2"><img src="images/NOT.png" alt=""><span>NOT</span></div>
+            <div class="menu-gate" style="--i:3"><img src="images/NAND.png" alt=""><span>NAND</span></div>
+            <div class="menu-gate" style="--i:4"><img src="images/NOR.png" alt=""><span>NOR</span></div>
+            <div class="menu-gate" style="--i:5"><img src="images/XOR.jpg" alt=""><span>XOR</span></div>
+            <div class="menu-gate" style="--i:6"><img src="images/XNOR.jpg" alt=""><span>XNOR</span></div>
+        </div>
+    </section>
+
+    <!--How to Play-->
+    <div id="how" class="modal" hidden>
+        <div class="modal-card" role="dialog" aria-labelledby="howTitle">
+            <h2 id="howTitle">How to Play</h2>
+            <ul>
+                <li>Enemy bugs are attacking. The only way to fire is to answer logic questions.</li>
+                <li>Every right answer blasts an enemy. Every miss lets one dive at your ship and costs 10 HP. The game ends at 0 HP, or when you press End.</li>
+                <li>Gate names stay hidden until you answer, so read the symbols.</li>
+                <li>Answer 0 or 1 with the buttons, or press G (or 0) for 0 and H (or 1) for 1. To pick a gate, click it or press 1 to 4.</li>
+                <li>3 correct in a row: 2× points, +25 HP and a double laser. 5 in a row: 5× points, another +25 HP and a triple laser. A miss resets the streak.</li>
+                <li>The timer starts at 10 seconds and drops 1 second every 2 questions, down to 2. Harder rounds get extra seconds.</li>
+            </ul>
+
+            <h3>Levels</h3>
+            <ol>
+                <li><b>Basic Gates</b> (100 points): one gate and its inputs. What is Y?</li>
+                <li><b>Name That Gate</b> (150 points, from question 9): a full truth table. Which gate makes it?</li>
+                <li><b>Circuits</b> (200 points, from question 17): Gate 1 turns A and B into X, then Gate 2 turns X and C into Y. What is Y?</li>
+            </ol>
+
+            <h3>Truth table</h3>
+            <div class="scroll">
+                <table class="ref-table">
+                    <tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th></tr>
+                    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                    <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                    <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                    <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+                </table>
+            </div>
+            <p>NOT has one input: NOT 0 = 1, NOT 1 = 0.</p>
+
+            <button id="closeHow" class="btn btn-primary">Got it</button>
+        </div>
+    </div>
+
+    <!--Game Screen-->
+    <section id="game" class="screen" hidden>
+        <header class="hud">
+            <div class="hud-block">
+                <span class="hud-label">Hull</span>
+                <span class="hud-value"><span id="hp"></span> HP</span>
+                <div class="hp-bar"><div id="hpBar"></div></div>
+            </div>
+            <div class="hud-block hud-center">
+                <span class="hud-label">Score</span>
+                <span class="hud-value hud-score" id="score"></span>
+            </div>
+            <div class="hud-block hud-right">
+                <span class="hud-label">Level <span id="level"></span> · Wave <span id="wave"></span></span>
+                <span class="hud-value">Streak <span id="streak"></span> <span id="multiplier" class="mult"></span></span>
+                <div class="pips" id="pips"><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <button id="endButton" class="end">End</button>
+        </header>
+
+        <div class="playfield" id="playfield">
+            <div class="formation" id="formation"></div>
+            <canvas id="fx" aria-hidden="true"></canvas>
+
+            <div class="panel" id="card">
+                <div class="timebar"><div id="timeBar"></div></div>
+                <span class="time-num" id="time"></span>
+                <p id="roundType" class="round-type"></p>
+                <h2 id="gateName"></h2>
+                <div id="board"></div>
+                <p id="message" aria-live="polite"></p>
+            </div>
+
+            <div class="ship-lane" id="lane">
+                <div class="ship" id="ship"></div>
+            </div>
+
+            <div id="levelBanner" class="banner" hidden></div>
+        </div>
+
+        <footer class="controls">
+            <div class="answers" id="binaryAnswers">
+                <button id="zeroButton" class="fire fire-0"><span class="fire-digit">0</span><span class="fire-key">G or 0</span></button>
+                <button id="oneButton" class="fire fire-1"><span class="fire-digit">1</span><span class="fire-key">H or 1</span></button>
+            </div>
+            <div class="choices" id="choiceAnswers" hidden></div>
+        </footer>
+    </section>
+
+    <!--Game over screen-->
+    <section id="over" class="screen" hidden>
+        <div class="over-card">
+            <h2 class="over-title">Game Over</h2>
+            <p id="newHighScore" class="new-high" hidden>New High Score!</p>
+            <p class="final-label">Final score</p>
+            <p class="final-score" id="finalScore"></p>
+            <div class="over-grid">
+                <table class="results" id="results"></table>
+                <div class="charts">
+                    <h3>Accuracy by round</h3>
+                    <div id="kindBars"></div>
+                    <h3>Accuracy by gate</h3>
+                    <div id="gateBars"></div>
+                </div>
+            </div>
+            <div class="menu-buttons">
+                <button id="playAgainButton" class="btn btn-primary">Play Again</button>
+                <button id="menuButton" class="btn btn-ghost">Main Menu</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="game.js"></script>
+</body>
+</html>
