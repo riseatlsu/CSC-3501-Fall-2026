@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pathforge: configure processor control signals and trace x86 add, load, store, compare and jump instructions through a single-cycle datapath.">
+<title>Pathforge — Datapath &amp; Control Signal Builder</title>
+<link rel="stylesheet" href="css/styles.css"></head><body>
+<div class="wrap">
+<div class="top"><div><h1>Pathforge</h1>
+<p class="sub">Set the control signals so each instruction runs correctly. Green wires show which parts of the processor are being used.</p>
+<button id="helpBtn" class="link">How to play</button> &nbsp;·&nbsp; <a class="link" href="../../">← Back to Gallery</a> &nbsp;·&nbsp; <a class="link" href="arcade/">👾 Arcade spin-off</a></div>
+<div class="scorebox">Score<b><span id="score">0</span> / 800</b></div></div>
+<div class="card">
+<div id="instr" class="panel"></div>
+<div class="panel diag"><svg id="dp" viewBox="0 0 980 390" role="img" aria-label="Simplified processor datapath"></svg></div>
+<p class="eyebrow dark">Click a signal to change it</p>
+<div id="ctrl"></div>
+<div class="row"><button id="run" class="yellow">Check Answer</button><button id="hint" class="ghost">Hint</button><button id="reset" class="ghost">Reset</button><button id="next" class="yellow" hidden>Next Round ▶</button></div>
+<div id="live" class="box"></div><div id="fb" class="box"></div><div id="state" class="box"></div>
+<div id="pills"></div>
+</div></div>
+<div id="help" class="overlay"><div class="modal">
+<h2>How to play</h2>
+<p>A processor runs each instruction using <b>control signals</b> — switches that decide which wires and parts get used.</p>
+<ol><li>Read the instruction at the top.</li><li>Click each signal tile to change it. The diagram updates right away.</li><li>Press <b>Check Answer</b>. If something is wrong, the game tells you what broke and why.</li><li>Rounds 6–7 start with broken settings. Find and fix them. Round 8 unlocks everything, with no tips.</li></ol>
+<p>Each round is worth 100 points, minus 20 for every wrong answer. Hints are free.</p>
+<p><small>Simplified x86-style model: one instruction at a time, 4 registers (EAX, EBX, ECX, EDX). In x86 the first operand is also the destination, so there is no RegDst switch. MemtoReg doesn’t matter for store, cmp and je, and ALUSrc and ALUOp don’t matter for je, so either value is accepted there.</small></p>
+<button id="closeHelp" class="yellow">Start</button></div></div>
+<script src="js/levels.js"></script><script src="js/sim.js"></script><script src="js/datapath.js"></script><script src="js/game.js"></script>
+</body></html>
