@@ -304,6 +304,28 @@
     transfers, cache behavior, pipeline hazards, forwarding, and branches,
     ending with an integrated capstone.
   learning_objective: >-
+    Understand digital circuit construction and verification from transistor switches
+    through combinational CMOS gates to multi-bit arithmetic units, practicing truth-table
+    analysis, modular circuit hierarchy, and two's complement subtraction.
+  game_url: "/games/logic-heist/"
+  thumbnail: "/games/logic-heist/thumbnail.png"
+
+- title: "Boolean Battles"
+  authors:
+    - "Gavin Morris"
+    - "Caiden Bordelon"
+  topic: "Boolean Logic Gates"
+  description: >
+    A full-screen arcade space shooter where every shot is a logic question:
+    read gate symbols, truth tables and two-gate circuits, then answer before
+    the timer runs out to blast waves of enemy bugs. Streaks power up your
+    ship; misses let enemies dive at it.
+  learning_objective: >
+    Evaluate the output of the seven basic logic gates (AND, OR, NOT, NAND,
+    NOR, XOR, XNOR) from their circuit symbols, identify a gate from its truth
+    table, and trace the output of a two-gate circuit, quickly and accurately.
+  game_url: "/games/boolean-battles/"
+  thumbnail: "/games/boolean-battles/thumbnail.png"
     After completing the game, players will be able to predict register and
     memory results for short instruction sequences, identify cache hits and
     misses from access patterns, and explain how dependencies, forwarding,
